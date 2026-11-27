@@ -211,7 +211,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 #panel [hidden]{display:none!important}
 
 .seg{display:flex;gap:8px}#panel .seg button{flex:1;padding:12px;border-radius:10px;border:2px solid #3c4043;background:#3a3b3f;color:#fff;font-size:16px;font-weight:600}#panel .seg button.on{border-color:#8ab4f8;background:#2f4a7a}
-#trs.off>h3{opacity:.35;margin:14px 0}#trs.off>*:not(h3){display:none!important}#trs.off{padding-bottom:4px}
+#trs.off>h3,.sec.boff>h3{opacity:.35;margin:14px 0}.sec.boff>*:not(h3){display:none!important}.sec.boff{padding-bottom:4px}.sec.boff>h3::after{content:' (Book Test Mode Active)';font-size:13px;font-weight:600;margin-left:8px;white-space:nowrap}#trs.off>*:not(h3){display:none!important}#trs.off{padding-bottom:4px}
 #trs .ma{display:none;font-size:13px;font-weight:600;margin-left:8px;white-space:nowrap}#trs.off .ma{display:inline}
 
 /* ---- Book Test Mode viewer ---- */
@@ -320,7 +320,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   <div class="acts"><label class="btn">+ Add a card back<input type="file" id="ta" accept="image/*" hidden></label><button class="btn" id="tfit">Adjust fit</button><button class="btn dl" id="tdel">Delete</button></div>
  </div>
 
- <div class="sec">
+ <div class="sec" data-bo="1">
   <h3 data-t="Trigger Card Location|Trigger Image Location">Trigger Card Location</h3>
   <p class="d" data-t="This is the location of your trigger card in your photo grid.|This is the location of your trigger image in your photo grid.">This is the location of your trigger card in your photo grid.</p>
   <label for="pos">Which picture is it?</label>
@@ -333,7 +333,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   <p class="hint">Both show in small text under the picture.</p>
  </div>
 
- <div class="sec">
+ <div class="sec" data-bo="1">
   <h3>Timing</h3>
   <p class="d">What happens after you tap the trigger picture.</p>
   <label for="dl"><span data-t="Wait before the card lifts off|Wait before the money lifts off">Wait before the card lifts off</span>: <span id="dv"></span> sec</label>
@@ -345,7 +345,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   <label class="row"><span><span data-t="Card vanishes when you let go|Money vanishes when you let go">Card vanishes when you let go</span><small><span data-t="The card disappears when you lift your finger, instead of moving around.|The money disappears when you lift your finger, instead of moving around.">The card disappears when you lift your finger, instead of moving around.</span></small></span><input type="checkbox" id="vn"></label>
  </div>
 
- <div class="sec">
+ <div class="sec" data-bo="1">
   <h3>Phone Movement</h3>
   <p class="d" data-t="Let the card react when you move or shake your phone.|Let the money react when you move or shake your phone.">Let the card react when you move or shake your phone.</p>
   <p id="ms" class="hint"></p>
@@ -837,7 +837,7 @@ function cnUi(){$('#cn').classList.toggle('on',!!S.cn);$('#cns').checked=!!S.cns
 const CHE=[...document.querySelectorAll('.ch')].find(e=>e.textContent.includes('Card box')),CHC=CHE?CHE.innerHTML:'';
 const CHB=['Stack:b/17','Library:b/16','Open book:b/01','Vintage:b/19','Aesthetic:b/15','Pages:x/05'].map(x=>{const[n,i]=x.split(':');return "<span><i class='th' style='background:#333 url("+i+".jpg) center/cover'></i>"+n+"</span>"}).join('');
 const CHM=['Cash:00','Coins:35','Euro:10','Dollar bills:07','Old money:33'].map(x=>{const[n,i]=x.split(':');return "<span><i class='th' style='background:#333 url(m/"+i+".jpg) center/cover'></i>"+n+"</span>"}).join('');
-function mUi(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=e.dataset.t.split('|')[S.money?1:0]});$('#trs').classList.toggle('off',!!(S.money||S.mini||S.book));$('#trs .ma').textContent=S.book?' (Book Test Mode Active)':S.mini?' (Mini Card Mode Active)':' (Money Mode Active)';$('#bk').classList.toggle('on',!!S.book);$('#bkw').hidden=!S.book;$('#bkl').checked=S.bklo!==false;$('#bkh').value=S.bkhold||5;$('#bkhv').textContent=S.bkhold||5;$('#nm').classList.toggle('on',!!S.mini);$('#nmw').hidden=!S.mini;$('#nma').checked=!!S.mauto;$('#nms').checked=!!S.mshake;nshUp();$('#nsec').value=S.msec||10;$('#nsecv').textContent=S.msec||10;$('#nsecw').hidden=!S.mauto;$('#nsz').value=S.nsz||100;$('#nszv').textContent=S.nsz||100;if(S.mini)miniPre();$('#mmw').hidden=!S.money;$('#mtb').classList.toggle('on',S.mtype!=='coin');$('#mtc').classList.toggle('on',S.mtype==='coin');if(CHE)CHE.innerHTML=S.book?CHB:S.money?CHM:CHC;$('#mm').classList.toggle('on',!!S.money);$('#cap').value=CAPT();$('#src').value=SRCT();
+function mUi(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=e.dataset.t.split('|')[S.money?1:0]});$('#trs').classList.toggle('off',!!(S.money||S.mini||S.book));$('#trs .ma').textContent=S.book?' (Book Test Mode Active)':S.mini?' (Mini Card Mode Active)':' (Money Mode Active)';$('#bk').classList.toggle('on',!!S.book);document.querySelectorAll('.sec[data-bo]').forEach(e=>e.classList.toggle('boff',!!S.book));$('#bkw').hidden=!S.book;$('#bkl').checked=S.bklo!==false;$('#bkh').value=S.bkhold||5;$('#bkhv').textContent=S.bkhold||5;$('#nm').classList.toggle('on',!!S.mini);$('#nmw').hidden=!S.mini;$('#nma').checked=!!S.mauto;$('#nms').checked=!!S.mshake;nshUp();$('#nsec').value=S.msec||10;$('#nsecv').textContent=S.msec||10;$('#nsecw').hidden=!S.mauto;$('#nsz').value=S.nsz||100;$('#nszv').textContent=S.nsz||100;if(S.mini)miniPre();$('#mmw').hidden=!S.money;$('#mtb').classList.toggle('on',S.mtype!=='coin');$('#mtc').classList.toggle('on',S.mtype==='coin');if(CHE)CHE.innerHTML=S.book?CHB:S.money?CHM:CHC;$('#mm').classList.toggle('on',!!S.money);$('#cap').value=CAPT();$('#src').value=SRCT();
  ['#lib','#libn'].forEach(x=>$(x).hidden=!!(S.money||S.mini||S.book));const ac=document.querySelector('#panel .acts');if(ac)ac.hidden=!!(S.money||S.mini||S.book);
  }
 async function mRef(){save();mUi();cnUi();$('#c0').innerHTML='';$('#c1').innerHTML='';thumb=null;await buildCard();style();if(document.body.classList.contains('srch'))go()}
