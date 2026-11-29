@@ -359,7 +359,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 36</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 37</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -693,7 +693,7 @@ function bkRelMore(){const R=BK.rel;if(!R)return;const cw=(innerWidth-12)/2,cols
 $('#bvsee').onclick=bkRelMore;
 function bkFill(it){$('#bvtt').textContent=it.t.replace(/…$/,'');$('#bvsite').textContent=it.s;$('#bvqt').textContent=$('#bq').textContent;
  {const f=$('#bvfav'),cl=['#c5221f','#1a73e8','#188038','#e37400','#9334e6','#d93025'];f.textContent=it.s[0];f.style.color=cl[(it.s.charCodeAt(0)+it.s.length)%cl.length]}
- BK.rel={list:bkShuf((cmbRelPool()||(S.abc&&bkCur===2?bkWItems():bkItems(bkCur))).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0)),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
+ BK.rel={list:bkShuf((cmbRelPool(it)||(S.abc&&bkCur===2?bkWItems():bkItems(bkCur))).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0)),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
  const sg=bkCur===2?[['first page of a book','x/05'],['vintage book page','x/02'],['old book page background','x/17'],['book page art','x/09']]:[['stack of books','b/17'],['library bookshelf','b/16'],['open book on table','b/01'],['books aesthetic','b/15']];
  $('#bvsgl').innerHTML=sg.map(x=>'<div class="bvsg"><i style="background-image:url('+x[1]+'.jpg)"></i><span>'+x[0]+'</span></div>').join('')}
 function bkLayout(it,low){const W=innerWidth,tb=$('#bvtop').offsetHeight,Hh=Math.round(innerHeight*.547),ra=it.h/it.w;let fw=Math.min(W-32,Hh/ra),fh=fw*ra;if(low){fw*=.62;fh*=.62}
@@ -1160,7 +1160,7 @@ function cmbFlags(v){S.abc=v==='abc';S.peg=v==='peg';BKF.length=0;BK.sel=-1;BK.p
 {const _bb=bkBuild;bkBuild=function(sq){if(S.combo&&S.book&&!sq&&!CB.adv){CB.i=0;cmbFlags(cmbOrder()[0])}return _bb(sq)}}
 function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;resetCard();cmbFlags(o[CB.i]);BK.picks=1;CB.adv=true;try{bkBuild();SC().scrollTop=0}finally{CB.adv=false}}
 function cmbSelDone(){if(S.combo&&S.book&&bkCur===2&&!S.peg&&BK.sel>=0)cmbNext()}
-function cmbRelPool(){if(!(S.combo&&S.book&&bkCur===2)||BK.low)return null;const o=cmbOrder(),v=o[CB.i+1];if(!v)return null;if(v==='peg'&&CB.i+1===o.length-1)return bkXp().concat([PGI()]);return v==='peg'?bkOs().concat(bkXp()):v==='abc'?bkWItems():BKP.map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
+function cmbRelPool(it){if(!(S.combo&&S.book&&bkCur===2)||BK.low||(it&&it.k==='x'))return null;const o=cmbOrder(),v=o[CB.i+1];if(!v)return null;if(v==='peg'&&CB.i+1===o.length-1)return bkXp().concat([PGI()]);return v==='peg'?bkOs().concat(bkXp()):v==='abc'?bkWItems():BKP.map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
 {const _lf=lift;lift=function(np){const m=c.mode;_lf(np);if(m==='hidden'&&c.mode!=='hidden')CB.lifted=true}}
 setInterval(()=>{if(S.combo&&S.peg&&CB.lifted&&c.mode==='gone'){CB.lifted=false;cmbNext()}},400);
 
