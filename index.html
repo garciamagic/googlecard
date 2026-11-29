@@ -221,6 +221,8 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 #bkvs,#cdvs{margin-top:12px}
 #plib,#pplib{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 
+.mlib{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.mlc{height:auto!important;width:86px!important;background:#202124!important;display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px!important;color:#e8eaed}.mlc img{height:64px!important;width:100%;object-fit:contain}.mlc small{font-size:11px;line-height:1.1;margin-top:4px;text-align:center}#edm .edr input[type=number],#edm .edr input[type=text]{flex:1;min-width:0;font-size:16px;padding:8px;border-radius:8px;background:#303134;color:#e8eaed;border:1px solid #3c4043;width:70px}#edm .edr b,#edm .edr i{color:#9aa0a6;font-style:normal;padding:0 6px}
+
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
 
@@ -352,7 +354,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 31</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 32</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -367,7 +369,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 
  <div class="sec" id="minisec"><h3>Mini Card Settings</h3><div id="nmw" hidden><label class="row"><span>Timer Change<small>The pictures change by themselves after the search results appear.</small></span><input type="checkbox" id="nma"></label><div id="nsecw"><label for="nsec">Time before change: <span id="nsecv"></span> seconds</label><input type="range" id="nsec" min="3" max="30" step="1"></div><label class="row"><span>Shake Change<small>Shake your phone to change the pictures. Needs motion access.</small></span><input type="checkbox" id="nms"></label><p class="hint" id="nsh" hidden style="color:#f28b82">Motion access was denied, so shaking can't work yet. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.</p><label for="nsz">Mini card size: <span id="nszv"></span>%</label><input type="range" id="nsz" min="60" max="110" step="1"><p class="hint">100% is the recommended size. Make it smaller or larger if the card doesn't match the real one on your screen.</p></div>
   </div>
-<div class="sec" id="moneysec"><h3>What lifts off</h3><div id="mmw" hidden><label>What lifts off the screen?</label><div class="seg"><button type="button" id="mtb">$20 Bill</button><button type="button" id="mtc">Coin</button></div></div>
+<div class="sec" id="moneysec"><h3>What lifts off</h3><div id="mmw" hidden><div id="mnbox"><label>Notes</label><div class="mlib" id="mnlib"></div><div class="acts"><button class="btn" id="mnadd" type="button">+ Add a note</button><button class="btn" id="mnfit" type="button">Adjust fit</button><button class="btn dl" id="mndel" type="button">Delete</button></div></div><div id="mcbox"><label>Coins</label><div class="mlib" id="mclib"></div><div class="acts"><button class="btn" id="mcadd" type="button">+ Add a coin</button><button class="btn" id="mcfit" type="button">Adjust fit</button><button class="btn dl" id="mcdel" type="button">Delete</button></div></div><p class="hint" id="mmn"></p><p class="hint">Add your own: choose a photo of the folded note or the coin, line it up in the template, and enter its real size. Foreign notes can have any folded size.</p><input type="file" id="mfi" accept="image/*" hidden><span hidden><button type="button" id="mtb">Bill</button><button type="button" id="mtc">Coin</button></span></div>
   </div>
 <div class="sec" id="s-loc" data-bo="1">
   <h3 data-t="Trigger Card Location|Trigger Image Location">Trigger Card Location</h3>
@@ -437,6 +439,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 <div class="slot" data-m="card"></div></div>
 <div class="pgm" id="pm-money" hidden><div class="ph"><h2>Money Mode</h2><button class="btn pmb" type="button">Back</button></div>
 <button type="button" class="insbox" data-m="money"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span class="mch">&#8250;</span></button>
+<div class="sec"><h3>Version</h3><div class="seg" id="mnvs"><button type="button" data-v="note">Notes</button><button type="button" data-v="coin">Coins</button></div><p class="hint">Pick Notes for a folded bill or Coins for a coin. Your own notes and coins are added in each one.</p></div>
 <div class="slot" data-m="money"></div></div>
 <div class="pgm" id="pm-book" hidden><div class="ph"><h2>Book Test Mode</h2><button class="btn pmb" type="button">Back</button></div>
 <button type="button" class="insbox" data-m="book"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span class="mch">&#8250;</span></button>
@@ -493,7 +496,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 <div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
  <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for one of the search words, the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
 <div class="st"><div class="n">3</div><div><b>Search for money or coins.</b> Tap the search bar, type it, and tap search. Any of these work:<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>money</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">money &middot; coins &middot; old coins &middot; dollar bills</div></div></div>
-<div class="st"><div class="n">4</div><div><b>Find your trigger picture.</b> The grid fills with money pictures. Your trigger picture is a folded $20 bill or a coin, whichever you pick in the Money Mode settings. By default it is the 1st image. You can change its spot in the settings (the box called "Which picture is it?").</div></div>
+<div class="st"><div class="n">4</div><div><b>Find your trigger picture.</b> The grid fills with money pictures. Your trigger picture is a folded bill ($1 to $100) or a coin, whichever you pick in the Money Mode settings. By default it is the 1st image. You can change its spot in the settings (the box called "Which picture is it?").</div></div>
 <div class="st"><div class="n">5</div><div><b>Tap that picture.</b> After a short delay (5 seconds unless you change it in Settings), the card lifts off the screen and grows to full size. Small dots at the top edge of the screen count down one per second. In Settings you can move them just above the bottom bar or turn them off.<div class="tip" style="margin-top:10px">Prefer not to tap? Turn on "Start by touching and scrolling" in Settings. Then touching the picture and starting to scroll begins the countdown. Tapping still works too.</div></div></div>
 <div class="st"><div class="n">6</div><div><b>Move it around.</b> Drag it with your finger or flick it so it bounces around your screen. It automatically settles at a natural angle so you can slide it off the screen with your thumb or finger.<div class="tip" style="margin-top:10px">Prefer not to slide the card off? Turn on "Card vanishes when you let go" in Settings. Then the card disappears the moment you let go.</div></div></div>
 <div class="st"><div class="n">7</div><div><b>Phone Motions (optional).</b> Turn on <span class="kbd">Card reacts to phone tilt</span> in Settings to allow the card to react to your phone's movement. Turn on <span class="kbd">Shake to let the card fall</span> and the card will pop out of its frame when you shake your phone.<div class="tip" style="margin-top:10px">If an "Undo Typing" box pops up when you shake your phone, go to your iPhone's Settings, then Accessibility, then Touch, and turn off <span class="kbd">Shake to Undo</span>.</div><div class="tip" style="margin-top:10px">If the screen turns sideways when you tilt your phone, swipe down from the top-right corner to open your iPhone's Control Center and tap <span class="kbd">Portrait Orientation Lock</span> (the padlock with a circular arrow).</div></div></div>
@@ -559,8 +562,16 @@ const CARD="card.png",ASP=474/640;let CARDURL=CARD;const PEGP0="pegasus/p.jpg",P
 const MPH=[[0, "Close up of 100 dollar bills spread out", "Shutterstock", 554, 554], [1, "Stacks of cash bundled in bank bands", "Alamy", 663, 461], [2, "Euro banknotes and coins on a table", "iStock", 275, 183], [3, "Money definition: a system of value", "Investopedia", 678, 452], [4, "Piggy bank with a stack of coins", "Pinterest", 554, 554], [5, "Close up of an eye on a 100 dollar bill", "Dreamstime", 738, 297], [6, "Australian 20 cent coin in a hand", "Flickr", 546, 366], [7, "US dollar bills 1, 5, 10 and 20 side by side", "Pinterest", 176, 287], [8, "Money bag with dollar sign on beige", "Shutterstock", 738, 312], [9, "Illustration of gold dollar coins", "Behance", 678, 452], [10, "Euro banknotes 20, 50, 100, 200 and 500", "Wikipedia", 389, 349], [11, "Calculator on top of hundred dollar bills", "iStock", 678, 452], [12, "Hands holding a jar full of coins", "Alamy", 547, 365], [13, "Dollar bills floating in golden light", "Adobe Stock", 384, 688], [14, "Illustration of man climbing coin stacks", "Freepik", 672, 456], [15, "Treasure chest full of gold coins", "Pinterest", 320, 213], [16, "One dollar bill burning", "Getty Images", 597, 335], [17, "Old pennies and coins on dark surface", "Reddit", 550, 367], [18, "Dollar, euro and pound currency symbols", "Shutterstock", 678, 452], [19, "Rolled hundred dollar bills with red bands", "Pinterest", 597, 335], [20, "Hourglass and growing stacks of coins", "iStock", 674, 296], [21, "Money tree plant in a blue pot", "Etsy", 504, 607], [22, "Plant growing from a jar of coins", "Forbes", 738, 387], [23, "Stack of Brazilian real banknotes", "Alamy", 479, 640], [24, "Money", "Money.com", 400, 400], [25, "Colorful world banknotes collage", "Pinterest", 547, 365], [26, "Pile of money bundles background", "Dreamstime", 408, 490], [27, "Money: A Story of Humanity by David McWilliams", "Amazon.com", 357, 560], [28, "Close up of 50 euro banknotes", "Shutterstock", 678, 452], [29, "US dollar bills fanned out on white", "Pinterest", 554, 554], [30, "Bitcoin coins on top of dollar bills", "Forbes", 638, 480], [31, "Scattered hundred dollar bills", "Alamy", 547, 365], [32, "Cash money raining from the sky", "Pinterest", 576, 347], [33, "Old Canadian 25 cent bills", "eBay", 447, 447], [34, "Gold coins and foreign banknotes", "Alamy", 678, 452], [35, "Collection of old US silver coins", "eBay", 678, 452], [36, "Antique US coins collection on white", "Wikipedia", 447, 447], [37, "Ancient Roman gold coins, front and back", "Wikimedia Commons", 347, 576], [38, "Pile of ancient silver and gold coins", "Pinterest", 691, 444], [39, "Table of coins at a coin show", "Flickr", 480, 640], [40, "Ancient bronze coin close up", "Reddit", 678, 452], [41, "Mixed old world coins on a table", "Pinterest", 554, 554], [42, "1909 Lincoln wheat cent penny", "Reddit", 738, 387], [43, "Holding an old coin between fingers", "Flickr", 415, 737], [44, "Philippine silver coins on dark background", "Etsy", 335, 597], [45, "Victorian silver coin close up", "eBay", 548, 559], [46, "Standing Liberty quarter dated 1927", "Reddit", 480, 640], [47, "Old US paper money, 100, 5 and 2 dollar bills", "eBay", 480, 640], [48, "Faded dollar bills background texture", "Pinterest", 380, 526], [49, "Presidents faces on dollar bills", "Pinterest", 225, 225], [50, "1935 silver certificate one dollar bill", "eBay", 387, 516], [51, "Coin collection with a magnifying glass", "Pinterest", 700, 438], [52, "Old Irish one pound note", "Wikipedia", 656, 304]];
 const MBILL="money-bill.png",MASP=1796/1620,MH=1.595;
 const MINIU="mini-card.png",SPD=[[619, 323], [399, 501], [470, 640], [379, 527], [480, 640], [447, 447], [554, 554], [194, 259], [352, 528], [450, 640], [350, 350], [447, 447], [365, 547], [447, 447], [547, 365], [225, 225], [638, 480], [259, 194], [438, 456], [259, 194], [447, 447], [447, 447], [510, 340], [225, 225], [225, 225], [359, 640], [502, 610], [267, 400], [554, 554], [256, 256], [528, 378], [335, 597], [480, 640], [287, 400], [321, 640], [603, 331], [400, 400], [225, 225], [167, 303], [300, 300], [225, 225], [228, 221], [383, 522], [474, 640], [640, 427], [547, 365], [120, 179], [447, 447], [640, 452]];
-const MSEL=()=>S.mtype==="coin"?{u:"money-coin.png",asp:1,h:1.205}:{u:MBILL,asp:MASP,h:MH};
-const LST=()=>S.money?MPH:PH,PDIR=()=>S.money?"m/":"p/",TILEH=()=>S.money?1.15:1.49,RXF=()=>S.book?/\b(books?|pages?)\b/i:S.money?/\b(money|coins?)\b/i:/\bcards?\b/i,CAPT=()=>S.mini?S.ncap:S.money?(S.mtype==="coin"?S.ccap:S.mcap):S.cap,SRCT=()=>S.mini?S.nsrc:S.money?(S.mtype==="coin"?S.csrc:S.msrc):S.src;
+const MB=[{id:'n1',type:'note',u:'money/n1.png',th:'money/t1.png',asp:MASP,h:MH,cap:'Folded $1 Bill',label:'$1'},{id:'n5',type:'note',u:'money/n5.png',th:'money/t5.png',asp:MASP,h:MH,cap:'Folded $5 Bill',label:'$5'},{id:'n10',type:'note',u:'money/n10.png',th:'money/t10.png',asp:MASP,h:MH,cap:'Folded $10 Bill',label:'$10'},{id:'n20',type:'note',u:'money/n20.png',th:'money/t20.png',asp:MASP,h:MH,cap:'Folded $20 Bill',label:'$20'},{id:'n50',type:'note',u:'money/n50.png',th:'money/t50.png',asp:MASP,h:MH,cap:'Folded $50 Bill',label:'$50'},{id:'n100',type:'note',u:'money/n100.png',th:'money/t100.png',asp:MASP,h:MH,cap:'Folded $100 Bill',label:'$100'},
+{id:'c25',type:'coin',u:'money/c25.png',th:'money/tc25.png',asp:1,h:24.26/25.4,cap:'Quarter',label:'Quarter'},{id:'cWL',type:'coin',u:'money/cWL.png',th:'money/tcWL.png',asp:1,h:30.61/25.4,cap:'Old Half Dollar',label:'Walking Liberty'},{id:'cK50',type:'coin',u:'money/cK50.png',th:'money/tcK50.png',asp:1,h:30.61/25.4,cap:'Half Dollar',label:'Kennedy Half'},{id:'cMD',type:'coin',u:'money/cMD.png',th:'money/tcMD.png',asp:1,h:38.1/25.4,cap:'Silver Dollar',label:'Morgan Dollar'}];
+let MUC=null;
+const MU=()=>MUC||(MUC=(()=>{try{return JSON.parse(localStorage.getItem('mitems')||'[]')}catch(e){return[]}})());
+const MALL=()=>MB.concat(MU().map(i=>({id:i.id,type:i.type,u:i.u,th:i.u,asp:i.mw/i.mh,h:i.mh/25.4,cap:i.cap,label:i.cap,user:true})));
+const MCUR=()=>{const a=MALL(),id=S.mid||(S.mtype==='coin'?'cWL':'n20');return a.find(x=>x.id===id)||a.find(x=>x.id==='n20')};
+const MSEL=()=>{const c=MCUR();return{u:c.u,asp:c.asp,h:c.h}};
+const MCAPN=()=>{const c=MCUR();return(S.mcaps&&S.mcaps[c.id])||c.cap};
+
+const LST=()=>S.money?MPH:PH,PDIR=()=>S.money?"m/":"p/",TILEH=()=>S.money?1.15:1.49,RXF=()=>S.book?/\b(books?|pages?)\b/i:S.money?/\b(money|coins?)\b/i:/\bcards?\b/i,CAPT=()=>S.mini?S.ncap:S.money?MCAPN():S.cap,SRCT=()=>S.mini?S.nsrc:S.money?S.msrc:S.src;
 const S={useCut:true,ppi:160,swap:false,deck:"#b3202a",img:null,pos:0,pics:[],cap:"Folded Playing Card",src:"Pinterest",mcap:"Folded $20 Bill",msrc:"Pinterest",mtype:"bill",nsz:100,mauto:true,msec:10,mshake:false,ncap:"Mini Playing Card",nsrc:"Pinterest",ccap:"Old Half Dollar",csrc:"Pinterest",motion:false,shake:false,delay:5};
 try{const o=JSON.parse(localStorage.getItem("fc2")||"{}");if(o.cap===undefined)delete o.pos;Object.assign(S,o)}catch(e){}
 S.useCut=true;S.img=null;if(S.mcap==="Folded Dollar Bill")S.mcap="Folded $20 Bill";if(S.ccap==="1918 Walking Liberty Half Dollar")S.ccap="Old Half Dollar";if(S.cap==="Red Playing Card")S.cap="Folded Playing Card";if(S.src==="Folded Card")S.src="Pinterest";if(!S.mv4){let sv={};try{sv=JSON.parse(localStorage.getItem('fc2')||'{}')}catch(e){}if(sv.nsz&&!sv.mv4)S.nsz=Math.min(110,Math.round(sv.nsz/0.97));S.mv4=1}if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){S.motion=false;S.shake=false;if(S.mshake){S.mshake=false;S.mauto=true}}if(!S.mv3){S.mauto=true;S.mshake=false;S.msec=10;S.mv3=1}if(S.mauto&&S.mshake)S.mauto=false;
@@ -806,7 +817,7 @@ $("#pp").oninput=e=>{S.ppi=+e.target.value;$("#pv").textContent=S.ppi;style();sa
 
 $('#pos').value=S.pos+1;$('#cap').value=CAPT();$('#src').value=SRCT();
 $('#pos').onchange=e=>{S.pos=Math.min(51,Math.max(0,(+e.target.value||1)-1));save()};
-$('#cap').oninput=e=>{const v=e.target.value;if(S.mini)S.ncap=v;else if(S.money){if(S.mtype==='coin')S.ccap=v;else S.mcap=v}else S.cap=v;save()};$('#src').oninput=e=>{const v=e.target.value;if(S.mini)S.nsrc=v;else if(S.money){if(S.mtype==='coin')S.csrc=v;else S.msrc=v}else S.src=v;save()};
+$('#cap').oninput=e=>{const v=e.target.value;if(S.mini)S.ncap=v;else if(S.money){S.mcaps=S.mcaps||{};S.mcaps[MCUR().id]=v}else S.cap=v;save()};$('#src').oninput=e=>{const v=e.target.value;if(S.mini)S.nsrc=v;else if(S.money){S.msrc=v}else S.src=v;save()};
 $("#tst").onclick=()=>{S.shake=!S.shake;save();tgs();cnUi();if(S.shake)perm();status()};
 $("#rst").onclick=()=>location.reload();
 $("#en").onclick=()=>{S.motion=!S.motion;if(!S.motion){g.x=g.y=0;lin.x=lin.y=0}save();tgs();cnUi();if(S.motion)perm();status()};setInterval(status,1000);
@@ -1066,6 +1077,53 @@ $('#pfit').onclick=()=>{const a=lsg2('pegfa'),f=lsg2('pegff');if(a)openPegEd(a,f
    if(ok){pgLs('pegfo',null);$('#pgm').textContent='Folded page photo saved.'}else{['pegf','pegfa','pegff'].forEach(k=>pgLs(k,null));alert('There is not enough room on this phone to save that photo.')}
    pegApply();pegLib();return}_s()}}
 pegLib();
+/* ---- Money Mode: notes and coins library + template editor ---- */
+function mSaveU(list){try{localStorage.setItem('mitems',JSON.stringify(list));MUC=list;return true}catch(e){MUC=null;return false}}
+function mLib(){const cur=MCUR();[['note','#mnlib','#mnfit','#mndel'],['coin','#mclib','#mcfit','#mcdel']].forEach(([t,id,fb,db])=>{const L=$(id);if(!L)return;L.innerHTML='';MALL().filter(x=>x.type===t).forEach(it=>{const b=document.createElement('button');b.type='button';b.className='lc mlc'+(it.id===cur.id?' on':'');const im=document.createElement('img');im.src=it.th;b.appendChild(im);const sp=document.createElement('small');sp.textContent=it.label;b.appendChild(sp);b.onclick=()=>{S.mid=it.id;S.mtype=t==='coin'?'coin':'bill';mRef()};L.appendChild(b)});
+ const u=cur.type===t&&cur.user;$(fb).disabled=!u;$(db).disabled=!u});
+ $('#mnbox').hidden=cur.type!=='note';$('#mcbox').hidden=cur.type!=='coin';document.querySelectorAll('#mnvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur.type));S.mrem=S.mrem||{};S.mrem[cur.type]=cur.id;
+ const n=MCUR();$('#mmn').textContent='Showing: '+n.label+(n.user?' (yours)':'')+' - lifts off at '+(n.h*25.4*(n.type==='coin'?1:1)).toFixed(1)+' mm tall.'}
+const _mUi=mUi;mUi=function(){_mUi();if(S.money)mLib()};
+let MFT='note';
+function mAdd(t){if(MU().length>=8){alert('You can add up to 8 of your own. Delete one first.');return}MFT=t;$('#mfi').click()}
+$('#mnadd').onclick=()=>mAdd('note');$('#mcadd').onclick=()=>mAdd('coin');
+$('#mfi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let art;try{art=await shrink(f,900)}catch(er){alert('That photo could not be opened.');return}openMoneyEd(MFT,art,null,null)};
+function mEdit(t){const c=MCUR(),it=MU().find(x=>x.id===c.id);if(!it||it.type!==t)return;openMoneyEd(t,it.art,it.fit,it)}
+$('#mnfit').onclick=()=>mEdit('note');$('#mcfit').onclick=()=>mEdit('coin');
+function mDel(t){const c=MCUR();if(!c.user||c.type!==t)return;if(!confirm('Delete "'+c.label+'"?'))return;mSaveU(MU().filter(x=>x.id!==c.id));if(S.mcaps)delete S.mcaps[c.id];S.mid=t==='coin'?'cWL':'n20';S.mtype=t==='coin'?'coin':'bill';mRef()}
+$('#mndel').onclick=()=>mDel('note');$('#mcdel').onclick=()=>mDel('coin');
+/* editor additions */
+(function(){const ed=$('#ed'),first=ed.querySelector('.edb'),d=document.createElement('div');d.id='edm';d.hidden=true;
+ d.innerHTML='<div class="edr"><span id="edmt">Size</span><input type="number" id="edmw" min="10" max="200" step="0.1" inputmode="decimal"><b id="edmx">&times;</b><input type="number" id="edmh" min="10" max="200" step="0.1" inputmode="decimal"><i>mm</i></div><div class="edr"><span>Name</span><input type="text" id="edmn" maxlength="30"></div><div class="edb"><button id="edmrot" type="button">Rotate 90&deg;</button></div>';
+ ed.insertBefore(d,first)})();
+const MEDK={note:{w:700,dw:37.7,dh:31.9},coin:{w:520,dw:30.61,dh:30.61}};
+function mMask(w,h,coin){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';if(coin){x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill()}else x.fillRect(0,0,w,h);return c}
+async function openMoneyEd(t,src,fit0,it){const[pa,li,ar]=await Promise.all([ld(pegPx()),ld(pegPx()),ld(src)]);if(!pa||!li||!ar)return;const K=MEDK[t],coin=t==='coin';
+ const mw=it?it.mw:K.dw,mh=it?it.mh:K.dh;const t0={w:TPL.w,h:TPL.h,bb:TPL.bb};TPL.w=K.w;TPL.h=Math.round(K.w*mh/mw);TPL.bb=[0,0,TPL.w,TPL.h];
+ const mm=mMask(TPL.w,TPL.h,coin),k=2,off=document.createElement('canvas');off.width=TPL.w*k;off.height=TPL.h*k;const def=defFit(ar);
+ ED={pa,mm,li,ar,src,isNew:!it,corner:'tl',t:orient(ar,'tl'),def,fit:Object.assign({},fit0||def),off,k,ghost:false,ptr:new Map(),s0:null,money:true,mt:t,mid:it?it.id:null,t0,mw,mh};
+ $('#edco').value='tl';$('#edco').parentElement.style.display='none';$('#edm').hidden=false;$('#edmw').value=mw;$('#edmh').value=mh;$('#edmh').hidden=$('#edmx').hidden=coin;$('#edmt').textContent=coin?'Width':'Size';$('#edmn').value=it?it.cap:(coin?'My coin':'My note');
+ $('#edr').min=-45;$('#edr').max=45;
+ $('#ed .edh').textContent=coin?'Slide, pinch and twist your coin photo so the coin fills the circle. Set the real coin width in mm.':'Slide, pinch and twist so your folded note fills the box. Use Tilt or Rotate to straighten the photo, then enter the real folded size in mm.';$('#eds').textContent='Save';
+ mEdSize(true);$('#ed').hidden=false;edSync();edRender()}
+function mEdSize(init){const E=ED;let w=+$('#edmw').value,h=E.mt==='coin'?w:+$('#edmh').value;if(!(w>=10&&w<=200&&h>=10&&h<=200)){w=E.mw;h=E.mh}
+ const nh=Math.round(TPL.w*h/w),oh=TPL.h;if(!init&&nh!==oh){E.fit.cy*=nh/oh;E.def=defFit(E.ar)}E.mw=w;E.mh=h;TPL.h=nh;TPL.bb=[0,0,TPL.w,nh];E.mm=mMask(TPL.w,nh,E.mt==='coin');E.off.width=TPL.w*E.k;E.off.height=nh*E.k;
+ const cv=$('#edc');cv.width=E.off.width;cv.height=E.off.height;const cw=Math.min(innerWidth-24,Math.max(230,(innerHeight-420)*TPL.w/TPL.h),520);cv.style.width=cw+'px';cv.style.height=(cw*TPL.h/TPL.w)+'px';if(!init){edSync();edRender()}}
+$('#edmw').onchange=$('#edmh').onchange=()=>{if(ED&&ED.money)mEdSize(false)};
+$('#edmrot').onclick=()=>{if(!ED||!ED.money)return;ED.fit.r=((ED.fit.r+90+180)%360+360)%360-180;edSync();edRender()};
+{const _sy=edSync;edSync=function(){if(ED&&ED.money){$('#edz').value=ED.fit.w/ED.def.w*100;$('#edr').value=ED.fit.r-Math.round(ED.fit.r/90)*90}else _sy()};
+ const _ro=$('#edr').oninput;$('#edr').oninput=e=>{if(ED&&ED.money){ED.fit.r=Math.round(ED.fit.r/90)*90+ +e.target.value;edRender()}else _ro(e)}}
+function mEdEnd(){if(!ED||!ED.money)return;TPL.w=ED.t0.w;TPL.h=ED.t0.h;TPL.bb=ED.t0.bb;$('#edco').parentElement.style.display='';$('#edm').hidden=true;$('#edr').min=-20;$('#edr').max=20;$('#ed .edh').textContent='Slide with one finger, pinch to zoom and twist. The art shows only through the red area.';$('#eds').textContent='Save card'}
+{const _x2=$('#edx').onclick,_s2=$('#eds').onclick;
+ $('#edx').onclick=()=>{mEdEnd();_x2()};
+ $('#eds').onclick=async()=>{if(ED&&ED.money){const E=ED;if(+$('#edmw').value!==E.mw||(E.mt!=='coin'&&+$('#edmh').value!==E.mh))mEdSize(false);const cv=document.createElement('canvas');cv.width=TPL.w;cv.height=TPL.h;const x=cv.getContext('2d');paint(x,1,E.t,E.fit,E.pa,E.mm,E.li);
+   const coin=E.mt==='coin',url=coin?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.9),cap=($('#edmn').value||'').trim()||(coin?'My coin':'My note');
+   const id=E.mid||('u'+Date.now().toString(36)),rec={id,type:E.mt,u:url,art:E.src,fit:E.fit,mw:E.mw,mh:E.mh,cap},list=MU().filter(z=>z.id!==id);list.push(rec);
+   const ok=mSaveU(list);mEdEnd();$('#ed').hidden=true;ED=null;
+   if(!ok){MUC=null;alert('There is not enough room on this phone to save that photo. Delete one of your own first.');return}
+   S.mid=id;S.mtype=coin?'coin':'bill';if(S.mcaps)delete S.mcaps[id];mRef();return}_s2()}}
+
+document.querySelectorAll('#mnvs button').forEach(b=>{b.onclick=()=>{const t=b.dataset.v,all=MALL(),id=(S.mrem&&S.mrem[t])||(t==='coin'?'cWL':'n20'),it=all.find(x=>x.id===id&&x.type===t)||all.find(x=>x.type===t);S.mid=it.id;S.mtype=t==='coin'?'coin':'bill';mRef()}});
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
