@@ -359,7 +359,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 44</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 45</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -1158,7 +1158,7 @@ function cmbUi(){const P=$('#cmbp');if(!P)return;P.hidden=!S.combo;if(!S.combo)r
 {const _m=mUi;mUi=function(){_m();cmbUi();if(S.combo&&S.book){const o=cmbOrder();$('#bkw').hidden=!(o.includes('easy')||o.includes('abc'));$('#pgw').hidden=true}}}
 function cmbFlags(v){S.abc=v==='abc';S.peg=v==='peg';BKF.length=0;BK.sel=-1;BK.picks=0;CB.lifted=false;buildCard().then(()=>{try{style()}catch(e){}})}
 {const _bb=bkBuild;bkBuild=function(sq){if(S.combo&&S.book&&!sq&&!CB.adv){CB.i=0;cmbFlags(cmbOrder()[0])}return _bb(sq)}}
-function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;BK.uf=false;resetCard();cmbFlags(o[CB.i]);BK.picks=1;const y=SC().scrollTop,tl=BK.tile&&document.body.contains(BK.tile)?BK.tile.querySelector('.im'):null;BK.gh=null;if(tl){const r=tl.getBoundingClientRect();BK.gh={l:r.left,t:r.top,w:r.width,h:r.height,sy:y}}CB.adv=true;try{bkBuild();SC().scrollTop=y}finally{CB.adv=false}}
+function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;BK.uf=false;resetCard();cmbFlags(o[CB.i]);BK.picks=1;const y=SC().scrollTop,tl=BK.tile&&document.body.contains(BK.tile)?BK.tile.querySelector('.im'):null;BK.gh=null;if(tl){const r=tl.getBoundingClientRect();BK.gh={l:r.left,t:r.top,w:r.width,h:r.height,sy:y}}CB.adv=true;try{bkBuild();SC().scrollTop=y}finally{CB.adv=false}if(BK.gh){const g=BK.gh,cx=g.l+g.w/2,cy=g.t+g.h/2;let best=null,bd=1e9;[$('#c0'),$('#c1')].forEach(col=>[...col.children].forEach(k=>{if(!k.dataset.u||k.classList.contains('rl'))return;const im=k.querySelector('.im');if(!im)return;const r=im.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy);if(r.height>0&&d<bd){bd=d;best=k}}));if(best){BK.tile=best;BK.gh=null}}}
 function cmbGhostRect(){const g=BK.gh,cs=SC().scrollTop;return{left:g.l,top:g.t+(g.sy-cs),width:g.w,height:g.h}}
 function cmbSelDone(){if(S.combo&&S.book&&bkCur===2&&!S.peg&&BK.sel>=0)cmbNext()}
 function cmbPool(v){return v==='peg'?bkXp().concat([PGI()]):v==='abc'?bkWItems().concat(bkXs()):BKP.filter(bkCx).map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
