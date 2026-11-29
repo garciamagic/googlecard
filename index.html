@@ -359,7 +359,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 37</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 38</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -1160,7 +1160,8 @@ function cmbFlags(v){S.abc=v==='abc';S.peg=v==='peg';BKF.length=0;BK.sel=-1;BK.p
 {const _bb=bkBuild;bkBuild=function(sq){if(S.combo&&S.book&&!sq&&!CB.adv){CB.i=0;cmbFlags(cmbOrder()[0])}return _bb(sq)}}
 function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;resetCard();cmbFlags(o[CB.i]);BK.picks=1;CB.adv=true;try{bkBuild();SC().scrollTop=0}finally{CB.adv=false}}
 function cmbSelDone(){if(S.combo&&S.book&&bkCur===2&&!S.peg&&BK.sel>=0)cmbNext()}
-function cmbRelPool(it){if(!(S.combo&&S.book&&bkCur===2)||BK.low||(it&&it.k==='x'))return null;const o=cmbOrder(),v=o[CB.i+1];if(!v)return null;if(v==='peg'&&CB.i+1===o.length-1)return bkXp().concat([PGI()]);return v==='peg'?bkOs().concat(bkXp()):v==='abc'?bkWItems():BKP.map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
+function cmbPool(v){return v==='peg'?bkXp().concat([PGI()]):v==='abc'?bkWItems().concat(bkXs()):BKP.map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
+function cmbRelPool(it){if(!(S.combo&&S.book&&bkCur===2))return null;const o=cmbOrder(),cur=o[CB.i],nx=o[CB.i+1];if(BK.low)return cmbPool(cur);if(it&&it.k==='x')return cmbPool(nx==='peg'?'peg':cur);return cmbPool(nx||cur)}
 {const _lf=lift;lift=function(np){const m=c.mode;_lf(np);if(m==='hidden'&&c.mode!=='hidden')CB.lifted=true}}
 setInterval(()=>{if(S.combo&&S.peg&&CB.lifted&&c.mode==='gone'){CB.lifted=false;cmbNext()}},400);
 
