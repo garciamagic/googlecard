@@ -359,7 +359,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 38</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 40</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -657,9 +657,9 @@ const BKB=[[0,"Library shelves full of old books…","Shutterstock",738,414],[1,
 const PG={done:false,opened:false,armed:false,changed:false,tile:null,tm:null,hits:[]};const BK={ord:[],tm:0,picks:0,sel:-1,moreN:0,busy:false,tile:null,low:false,ft:0,zs:1,zx:0,zy:0};let bkCur=0;const BKF=[];
 const bkSt=v=>/\bpages?\b/i.test(v)?2:/\bbooks?\b/i.test(v)?1:0;
 const bkPad=n=>String(n).padStart(2,'0');
-const bkXs=()=>BKP.filter(a=>a[0]==='x').map(a=>({k:'x',d:'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]})),bkOs=()=>BKP.filter(a=>a[0]==='o').map(a=>({k:'o',d:'o/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}));
+const bkXs=()=>BKP.filter(a=>a[0]==='x'&&bkCx(a)).map(a=>({k:'x',d:'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]})),bkOs=()=>BKP.filter(a=>a[0]==='o').map(a=>({k:'o',d:'o/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}));
 const bkXp=()=>bkXs().filter(x=>!(x.n===25||/marker/i.test(x.t)));
-const bkItems=st=>st===2&&S.peg?bkOs().concat(bkXp()):st===2&&S.abc?(BK.sel>=0?bkOs().concat(bkXs(),bkWItems().filter(x=>x.n===BK.sel)):bkWItems().concat(bkXs())):st===1?BKB.map(a=>({k:'b',d:'b/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]})):BKP.map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}));
+const bkItems=st=>st===2&&S.peg?bkOs().concat(bkXp()):st===2&&S.abc?(BK.sel>=0?bkOs().concat(bkXs(),bkWItems().filter(x=>x.n===BK.sel)):bkWItems().concat(bkXs())):st===1?BKB.map(a=>({k:'b',d:'b/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]})):BKP.filter(bkCx).map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}));
 const bkUrl=(it,fo)=>it.k==='p'?PEGP:it.k==='w'?'w/'+bkPad(it.n)+'.jpg':(fo?'f/':it.d)+bkPad(it.n)+'.jpg';
 const bkWItems=()=>BKW.map(a=>({k:'w',d:'w/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]}));
 const bkTU=it=>bkUrl(it,!S.abc&&it.k==='o'&&BK.sel===it.n);
@@ -1160,13 +1160,15 @@ function cmbFlags(v){S.abc=v==='abc';S.peg=v==='peg';BKF.length=0;BK.sel=-1;BK.p
 {const _bb=bkBuild;bkBuild=function(sq){if(S.combo&&S.book&&!sq&&!CB.adv){CB.i=0;cmbFlags(cmbOrder()[0])}return _bb(sq)}}
 function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;resetCard();cmbFlags(o[CB.i]);BK.picks=1;CB.adv=true;try{bkBuild();SC().scrollTop=0}finally{CB.adv=false}}
 function cmbSelDone(){if(S.combo&&S.book&&bkCur===2&&!S.peg&&BK.sel>=0)cmbNext()}
-function cmbPool(v){return v==='peg'?bkXp().concat([PGI()]):v==='abc'?bkWItems().concat(bkXs()):BKP.map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
+function cmbPool(v){return v==='peg'?bkXp().concat([PGI()]):v==='abc'?bkWItems().concat(bkXs()):BKP.filter(bkCx).map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
 function cmbRelPool(it){if(!(S.combo&&S.book&&bkCur===2))return null;const o=cmbOrder(),cur=o[CB.i],nx=o[CB.i+1];if(BK.low)return cmbPool(cur);if(it&&it.k==='x')return cmbPool(nx==='peg'?'peg':cur);return cmbPool(nx||cur)}
 {const _lf=lift;lift=function(np){const m=c.mode;_lf(np);if(m==='hidden'&&c.mode!=='hidden')CB.lifted=true}}
 setInterval(()=>{if(S.combo&&S.peg&&CB.lifted&&c.mode==='gone'){CB.lifted=false;cmbNext()}},400);
 
 function cmbPlacePeg(){if(!S.combo||!S.peg)return;const cw=(innerWidth-12)/2;let best=null,bd=1e9;[$('#c0'),$('#c1')].forEach(col=>[...col.children].forEach(k=>{if(!k.dataset.u||k.classList.contains('rl'))return;const r=k.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(r.height>0&&d<bd){bd=d;best=k}}));if(!best)return;
  const h=best.querySelector('.im').style.height,[tt]=bkTile(PGI(),cw);if(h)tt.querySelector('.im').style.height=h;best.replaceWith(tt);PG.tile=tt;PG.done=true;PG.opened=true}
+
+const bkCx=a=>!(S.combo&&a[0]==='x'&&(a[1]===22||a[1]===23));
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
