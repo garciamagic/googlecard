@@ -200,6 +200,26 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 #panel .sec .acts .btn{margin:0;background:#3a3b3f;color:#fff;font-size:15px}
 #panel .sec .acts .btn.dl{color:#f28b82}
 #panel .sec .acts .btn:disabled{opacity:.4}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:10px 0 0;padding:14px 16px;border-radius:12px;border:0;background:#3a3b3f;color:#fff;font-size:17px;font-weight:600;text-align:left}
+.mrow>span:first-child{flex:1}.mrow small{display:block;font-weight:400;font-size:13px;color:#9aa0a6;margin-top:2px}
+.mrow .pl{flex:none;padding:3px 12px;border-radius:999px;background:#5f6368;font-size:13px;font-weight:600}.mrow .pl.on{background:#34a853}
+.mrow .mch{flex:none;font-size:24px;color:#9aa0a6}
+#panel.inpg>#pmain{display:none}.pgm[hidden]{display:none}.pgm .sec label.row{margin-top:14px}
+#hsh{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;color:inherit;padding:0;text-align:left;font:inherit}
+#hsh h3{margin:14px 0 14px;font-size:19px;color:#fff}#hsh .chev{font-size:26px;color:#9aa0a6;transition:transform .2s;margin-right:2px}#hsh[aria-expanded=true] .chev{transform:rotate(90deg)}
+#hss:has(#hsb[hidden]){padding-bottom:2px}
+#panel .kbd{display:inline-block;background:#3c4043;border-radius:6px;padding:0 7px;font-weight:600;color:#fff}
+.insbox{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;margin:4px 0 18px;padding:14px 16px;border-radius:12px;border:0;background:var(--tile);color:var(--fg);font-size:17px;font-weight:600;text-align:left}
+.insbox small{display:block;font-weight:400;font-size:14px;color:#9aa0a6;margin-top:2px}.insbox .mch{font-size:24px;color:#9aa0a6}
+.slot[hidden]{display:none}
+#bkvs button,#cdvs button{padding:12px 4px;font-size:15px;white-space:nowrap}
+.flipOut{animation:flipOut .273s cubic-bezier(.55,0,.9,.6) forwards;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipIn{animation:flipIn .273s cubic-bezier(.1,.4,.45,1) forwards;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@keyframes flipOut{from{transform:perspective(1100px) rotateY(0)}to{transform:perspective(1100px) rotateY(90deg)}}
+@keyframes flipIn{from{transform:perspective(1100px) rotateY(-90deg)}to{transform:perspective(1100px) rotateY(0)}}
+@media (prefers-reduced-motion:reduce){.flipIn,.flipOut{animation:none}}
+#bkvs,#cdvs{margin-top:12px}
+
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
 
@@ -306,88 +326,18 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 <div id="card"></div>
 <button id="gear" aria-label="Settings">⚙︎</button>
 <div id="panel" hidden>
+<div id="pmain">
  <div class="ph"><h2>Settings</h2><button class="btn" id="cls2" type="button">Done</button></div>
- <button id="insb" type="button"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span style="font-size:24px;color:#9aa0a6">&#8250;</span></button>
+ <button id="insb" type="button" style="display:none"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span style="font-size:24px;color:#9aa0a6">&#8250;</span></button>
 
- <div class="sec" id="trs">
-  <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
-  <p class="d">This is the card that lifts off the screen when you tap it. Select a card below to use it.</p>
-  <div id="lib"></div>
-  <p id="libn" class="hint"></p>
-  <button class="btn tg opt" id="tfh" type="button">Flip left to right</button>
-  <button class="btn tg opt" id="tfv" type="button">Flip upside down</button>
-  <p class="hint">Flipping helps if you are left handed.</p>
-  <div class="acts"><label class="btn">+ Add a card back<input type="file" id="ta" accept="image/*" hidden></label><button class="btn" id="tfit">Adjust fit</button><button class="btn dl" id="tdel">Delete</button></div>
- </div>
-
- <div class="sec" data-bo="1">
-  <h3 data-t="Trigger Card Location|Trigger Image Location">Trigger Card Location</h3>
-  <p class="d" data-t="This is the location of your trigger card in your photo grid.|This is the location of your trigger image in your photo grid.">This is the location of your trigger card in your photo grid.</p>
-  <label for="pos">Which picture is it?</label>
-  <input type='number' id='pos' min='1' max='52' style='width:90px'>
-  <p class="hint">1 is the first picture at the top. The highest is 52.</p>
-  <label for="cap">Caption</label>
-  <input type='text' id='cap'>
-  <label for="src">Website name</label>
-  <input type='text' id='src'>
-  <p class="hint">Both show in small text under the picture.</p>
- </div>
-
- <div class="sec" data-bo="b">
-  <h3>Timing</h3>
-  <p class="d">What happens after you tap the trigger picture.</p>
-  <label for="dl"><span data-t="Wait before the card lifts off|Wait before the money lifts off">Wait before the card lifts off</span>: <span id="dv"></span> sec</label>
-  <input type="range" id="dl" min="0" max="30" step="1">
-  <label for="dt">Countdown dots</label>
-  <select id="dt" style="font-size:16px;padding:10px;border-radius:8px;background:#303134;color:#e8eaed;border:1px solid #3c4043;width:100%"><option value="top">Top edge of screen</option><option value="bottom">Just above the bottom bar</option><option value="off">Off</option></select>
-  <p class="hint">Small dots that count down. One disappears each second.</p>
-  <label class="row"><span>Start by touching and scrolling<small>Touch the picture and start scrolling to begin. Tapping it still works too.</small></span><input type="checkbox" id="sg"></label>
-  <label class="row"><span><span data-t="Card vanishes when you let go|Money vanishes when you let go">Card vanishes when you let go</span><small><span data-t="The card disappears when you lift your finger, instead of moving around.|The money disappears when you lift your finger, instead of moving around.">The card disappears when you lift your finger, instead of moving around.</span></small></span><input type="checkbox" id="vn"></label>
- </div>
-
- <div class="sec" data-bo="b">
-  <h3>Phone Movement</h3>
-  <p class="d" data-t="Let the card react when you move or shake your phone.|Let the money react when you move or shake your phone.">Let the card react when you move or shake your phone.</p>
-  <p id="ms" class="hint"></p>
-  <button class="btn tg opt" id="en" type="button" data-t="Card reacts to phone tilt|Money reacts to phone tilt">Card reacts to phone tilt</button>
-  <div id="tw"><label for="tl">Tilt strength: <span id="tv"></span></label><input type="range" id="tl" min="1" max="10" step="1"><p class="hint">1 is gentle. 10 is strong.</p></div>
-  <button class="btn tg opt" id="tst" type="button" data-t="Shake to let the card fall|Shake to let the money fall">Shake to let the card fall</button>
-  <div id="sw2"><label for="sl">Shake strength: <span id="sv"></span></label><input type="range" id="sl" min="1" max="10" step="1"><p class="hint">1 needs a hard shake. 10 needs only a light one.</p></div>
- </div>
-
- <div class="sec">
-  <h3>Performance Modes</h3>
-  <p class="d">Optional extras. Leave them off for the basic version.</p>
-  <button class="btn tg opt" id="bw" type="button">Blow mode<span class="bwa"> (Book Test Mode Active)</span></button>
-  <p class="hint" id="bwh">The card flutters as if you blew on it, then comes loose.</p>
-  <div id="bww" hidden>
-   <label for="bn">Flutters before it comes loose</label>
-   <select id="bn" style="font-size:16px;padding:10px;border-radius:8px;background:#303134;color:#e8eaed;border:1px solid #3c4043;width:100%"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
-   <label for="bd">Pause between flutters: <span id="bdv"></span> sec</label>
-   <input type="range" id="bd" min="1" max="15" step="1">
-   <p class="hint">Each flutter lasts about 2 seconds. Countdown dots run between flutters. The last flutter comes loose.</p>
-  </div>
-  <button class="btn tg opt" id="cn" type="button">Card Name Mode</button>
-  <p class="hint">Type the name of any card. The search bar only shows "what is my card?".</p>
-  <div id="cnw" hidden>
-   <p class="d">Spelling does not matter, for example "queen of hartz". When you press search, the caption under the trigger picture shows the corrected name.</p>
-   <label class="row"><span>Add "Signed" before the name</span><input type="checkbox" id="cns"></label>
-  </div>
-  <button class="btn tg opt" id="nm" type="button">Mini Card Mode</button>
-  <p class="hint">Search for "card" as usual. After a few seconds, every picture changes to the same card. Your trigger is a mini card.</p>
-  <div id="nmw" hidden><label class="row"><span>Timer Change<small>The pictures change by themselves after the search results appear.</small></span><input type="checkbox" id="nma"></label><div id="nsecw"><label for="nsec">Time before change: <span id="nsecv"></span> seconds</label><input type="range" id="nsec" min="3" max="30" step="1"></div><label class="row"><span>Shake Change<small>Shake your phone to change the pictures. Needs motion access.</small></span><input type="checkbox" id="nms"></label><p class="hint" id="nsh" hidden style="color:#f28b82">Motion access was denied, so shaking can't work yet. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.</p><label for="nsz">Mini card size: <span id="nszv"></span>%</label><input type="range" id="nsz" min="60" max="110" step="1"><p class="hint">100% is the recommended size. Make it smaller or larger if the card doesn't match the real one on your screen.</p></div>
-  <button class="btn tg opt" id="mm" type="button">Money Mode</button>
-  <p class="hint">Use money instead of a card. Search for "money" or "coins" in place of "card".</p>
-  <div id="mmw" hidden><label>What lifts off the screen?</label><div class="seg"><button type="button" id="mtb">$20 Bill</button><button type="button" id="mtc">Coin</button></div></div>
-  <button class="btn tg opt" id="bk" type="button">Book Test Mode</button>
-  <p class="hint">Search for "book" or "books". Then add "pages" to the search. The pages that open are full size and sharp.</p>
-  <div id="bkw" hidden><label class="row"><span>ABC Mode<small>The grid shows the Word Bank pages. After one stays open, the grid turns back to normal pages.</small></span><input type="checkbox" id="bka"></label><label class="row"><span>Small first image<small>The first picture you open is small and turns blocky when you zoom in. Everything after it opens full size.</small></span><input type="checkbox" id="bkl"></label><label for="bkh">Time before the page stays: <span id="bkhv"></span> seconds</label><input type="range" id="bkh" min="2" max="15" step="1"><p class="hint">If a full page stays open this long, it is the one that stays. After they close it, every other picture opens as itself.</p></div>
-  <button class="btn tg opt" id="pg" type="button">Pegasus Page Mode</button>
-  <p class="hint">Search for "book pages". After a fast scroll, the screen fills with pictures and one special page.</p>
-  <div id="pgw" hidden><label class="row"><span>Shake Change<small>Shake your phone to change the page to the folded page. Needs motion access.</small></span><input type="checkbox" id="pgs"></label><label class="row"><span>Timer Change<small>The page changes by itself after they close it.</small></span><input type="checkbox" id="pga"></label><div id="pgtw"><label for="pgt">Time before change: <span id="pgtv"></span> seconds</label><input type="range" id="pgt" min="2" max="30" step="1"></div><p class="hint" id="pgh" hidden style="color:#f28b82">Motion access was denied, so shaking can't work yet. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.</p><label for="pgf">Scroll speed needed: <span id="pgfv"></span></label><input type="range" id="pgf" min="1" max="10" step="1"><p class="hint">1 needs a very fast flick. 10 works with a gentler one.</p><div class="acts"><label class="btn">Choose page photo<input type="file" id="pgpi" accept="image/*" hidden></label><label class="btn">Choose folded page photo<input type="file" id="pgfi" accept="image/png" hidden></label><button class="btn" id="pgrs" type="button">Use original photos</button></div><p class="hint" id="pgm">Page photo: the photo they open and read. Folded page photo: a PNG of the folded page with the background removed (transparent).</p></div>
- </div>
-
- <div class="sec" id="advs">
+ <div class="sec" id="mds"><h3>Performance Modes</h3><p class="d">Tap a mode to open its instructions and settings. The app picks the mode from the words you search for.</p>
+<button type="button" class="mrow" data-m="card"><span>Card Mode<small>Search for "card"</small></span><span class="mch">&#8250;</span></button>
+<button type="button" class="mrow" data-m="money"><span>Money Mode<small>Search for "money" or "coins"</small></span><span class="mch">&#8250;</span></button>
+<button type="button" class="mrow" data-m="book"><span>Book Test Mode<small>Search for "book", then "book pages"</small></span><span class="mch">&#8250;</span></button>
+</div>
+<div class="sec" id="pmxs0"><h3>Phone Movement Access</h3><p class="d">Some features need your phone to share its motion. Tap the button, then choose Allow when your phone asks.</p><div class="acts"><button class="btn" id="pmx" type="button">Allow phone movement</button></div><p class="hint" id="pmxs"></p></div>
+<div class="sec" id="hss"><button type="button" id="hsh" aria-expanded="false"><h3>Add to Home Screen</h3><span class="chev">&#8250;</span></button><div id="hsb" hidden><p class="d">Do this once. The app then opens full screen, like a real app. Use Safari.</p><p class="d"><b>1.</b> Open the app's web address in Safari.<br><b>2.</b> Tap the Share button (a square with an arrow pointing up). If you do not see it, tap the three dots first.<br><b>3.</b> Scroll down and tap <b>Add to Home Screen</b>.<br><b>4.</b> Check that the name says <b>DG Card</b>. If you see an "Open as Web App" switch, leave it on.<br><b>5.</b> Tap <b>Add</b> in the top right.<br><b>6.</b> Open it from the new icon on your Home Screen. Always start the app from this icon.</p><p class="hint">Updated app? Delete the Home Screen icon and add it again so the phone loads the newest version.</p></div></div>
+<div class="sec" id="advs">
   <button type="button" id="advh" aria-expanded="false"><h3>Advanced Settings</h3><span class="chev">&#8250;</span></button>
   <div id="advb" hidden>
   <p class="d">Only change these if something looks wrong on your phone.</p>
@@ -401,77 +351,187 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 24</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 30</p></div>
+</div>
+<div id="store" hidden><div class="sec" id="trs">
+  <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
+  <p class="d">This is the card that lifts off the screen when you tap it. Select a card below to use it.</p>
+  <div id="lib"></div>
+  <p id="libn" class="hint"></p>
+  <button class="btn tg opt" id="tfh" type="button">Flip left to right</button>
+  <button class="btn tg opt" id="tfv" type="button">Flip upside down</button>
+  <p class="hint">Flipping helps if you are left handed.</p>
+  <div class="acts"><label class="btn">+ Add a card back<input type="file" id="ta" accept="image/*" hidden></label><button class="btn" id="tfit">Adjust fit</button><button class="btn dl" id="tdel">Delete</button></div>
+ </div>
+
+ <div class="sec" id="minisec"><h3>Mini Card Settings</h3><div id="nmw" hidden><label class="row"><span>Timer Change<small>The pictures change by themselves after the search results appear.</small></span><input type="checkbox" id="nma"></label><div id="nsecw"><label for="nsec">Time before change: <span id="nsecv"></span> seconds</label><input type="range" id="nsec" min="3" max="30" step="1"></div><label class="row"><span>Shake Change<small>Shake your phone to change the pictures. Needs motion access.</small></span><input type="checkbox" id="nms"></label><p class="hint" id="nsh" hidden style="color:#f28b82">Motion access was denied, so shaking can't work yet. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.</p><label for="nsz">Mini card size: <span id="nszv"></span>%</label><input type="range" id="nsz" min="60" max="110" step="1"><p class="hint">100% is the recommended size. Make it smaller or larger if the card doesn't match the real one on your screen.</p></div>
+  </div>
+<div class="sec" id="moneysec"><h3>What lifts off</h3><div id="mmw" hidden><label>What lifts off the screen?</label><div class="seg"><button type="button" id="mtb">$20 Bill</button><button type="button" id="mtc">Coin</button></div></div>
+  </div>
+<div class="sec" id="s-loc" data-bo="1">
+  <h3 data-t="Trigger Card Location|Trigger Image Location">Trigger Card Location</h3>
+  <p class="d" data-t="This is the location of your trigger card in your photo grid.|This is the location of your trigger image in your photo grid.">This is the location of your trigger card in your photo grid.</p>
+  <label for="pos">Which picture is it?</label>
+  <input type='number' id='pos' min='1' max='52' style='width:90px'>
+  <p class="hint">1 is the first picture at the top. The highest is 52.</p>
+  <label for="cap">Caption</label>
+  <input type='text' id='cap'>
+  <label for="src">Website name</label>
+  <input type='text' id='src'>
+  <p class="hint">Both show in small text under the picture.</p>
+ </div>
+
+ <div class="sec" id="s-tim" data-bo="b">
+  <h3>Timing</h3>
+  <p class="d">What happens after you tap the trigger picture.</p>
+  <label for="dl"><span data-t="Wait before the card lifts off|Wait before the money lifts off">Wait before the card lifts off</span>: <span id="dv"></span> sec</label>
+  <input type="range" id="dl" min="0" max="30" step="1">
+  <label for="dt">Countdown dots</label>
+  <select id="dt" style="font-size:16px;padding:10px;border-radius:8px;background:#303134;color:#e8eaed;border:1px solid #3c4043;width:100%"><option value="top">Top edge of screen</option><option value="bottom">Just above the bottom bar</option><option value="off">Off</option></select>
+  <p class="hint">Small dots that count down. One disappears each second.</p>
+  <label class="row"><span>Start by touching and scrolling<small>Touch the picture and start scrolling to begin. Tapping it still works too.</small></span><input type="checkbox" id="sg"></label>
+  <label class="row"><span><span data-t="Card vanishes when you let go|Money vanishes when you let go">Card vanishes when you let go</span><small><span data-t="The card disappears when you lift your finger, instead of moving around.|The money disappears when you lift your finger, instead of moving around.">The card disappears when you lift your finger, instead of moving around.</span></small></span><input type="checkbox" id="vn"></label>
+ </div>
+
+ <div class="sec" id="s-phn" data-bo="b">
+  <h3>Phone Movement</h3>
+  <p class="d" data-t="Let the card react when you move or shake your phone.|Let the money react when you move or shake your phone.">Let the card react when you move or shake your phone.</p>
+  <p id="ms" class="hint"></p>
+  <button class="btn tg opt" id="en" type="button" data-t="Card reacts to phone tilt|Money reacts to phone tilt">Card reacts to phone tilt</button>
+  <div id="tw"><label for="tl">Tilt strength: <span id="tv"></span></label><input type="range" id="tl" min="1" max="10" step="1"><p class="hint">1 is gentle. 10 is strong.</p></div>
+  <button class="btn tg opt" id="tst" type="button" data-t="Shake to let the card fall|Shake to let the money fall">Shake to let the card fall</button>
+  <div id="sw2"><label for="sl">Shake strength: <span id="sv"></span></label><input type="range" id="sl" min="1" max="10" step="1"><p class="hint">1 needs a hard shake. 10 needs only a light one.</p></div>
+ </div>
+
+ <div class="sec" id="blowsec"><button class="btn tg opt" id="bw" type="button">Blow mode<span class="bwa"> (Book Test Mode Active)</span></button>
+  <p class="hint" id="bwh">The card flutters as if you blew on it, then comes loose.</p>
+  <div id="bww" hidden>
+   <label for="bn">Flutters before it comes loose</label>
+   <select id="bn" style="font-size:16px;padding:10px;border-radius:8px;background:#303134;color:#e8eaed;border:1px solid #3c4043;width:100%"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+   <label for="bd">Pause between flutters: <span id="bdv"></span> sec</label>
+   <input type="range" id="bd" min="1" max="15" step="1">
+   <p class="hint">Each flutter lasts about 2 seconds. Countdown dots run between flutters. The last flutter comes loose.</p>
+  </div>
+  </div>
+<div class="sec" id="cnsec"><button class="btn tg opt" id="cn" type="button">Card Name Mode</button>
+  <p class="hint">Type the name of any card. The search bar only shows "what is my card?".</p>
+  <div id="cnw" hidden>
+   <p class="d">Spelling does not matter, for example "queen of hartz". When you press search, the caption under the trigger picture shows the corrected name.</p>
+   <label class="row"><span>Add "Signed" before the name</span><input type="checkbox" id="cns"></label>
+  </div>
+  </div>
+</div>
+<div id="legacy" hidden><button class="btn tg opt" id="nm" type="button">Mini Card Mode</button>
+  <p class="hint">Search for "card" as usual. After a few seconds, every picture changes to the same card. Your trigger is a mini card.</p>
+  <button class="btn tg opt" id="mm" type="button">Money Mode</button>
+  <p class="hint">Use money instead of a card. Search for "money" or "coins" in place of "card".</p>
+  <button class="btn tg opt" id="bk" type="button">Book Test Mode</button>
+  <p class="hint">Search for "book" or "books". Then add "pages" to the search. The pages that open are full size and sharp.</p>
+  <button class="btn tg opt" id="pg" type="button">Pegasus Page Mode</button>
+  <p class="hint">Search for "book pages". After a fast scroll, the screen fills with pictures and one special page.</p>
+  </div>
+<div class="pgm" id="pm-card" hidden><div class="ph"><h2>Card Mode</h2><button class="btn pmb" type="button">Back</button></div>
+<button type="button" class="insbox" data-m="card"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span class="mch">&#8250;</span></button>
+<div class="sec"><h3>Version</h3><div class="seg" id="cdvs"><button type="button" data-v="folded">Folded Card</button><button type="button" data-v="mini">Mini Card</button></div><p class="hint">Folded Card is the standard version. Mini Card changes every picture into the same small card.</p></div>
+<div class="slot" data-m="card"></div></div>
+<div class="pgm" id="pm-money" hidden><div class="ph"><h2>Money Mode</h2><button class="btn pmb" type="button">Back</button></div>
+<button type="button" class="insbox" data-m="money"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span class="mch">&#8250;</span></button>
+<div class="slot" data-m="money"></div></div>
+<div class="pgm" id="pm-book" hidden><div class="ph"><h2>Book Test Mode</h2><button class="btn pmb" type="button">Back</button></div>
+<button type="button" class="insbox" data-m="book"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span class="mch">&#8250;</span></button>
+<div class="sec"><h3>Version</h3><div class="seg" id="bkvs"><button type="button" data-v="easy">Easy</button><button type="button" data-v="abc">Advanced</button><button type="button" data-v="peg">Pegasus</button></div><p class="hint">Easy is the standard version. Advanced is ABC Mode. Pegasus uses a fast flick.</p></div>
+<div class="sec" id="booksec"><h3>Book Test Settings</h3><div id="bkw" hidden><label class="row" hidden style="display:none"><span>ABC Mode<small>The grid shows the Word Bank pages. After one stays open, the grid turns back to normal pages.</small></span><input type="checkbox" id="bka"></label><label class="row"><span>Small first image<small>The first picture you open is small and turns blocky when you zoom in. Everything after it opens full size.</small></span><input type="checkbox" id="bkl"></label><label for="bkh">Time before the page stays: <span id="bkhv"></span> seconds</label><input type="range" id="bkh" min="2" max="15" step="1"><p class="hint">If a full page stays open this long, it is the one that stays. After they close it, every other picture opens as itself.</p></div>
+  <div id="pgw" hidden><label class="row"><span>Shake Change<small>Shake your phone to change the page to the folded page. Needs motion access.</small></span><input type="checkbox" id="pgs"></label><label class="row"><span>Timer Change<small>The page changes by itself after they close it.</small></span><input type="checkbox" id="pga"></label><div id="pgtw"><label for="pgt">Time before change: <span id="pgtv"></span> seconds</label><input type="range" id="pgt" min="2" max="30" step="1"></div><p class="hint" id="pgh" hidden style="color:#f28b82">Motion access was denied, so shaking can't work yet. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.</p><label for="pgf">Scroll speed needed: <span id="pgfv"></span></label><input type="range" id="pgf" min="1" max="10" step="1"><p class="hint">1 needs a very fast flick. 10 works with a gentler one.</p><div class="acts"><label class="btn">Choose page photo<input type="file" id="pgpi" accept="image/*" hidden></label><label class="btn">Choose folded page photo<input type="file" id="pgfi" accept="image/png" hidden></label><button class="btn" id="pgrs" type="button">Use original photos</button></div><p class="hint" id="pgm">Page photo: the photo they open and read. Folded page photo: a PNG of the folded page with the background removed (transparent).</p></div>
+ </div>
+<div class="slot" data-m="book"></div></div>
  </div>
 <div id="ins" hidden>
  <div class="ph"><h2>Instructions</h2><button class="btn" id="insx" type="button">Back</button></div>
 
- <h3>Part 1: Using it</h3>
- <p class="sub">It looks and acts like a normal Google image search.</p>
-
- <div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
-
- <div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
+ <div id="insbody"></div>
+</div>
+<div id="insrc" hidden><div data-k="folded"><h3>Folded Card Mode</h3><p class="sub">It looks and acts like a normal Google image search.</p>
+<div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
+<div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
  <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for a word containing "card" or "cards", the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
-
- <div class="st"><div class="n">3</div><div><b>Search for anything that contains the word "card" or "cards".</b> Tap the search bar, type it, and tap search. Any of these work:
+<div class="st"><div class="n">3</div><div><b>Search for anything that contains the word "card" or "cards".</b> Tap the search bar, type it, and tap search. Any of these work:
  <div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>red playing cards</text></svg></div>
  <div style="margin-top:8px;color:#c4c7c5;font-size:14px">card &middot; cards &middot; red playing cards &middot; what's my card? &middot; deck of cards</div>
  <div class="tip" style="margin-top:10px">A search without the word "card" shows no photos. It says "Your search did not match any images", as Google does for a search with no results. Just search again with the word "card" in it.</div></div></div>
-
- <div class="st"><div class="n">4</div><div><b>Find your trigger card.</b> By default it is set to the 1st image. You can change its spot in Settings (under "Trigger Card Location", the box called "Which picture is it?").
+<div class="st"><div class="n">4</div><div><b>Find your trigger card.</b> By default it is set to the 1st image. You can change its spot in Settings (under "Trigger Card Location", the box called "Which picture is it?").
  <div class="pic"><svg width='170' height='150' viewBox='0 0 170 150'><rect x='0' y='0' width='170' height='150' rx='12' fill='#202124'/>
 <rect x='8' y='8' width='154' height='0' /><rect x='8' y='8' width='46' height='52' rx='5' fill='#3c4043'/><rect x='112' y='8' width='46' height='52' rx='5' fill='#3c4043'/><rect x='8' y='66' width='46' height='52' rx='5' fill='#3c4043'/><rect x='60' y='66' width='46' height='52' rx='5' fill='#3c4043'/><rect x='112' y='66' width='46' height='52' rx='5' fill='#3c4043'/>
 <rect x='60' y='6' width='50' height='56' rx='7' fill='none' stroke='#8ab4f8' stroke-width='3'/><image href='card.png' x='67' y='12' width='36' height='44' preserveAspectRatio='xMidYMid meet'/>
 <text x='85' y='146' fill='#8ab4f8' font-size='10' text-anchor='middle' font-family='Arial'>tap this one</text></svg></div></div></div>
-
- <div class="st"><div class="n">5</div><div><b>Tap that picture.</b> After a short delay (5 seconds unless you change it in Settings), the card lifts off the screen and grows to full size. Small dots at the top edge of the screen count down one per second. In Settings you can move them just above the bottom bar or turn them off.<div class="tip" style="margin-top:10px">Prefer not to tap? Turn on "Start by touching and scrolling" in Settings. Then touching the picture and starting to scroll begins the countdown. Tapping still works too.</div></div></div>
-
- <div class="st"><div class="n">6</div><div><b>Move it around.</b> Drag it with your finger or flick it so it bounces around your screen. It automatically settles at a natural angle so you can slide it off the screen with your thumb or finger.<div class="tip" style="margin-top:10px">Prefer not to slide the card off? Turn on "Card vanishes when you let go" in Settings. Then the card disappears the moment you let go.</div></div></div>
-
- <div class="st"><div class="n">7</div><div><b>Phone Motions (optional).</b> Turn on <span class="kbd">Card reacts to phone tilt</span> in Settings to allow the card to react to your phone's movement. Turn on <span class="kbd">Shake to let the card fall</span> and the card will pop out of its frame when you shake your phone.<div class="tip" style="margin-top:10px">If an "Undo Typing" box pops up when you shake your phone, go to your iPhone's Settings, then Accessibility, then Touch, and turn off <span class="kbd">Shake to Undo</span>.</div><div class="tip" style="margin-top:10px">If the screen turns sideways when you tilt your phone, swipe down from the top-right corner to open your iPhone's Control Center and tap <span class="kbd">Portrait Orientation Lock</span> (the padlock with a circular arrow).</div></div></div>
-
- <div class="st"><div class="n">8</div><div><b>Blow mode (optional).</b> In Settings, under Performance Modes, turn on <span class="kbd">Blow mode</span> to give the illusion that you are causing the card to react to you blowing on your screen. Tap the trigger image as usual. When the countdown ends, the card flutters and jitters like an old sticker coming unstuck in the wind. Settings lets you choose up to 3 flutters (the last one always comes loose) and how long the pause between them lasts. Between flutters the countdown dots run again to help with your timing. When it comes loose, it grows to full size and moves around the screen. From there it works as in steps 6 and 7.</div></div>
-
- <div class="st"><div class="n">9</div><div><b>Card Name Mode (optional).</b> In Settings, under Performance Modes, turn on <span class="kbd">Card Name Mode</span>. Tap the search bar and type the name of the card, for example "queen of hearts". Spelling does not matter, and the app fixes it. The search bar only ever shows "what is my card?" as you type. The phrase keeps pace with your typing, and pressing search always completes it. When the photos appear, the caption under the trigger image shows the card you typed.<div class="tip" style="margin-top:10px">A second switch in Settings adds the word "Signed" before the card name in that caption. Turn the mode off to search normally. Only one of Card Name Mode, Mini Card Mode, Money Mode and Book Test Mode can be on at a time.</div></div></div>
-<div class="st"><div class="n">10</div><div><b>Mini Card Mode (optional).</b> In Settings, under Performance Modes, turn on <span class="kbd">Mini Card Mode</span>. Search for "card" and choose Images as usual. By default, <span class="kbd">Timer Change</span> is on: the dots count down after the pictures appear, then every picture in the grid changes to the same card. Slowly shake your phone as the change happens. Use the slider to choose how many seconds to wait. Use the Mini card size slider if the card looks too big on your screen. Only one of Card Name Mode, Mini Card Mode, Money Mode and Book Test Mode can be on at a time.<div class="tip" style="margin-top:10px">Prefer to shake instead? Turn on <span class="kbd">Shake Change</span> (this turns off Timer Change) and shake your phone to change all the pictures. The first time you tap the screen, your phone may ask to allow motion. Choose Allow.</div></div></div>
-<div class="st"><div class="n">11</div><div><b>Money Mode (optional).</b> In Settings, under Performance Modes, turn on <span class="kbd">Money Mode</span>. Now search for <span class="kbd">money</span> or <span class="kbd">coins</span> instead of "card". The grid fills with money pictures, and your trigger picture is a folded $20 bill or a coin, whichever you pick in Settings. Everything else works the same way. Turn Money Mode off to go back to cards. Only one of Card Name Mode, Mini Card Mode, Money Mode and Book Test Mode can be on at a time.</div></div>
-<div class="st"><div class="n">12</div><div><b>Book Test Mode (optional).</b> In Settings, under Performance Modes, turn on <span class="kbd">Book Test Mode</span>.
-<div class="tip" style="margin-top:10px"><b>1.</b> Search for <span class="kbd">book</span> or <span class="kbd">books</span> and choose Images. The grid fills with book photos. It keeps going as you scroll.<br><b>2.</b> Add the word <span class="kbd">pages</span> to the search, for example "book pages". The grid now shows pages of text.<br><b>3.</b> Have them tap a page. The first one they open is small and blurry, so they choose another. Every page after that opens sharp. It starts with <b>Experience</b> and the page number is <b>317</b>.<br><b>4.</b> When a sharp page stays open for 5 seconds, that page is the one they keep. After they close it, every other picture opens as itself.<br><b>5.</b> To start over, press and hold the pictures for about a second.</div>
-<div class="tip" style="margin-top:10px"><b>ABC Mode.</b> Turn on <span class="kbd">ABC Mode</span> under Book Test Mode in Settings. It works the same way, but the grid is filled with Word Bank pages instead of the standard pages. Every word over 7 letters on them comes from this sentence, and each word starts with its letter. When a page stays open for 5 seconds and they close it, the grid fills with normal pages. The page they kept stays a Word Bank page.<br><i>"Adventurous Brothers Carefully Discovered Extraordinary Fortunes, Generating International Headlines, which Produced Numerous Scientific Journals with Remarkable Knowledge of Legendary Mysteries that Overturned Traditional Questions about Unexplored Villages and Wilderness."</i><br>If they give you the first letter of the word they chose, you know the word.</div>
-<div class="tip" style="margin-top:10px">In Settings you can turn off <span class="kbd">Small first image</span> (so the first page is sharp) and change the 5 seconds with <span class="kbd">Time before the page stays</span>.</div></div></div>
-<div class="st"><div class="n">13</div><div><b>Pegasus Page Mode (optional).</b> In Settings, under Performance Modes, turn on <span class="kbd">Pegasus Page Mode</span>.
-<div class="tip" style="margin-top:10px"><b>1.</b> Search for <span class="kbd">book</span> and choose Images. Then add the word <span class="kbd">pages</span> to search for "book pages".<br><b>2.</b> Scroll the pictures with a fast flick and let them slow down on their own. Slow scrolling does nothing. As the pictures slow down, the screen fills with photos, a Related searches section and one special page.<br><b>3.</b> Have them open the special page and look at it.<br><b>4.</b> Take the phone back and close the page. After a few seconds the page changes to a folded page. (You can switch to shaking the phone in Settings.)<br><b>5.</b> Tap the folded page. It works like the folded card: the countdown runs, it lifts off the screen and you can slide it away.<br><b>6.</b> Press and hold the pictures to start over.</div>
-<div class="tip" style="margin-top:10px">In Settings, <span class="kbd">Timer Change</span> is on and makes the page fold by itself after they close it (turn on <span class="kbd">Shake Change</span> to use shaking instead). Use <span class="kbd">Choose page photo</span> to use your own page photo. You can also change <span class="kbd">Scroll speed needed</span> if the special page does not appear after a fast flick. The Timing and Phone Movement settings work for the folded page as they do for the card.</div></div></div>
-
- <h3 style="margin-top:8px">Practice and reset</h3>
- <div class="st"><div class="n">&#8635;</div><div><b>Double tap anywhere</b> to put the folded card back on the page, ready to practice again, without starting the countdown.</div></div>
- <div class="st"><div class="n">&#8635;</div><div><b>Tap the Google logo</b> at the top to start over from the blank home page.</div></div>
-
- <div class="tip">Open Settings any time with the small gear in the top left corner of the home page. If the card on screen does not match the real one in size, tap "Advanced Settings" at the bottom of Settings and use "Card size".</div>
-
- <hr>
- <h3>Part 2: Add it to your iPhone Home Screen</h3>
- <p class="sub">Do this once. The app then opens full screen, with no Safari bars, like a real app. Use Safari, not another browser.</p>
-
- <div class="st"><div class="n">1</div><div><b>Open the app's web address in Safari.</b> The address is the one you were given.</div></div>
-
- <div class="st"><div class="n">2</div><div><b>Tap the Share button.</b> It is a square with an arrow pointing up, in Safari's bottom bar. If you do not see it, tap the three dots first.
- <div class="pic"><svg width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='#8ab4f8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 15V3M8 7l4-4 4 4'/><path d='M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1'/></svg><span style="color:#9aa0a6">or</span><svg width='26' height='26' viewBox='0 0 24 24' fill='#e8eaed'><circle cx='5' cy='12' r='2'/><circle cx='12' cy='12' r='2'/><circle cx='19' cy='12' r='2'/></svg></div></div></div>
-
- <div class="st"><div class="n">3</div><div><b>Scroll down the list and tap "Add to Home Screen".</b>
- <div class="pic" style="justify-content:flex-start"><div style="display:flex;align-items:center;justify-content:space-between;width:100%;background:#303134;border-radius:12px;padding:12px 14px;box-sizing:border-box"><span>Add to Home Screen</span><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#e8eaed' stroke-width='1.8' stroke-linecap='round'><rect x='3' y='3' width='18' height='18' rx='4'/><path d='M12 8v8M8 12h8'/></svg></div></div></div></div>
-
- <div class="st"><div class="n">4</div><div><b>Check the name,</b> it should say <b>DG Card</b>. If you see an "Open as Web App" switch, leave it turned on.</div></div>
-
- <div class="st"><div class="n">5</div><div><b>Tap "Add"</b> in the top right corner.
- <div class="pic"><span style="background:#1a73e8;color:#fff;border-radius:18px;padding:8px 22px;font-weight:600">Add</span></div></div></div>
-
- <div class="st"><div class="n">6</div><div><b>Open it from your Home Screen.</b> Find the new <b>DG Card</b> icon and tap it. From now on always start the app from this icon.</div></div>
-
- <div class="tip">Tip: if the bottom of the screen looks cut off or the bar sits too high, open Settings and scroll to the bottom and tap "Advanced Settings". Use "Lower the bottom bar" until it sits at the very bottom, and make sure "Scroll the whole page" is turned on.</div>
- <div class="tip">Updated app? Delete the Home Screen icon and add it again so the phone loads the newest version.</div>
-</div>
+<div class="st"><div class="n">5</div><div><b>Tap that picture.</b> After a short delay (5 seconds unless you change it in Settings), the card lifts off the screen and grows to full size. Small dots at the top edge of the screen count down one per second. In Settings you can move them just above the bottom bar or turn them off.<div class="tip" style="margin-top:10px">Prefer not to tap? Turn on "Start by touching and scrolling" in Settings. Then touching the picture and starting to scroll begins the countdown. Tapping still works too.</div></div></div>
+<div class="st"><div class="n">6</div><div><b>Move it around.</b> Drag it with your finger or flick it so it bounces around your screen. It automatically settles at a natural angle so you can slide it off the screen with your thumb or finger.<div class="tip" style="margin-top:10px">Prefer not to slide the card off? Turn on "Card vanishes when you let go" in Settings. Then the card disappears the moment you let go.</div></div></div>
+<div class="st"><div class="n">7</div><div><b>Phone Motions (optional).</b> Turn on <span class="kbd">Card reacts to phone tilt</span> in Settings to allow the card to react to your phone's movement. Turn on <span class="kbd">Shake to let the card fall</span> and the card will pop out of its frame when you shake your phone.<div class="tip" style="margin-top:10px">If an "Undo Typing" box pops up when you shake your phone, go to your iPhone's Settings, then Accessibility, then Touch, and turn off <span class="kbd">Shake to Undo</span>.</div><div class="tip" style="margin-top:10px">If the screen turns sideways when you tilt your phone, swipe down from the top-right corner to open your iPhone's Control Center and tap <span class="kbd">Portrait Orientation Lock</span> (the padlock with a circular arrow).</div></div></div>
+<div class="st"><div class="n">8</div><div><b>Blow mode (optional).</b> In this mode's settings, turn on <span class="kbd">Blow mode</span> to give the illusion that you are causing the card to react to you blowing on your screen. Tap the trigger image as usual. When the countdown ends, the card flutters and jitters like an old sticker coming unstuck in the wind. Settings lets you choose up to 3 flutters (the last one always comes loose) and how long the pause between them lasts. Between flutters the countdown dots run again to help with your timing. When it comes loose, it grows to full size and moves around the screen. From there it works as in the steps before.</div></div>
+<div class="st"><div class="n">9</div><div><b>Card Name Mode (optional).</b> In the Folded Card settings, turn on <span class="kbd">Card Name Mode</span>. Tap the search bar and type the name of the card, for example "queen of hearts". Spelling does not matter, and the app fixes it. The search bar only ever shows "what is my card?" as you type. The phrase keeps pace with your typing, so it is complete by the time you finish. Pressing search always completes it. Press search. When the photos appear, the caption under the trigger image shows the card you typed.<div class="tip" style="margin-top:10px">A second switch adds the word "Signed" before the card name in that caption. Turn the mode off to search normally. While it is on, only card searches work.</div></div></div>
+<h3 style="margin-top:8px">Practice and reset</h3>
+<div class="st"><div class="n">&#8635;</div><div><b>Double tap anywhere</b> to put the folded card back on the page, ready to practice again, without starting the countdown.</div></div>
+<div class="st"><div class="n">&#8635;</div><div><b>Tap the Google logo</b> at the top to start over from the blank home page.</div></div>
+<div class="tip">Open Settings any time with the small gear in the top left corner of the home page. If the card on screen does not match the real one in size, tap "Advanced Settings" at the bottom of Settings and use "Card size".</div></div><div data-k="mini"><h3>Mini Card Mode</h3><p class="sub">It looks and acts like a normal Google image search.</p>
+<div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
+<div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
+ <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for a word containing "card" or "cards", the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
+<div class="st"><div class="n">3</div><div><b>Search for anything that contains the word "card" or "cards".</b> Tap the search bar, type it, and tap search. Any of these work:
+ <div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>red playing cards</text></svg></div>
+ <div style="margin-top:8px;color:#c4c7c5;font-size:14px">card &middot; cards &middot; red playing cards &middot; what's my card? &middot; deck of cards</div>
+ <div class="tip" style="margin-top:10px">A search without the word "card" shows no photos. It says "Your search did not match any images", as Google does for a search with no results. Just search again with the word "card" in it.</div></div></div>
+<div class="st"><div class="n">4</div><div><b>Wait for the change.</b> By default, <span class="kbd">Timer Change</span> is on: the dots count down after the pictures appear, then every picture in the grid changes to the same card. Slowly shake your phone as the change happens to make the change look magical. Use the slider to choose how many seconds to wait. Use the <span class="kbd">Mini card size</span> slider if the card looks too big on your screen.<div class="tip" style="margin-top:10px">Prefer to shake instead? Turn on <span class="kbd">Shake Change</span> (this turns off Timer Change) and shake your phone to change all the pictures. The first time you tap the screen, your phone may ask to allow motion. Choose Allow.</div></div></div>
+<div class="st"><div class="n">5</div><div><b>Tap that picture.</b> After a short delay (5 seconds unless you change it in Settings), the card lifts off the screen and grows to full size. Small dots at the top edge of the screen count down one per second. In Settings you can move them just above the bottom bar or turn them off.<div class="tip" style="margin-top:10px">Prefer not to tap? Turn on "Start by touching and scrolling" in Settings. Then touching the picture and starting to scroll begins the countdown. Tapping still works too.</div></div></div>
+<div class="st"><div class="n">6</div><div><b>Move it around.</b> Drag it with your finger or flick it so it bounces around your screen. It automatically settles at a natural angle so you can slide it off the screen with your thumb or finger.<div class="tip" style="margin-top:10px">Prefer not to slide the card off? Turn on "Card vanishes when you let go" in Settings. Then the card disappears the moment you let go.</div></div></div>
+<div class="st"><div class="n">7</div><div><b>Phone Motions (optional).</b> Turn on <span class="kbd">Card reacts to phone tilt</span> in Settings to allow the card to react to your phone's movement. Turn on <span class="kbd">Shake to let the card fall</span> and the card will pop out of its frame when you shake your phone.<div class="tip" style="margin-top:10px">If an "Undo Typing" box pops up when you shake your phone, go to your iPhone's Settings, then Accessibility, then Touch, and turn off <span class="kbd">Shake to Undo</span>.</div><div class="tip" style="margin-top:10px">If the screen turns sideways when you tilt your phone, swipe down from the top-right corner to open your iPhone's Control Center and tap <span class="kbd">Portrait Orientation Lock</span> (the padlock with a circular arrow).</div></div></div>
+<div class="st"><div class="n">8</div><div><b>Blow mode (optional).</b> In this mode's settings, turn on <span class="kbd">Blow mode</span> to give the illusion that you are causing the card to react to you blowing on your screen. Tap the trigger image as usual. When the countdown ends, the card flutters and jitters like an old sticker coming unstuck in the wind. Settings lets you choose up to 3 flutters (the last one always comes loose) and how long the pause between them lasts. Between flutters the countdown dots run again to help with your timing. When it comes loose, it grows to full size and moves around the screen. From there it works as in the steps before.</div></div>
+<h3 style="margin-top:8px">Practice and reset</h3>
+<div class="st"><div class="n">&#8635;</div><div><b>Double tap anywhere</b> to put the folded card back on the page, ready to practice again, without starting the countdown.</div></div>
+<div class="st"><div class="n">&#8635;</div><div><b>Tap the Google logo</b> at the top to start over from the blank home page.</div></div>
+<div class="tip">Open Settings any time with the small gear in the top left corner of the home page. If the card on screen does not match the real one in size, tap "Advanced Settings" at the bottom of Settings and use "Card size".</div></div><div data-k="money"><h3>Money Mode</h3><p class="sub">It looks and acts like a normal Google image search.</p>
+<div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
+<div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
+ <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for one of the search words, the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
+<div class="st"><div class="n">3</div><div><b>Search for money or coins.</b> Tap the search bar, type it, and tap search. Any of these work:<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>money</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">money &middot; coins &middot; old coins &middot; dollar bills</div></div></div>
+<div class="st"><div class="n">4</div><div><b>Find your trigger picture.</b> The grid fills with money pictures. Your trigger picture is a folded $20 bill or a coin, whichever you pick in the Money Mode settings. By default it is the 1st image. You can change its spot in the settings (the box called "Which picture is it?").</div></div>
+<div class="st"><div class="n">5</div><div><b>Tap that picture.</b> After a short delay (5 seconds unless you change it in Settings), the card lifts off the screen and grows to full size. Small dots at the top edge of the screen count down one per second. In Settings you can move them just above the bottom bar or turn them off.<div class="tip" style="margin-top:10px">Prefer not to tap? Turn on "Start by touching and scrolling" in Settings. Then touching the picture and starting to scroll begins the countdown. Tapping still works too.</div></div></div>
+<div class="st"><div class="n">6</div><div><b>Move it around.</b> Drag it with your finger or flick it so it bounces around your screen. It automatically settles at a natural angle so you can slide it off the screen with your thumb or finger.<div class="tip" style="margin-top:10px">Prefer not to slide the card off? Turn on "Card vanishes when you let go" in Settings. Then the card disappears the moment you let go.</div></div></div>
+<div class="st"><div class="n">7</div><div><b>Phone Motions (optional).</b> Turn on <span class="kbd">Card reacts to phone tilt</span> in Settings to allow the card to react to your phone's movement. Turn on <span class="kbd">Shake to let the card fall</span> and the card will pop out of its frame when you shake your phone.<div class="tip" style="margin-top:10px">If an "Undo Typing" box pops up when you shake your phone, go to your iPhone's Settings, then Accessibility, then Touch, and turn off <span class="kbd">Shake to Undo</span>.</div><div class="tip" style="margin-top:10px">If the screen turns sideways when you tilt your phone, swipe down from the top-right corner to open your iPhone's Control Center and tap <span class="kbd">Portrait Orientation Lock</span> (the padlock with a circular arrow).</div></div></div>
+<div class="st"><div class="n">8</div><div><b>Blow mode (optional).</b> In this mode's settings, turn on <span class="kbd">Blow mode</span> to give the illusion that you are causing the card to react to you blowing on your screen. Tap the trigger image as usual. When the countdown ends, the card flutters and jitters like an old sticker coming unstuck in the wind. Settings lets you choose up to 3 flutters (the last one always comes loose) and how long the pause between them lasts. Between flutters the countdown dots run again to help with your timing. When it comes loose, it grows to full size and moves around the screen. From there it works as in the steps before.</div></div>
+<h3 style="margin-top:8px">Practice and reset</h3>
+<div class="st"><div class="n">&#8635;</div><div><b>Double tap anywhere</b> to put the folded card back on the page, ready to practice again, without starting the countdown.</div></div>
+<div class="st"><div class="n">&#8635;</div><div><b>Tap the Google logo</b> at the top to start over from the blank home page.</div></div>
+<div class="tip">Open Settings any time with the small gear in the top left corner of the home page. If the card on screen does not match the real one in size, tap "Advanced Settings" at the bottom of Settings and use "Card size".</div></div><div data-k="easy"><h3>Book Test Mode: Easy</h3><p class="sub">It looks and acts like a normal Google image search.</p>
+<div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
+<div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
+ <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for one of the search words, the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
+<div class="st"><div class="n">3</div><div><b>Search for book or books.</b> Tap the search bar, type it, and tap search.<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>books</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">The grid fills with book photos. It keeps going as you scroll.</div></div></div>
+<div class="st"><div class="n">4</div><div><b>Add the word pages</b> to the search, for example "book pages".<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>book pages</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">The grid now shows pages of text.</div></div></div>
+<div class="st"><div class="n">5</div><div><b>Have them tap a page.</b> The first one they open is small and blurry, so they choose another. Every page after that opens sharp. It starts with <b>Experience</b> and the page number is <b>317</b>.<div class="tip" style="margin-top:10px">In the settings you can turn off <span class="kbd">Small first image</span> so the first page is sharp too.</div></div></div>
+<div class="st"><div class="n">6</div><div><b>Let the page stay open.</b> When a sharp page stays open for 5 seconds, that page is the one they keep. After they close it, every other picture opens as itself. You can change the 5 seconds with <span class="kbd">Time before the page stays</span>.</div></div>
+<div class="st"><div class="n">7</div><div><b>Start over.</b> Press and hold the pictures for about a second.</div></div></div><div data-k="abc"><h3>Book Test Mode: Advanced</h3><p class="sub">Advanced uses ABC Mode and the Word Bank pages.</p>
+<div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
+<div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
+ <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for one of the search words, the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
+<div class="st"><div class="n">3</div><div><b>Search for book or books.</b> Tap the search bar, type it, and tap search.<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>books</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">The grid fills with book photos. It keeps going as you scroll.</div></div></div>
+<div class="st"><div class="n">4</div><div><b>Add the word pages</b> to the search, for example "book pages".<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>book pages</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">The grid now shows pages of text.</div></div></div>
+<div class="st"><div class="n">5</div><div><b>The grid shows Word Bank pages and photos</b> instead of the normal pages. Every word over 7 letters on a Word Bank page comes from the sentence below, and each word starts with its letter.<div class="tip" style="margin-top:10px"><i>Adventurous Brothers Carefully Discovered Extraordinary Fortunes, Generating International Headlines, which Produced Numerous Scientific Journals with Remarkable Knowledge of Legendary Mysteries that Overturned Traditional Questions about Unexplored Villages and Wilderness.</i></div></div></div>
+<div class="st"><div class="n">6</div><div><b>Have them open a page</b> and think of any large word on it. If they tell you its first letter, you know the word.</div></div>
+<div class="st"><div class="n">7</div><div><b>Let the page stay open.</b> If a page stays open for 5 seconds and they close it, the grid fills with the normal pages. The page they kept stays a Word Bank page.</div></div>
+<div class="st"><div class="n">8</div><div><b>Start over.</b> Press and hold the pictures for about a second.</div></div></div><div data-k="peg"><h3>Book Test Mode: Pegasus</h3><p class="sub">It looks and acts like a normal Google image search.</p>
+<div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
+<div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
+ <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for one of the search words, the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
+<div class="st"><div class="n">3</div><div><b>Search for book, then add pages.</b> Search for <span class="kbd">book</span> and choose Images. Then add the word <span class="kbd">pages</span> to search for "book pages".<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>book pages</text></svg></div></div></div>
+<div class="st"><div class="n">4</div><div><b>Scroll with a fast flick</b> and let the pictures slow down on their own. Slow scrolling does nothing. As the pictures slow down, the screen fills with photos, a Related searches section and one special page.</div></div>
+<div class="st"><div class="n">5</div><div><b>Have them open the special page</b> and look at it.</div></div>
+<div class="st"><div class="n">6</div><div><b>Take the phone back and close the page.</b> After a few seconds the page changes to a folded page. In the settings you can change the number of seconds, or turn on <span class="kbd">Shake Change</span> to slowly shake the phone instead. You can also use your own photos there.</div></div>
+<div class="st"><div class="n">7</div><div><b>Tap the folded page.</b> It works like the folded card: the countdown runs, it lifts off the screen and grows to full size. Drag it, flick it or slide it off the screen.</div></div>
+<div class="st"><div class="n">8</div><div><b>Phone Motions (optional).</b> Turn on <span class="kbd">Card reacts to phone tilt</span> in Settings to allow the card to react to your phone's movement. Turn on <span class="kbd">Shake to let the card fall</span> and the card will pop out of its frame when you shake your phone.<div class="tip" style="margin-top:10px">If an "Undo Typing" box pops up when you shake your phone, go to your iPhone's Settings, then Accessibility, then Touch, and turn off <span class="kbd">Shake to Undo</span>.</div><div class="tip" style="margin-top:10px">If the screen turns sideways when you tilt your phone, swipe down from the top-right corner to open your iPhone's Control Center and tap <span class="kbd">Portrait Orientation Lock</span> (the padlock with a circular arrow).</div></div></div>
+<div class="st"><div class="n">9</div><div><b>Blow mode (optional).</b> In this mode's settings, turn on <span class="kbd">Blow mode</span> to give the illusion that you are causing the card to react to you blowing on your screen. Tap the trigger image as usual. When the countdown ends, the card flutters and jitters like an old sticker coming unstuck in the wind. Settings lets you choose up to 3 flutters (the last one always comes loose) and how long the pause between them lasts. Between flutters the countdown dots run again to help with your timing. When it comes loose, it grows to full size and moves around the screen. From there it works as in the steps before.</div></div>
+<h3 style="margin-top:8px">Practice and reset</h3>
+<div class="st"><div class="n">&#8635;</div><div><b>Double tap anywhere</b> to put the folded card back on the page, ready to practice again, without starting the countdown.</div></div>
+<div class="st"><div class="n">&#8635;</div><div><b>Tap the Google logo</b> at the top to start over from the blank home page.</div></div>
+<div class="tip">Open Settings any time with the small gear in the top left corner of the home page. If the card on screen does not match the real one in size, tap "Advanced Settings" at the bottom of Settings and use "Card size".</div></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const CARD="card.png",ASP=474/640;let CARDURL=CARD;const PEGP0="pegasus/p.jpg",PEGF0="pegasus/f.png",lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};let PEGP=lsg("pegp")||PEGP0,PEGF=lsg("pegf")||PEGF0,PEGASP=474/640,PEGW=1086,PEGH=1448;function pegLoad(){const a=new Image();a.onload=()=>{PEGW=a.naturalWidth;PEGH=a.naturalHeight};a.src=PEGP;const b=new Image();b.onload=()=>{if(b.naturalHeight){PEGASP=b.naturalWidth/b.naturalHeight;try{if(S.peg){CARDURL=PEGF;style()}}catch(e){}}};b.src=PEGF}pegLoad();
@@ -486,6 +546,9 @@ S.useCut=true;S.img=null;if(S.mcap==="Folded Dollar Bill")S.mcap="Folded $20 Bil
 if(!Array.isArray(S.cards)){S.cards=[];S.sel=-1;if(S.art){S.cards.push({art:S.art,fit:S.fit||null,corner:S.corner||'tl'});S.sel=0}}
 if(typeof S.sel!=="number"||S.sel>=S.cards.length)S.sel=-1;
 const applySel=()=>{const k=S.cards[S.sel];S.art=k?k.art:null;S.fit=k?k.fit:null;S.corner=k?k.corner:'tl'};applySel();
+if(S.eBook===undefined){S.eMini=!!S.mini;S.pgOn=!!S.peg}
+S.eMoney=true;S.eBook=true;
+S.money=false;S.book=false;S.peg=false;S.mini=!!S.eMini;
 const save=()=>{try{const o=Object.assign({},S);delete o.art;delete o.fit;delete o.corner;delete o.img;localStorage.setItem("fc2",JSON.stringify(o))}catch(e){}};
 const card=$("#card");let W=innerWidth,H=innerHeight,thumb=null,thumbSc=1,thumbRot=0;
 const c={x:0,y:0,vx:0,vy:0,a:0,w:0,s:1,mode:"hidden"};
@@ -498,7 +561,7 @@ function mk(w,h,col,r,img,bd){const e=document.createElement("div");e.className=
 function style(){const[w,h]=dims();card.style.width=w+"px";card.style.height=h+"px";card.style.setProperty("--c",S.deck);
  const ci=cimg();card.style.backgroundImage=ci?"url("+ci+")":"";card.classList.toggle("img",!!ci);card.classList.toggle("cut",ci===CARDURL)}
 function draw(){const[w,h]=dims();card.style.transform="translate("+(c.x-w/2)+"px,"+(c.y-h/2)+"px) rotate("+c.a+"rad) scale("+c.s+")"}
-async function perm(){if(!S.motion&&!S.shake&&!(S.mini&&S.mshake)&&!(S.peg&&S.pshake))return;const p=[];try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)p.push(DeviceMotionEvent.requestPermission());if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)p.push(DeviceOrientationEvent.requestPermission())}catch(e){}
+async function perm(force){if(!force&&!S.motion&&!S.shake&&!(S.eMini&&S.mshake)&&!(S.eBook&&S.pgOn&&S.pshake))return;const p=[];try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)p.push(DeviceMotionEvent.requestPermission());if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)p.push(DeviceOrientationEvent.requestPermission())}catch(e){}
  const r=await Promise.allSettled(p);permRes=r.length?r.map(x=>x.status==="fulfilled"?x.value:"error").join("/"):"no prompt needed";status();nshUp();if(window.rsHome)rsHome()}
 function nshUp(){const pw=$("#pgh");if(pw)pw.hidden=!(S.peg&&S.pshake&&/denied|error/.test(permRes));const w=$("#nsh");if(w)w.hidden=!(S.mini&&S.mshake&&/denied|error/.test(permRes))}
 function status(){const el=$("#ms");if(!el)return;if(!S.motion&&!S.shake){el.textContent="";el.hidden=true;return}el.hidden=false;const bad=/denied|error/.test(permRes),ok=mc>0||(/granted|no prompt/.test(permRes)&&!bad);if(bad){el.textContent="Motion access was denied. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.";el.style.color="#f28b82"}else if(ok){el.textContent="\u2713 Motion is on. Ready to use.";el.style.color="#34c759"}else{el.textContent="Tap Allow if your phone asks about motion.";el.style.color=""}}
@@ -507,7 +570,7 @@ function lift(np){if(c.mode!=="hidden"||!thumb)return;if(!np)perm();const r=thum
  thumb.style.visibility="hidden";lockS(true);card.style.display="block";draw()}
 function release(){if(c.mode!=="docked"&&c.mode!=="hold")return;c.mode="loose";c.vy=-260;c.vx=(Math.random()-.5)*260;c.w=(Math.random()-.5)*5}
 addEventListener("deviceorientation",e=>{if(!S.motion||e.beta==null)return;beta=e.beta*Math.PI/180;if(mc===0){const ga=e.gamma*Math.PI/180;g.x=Math.cos(beta)*Math.sin(ga);g.y=Math.sin(beta)}});
-addEventListener("devicemotion",e=>{if(!S.motion&&!S.shake&&!(S.mini&&S.mshake)&&!(S.peg&&S.pshake))return;const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;mc++;if(S.peg)pegMotion(a);
+addEventListener("devicemotion",e=>{if(!S.motion&&!S.shake&&!(S.eMini&&S.mshake)&&!(S.eBook&&S.pgOn&&S.pshake))return;const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;mc++;if(S.peg)pegMotion(a);
  if(S.motion){if(Math.abs(a.y)>6&&Math.abs(Math.sin(beta))>.6)sgn=Math.sign(a.y)*Math.sign(Math.sin(beta));
  g.x+=((-a.x*sgn/9.81)-g.x)*.35;g.y+=((a.y*sgn/9.81)-g.y)*.35;
  const l=e.acceleration;if(l&&l.x!=null){lin.x=-l.x*sgn;lin.y=l.y*sgn}}
@@ -532,11 +595,16 @@ function miniPick(ar){if(!miniPool.length)miniPool=SPD.map((d,i)=>i).filter(i=>i
 function miniApply(ins){document.querySelectorAll('#c0>div,#c1>div').forEach(t=>{if(t.onclick||t.dataset.s)return;const im=t.querySelector('.im'),g=im&&im.querySelector('img');if(!g)return;const ar=im.offsetHeight/Math.max(1,im.offsetWidth);t.dataset.s='1';const nu='s/'+String(miniPick(ar)).padStart(2,'0')+'.jpg';if(ins){g.src=nu;g.removeAttribute('srcset');const cb0=t.querySelector('.cp b'),ci0=t.querySelector('.cp i');if(cb0){cb0.textContent=MCAP[miniK%MCAP.length];if(ci0)ci0.textContent=MSRC[(miniK*3+1)%MSRC.length];miniK++}return}const o=new Image();o.onload=()=>{const x=g.cloneNode(false);x.removeAttribute('id');x.src=nu;x.style.transition='opacity .8s ease';x.style.opacity=0;x.style.position='absolute';x.style.left=g.offsetLeft+'px';x.style.top=g.offsetTop+'px';x.style.width=g.offsetWidth+'px';x.style.height=g.offsetHeight+'px';if(getComputedStyle(im).position==='static')im.style.position='relative';g.parentNode.insertBefore(x,g.nextSibling);void x.offsetWidth;setTimeout(()=>{x.style.opacity=1},Math.random()*250);setTimeout(()=>{g.src=nu;x.remove()},1250)};o.src=nu;const cb=t.querySelector('.cp b'),ci=t.querySelector('.cp i');if(cb){cb.style.transition=ci&&(ci.style.transition='opacity .35s');cb.style.transition='opacity .35s';cb.style.opacity=0;if(ci)ci.style.opacity=0;const tx=MCAP[miniK%MCAP.length],sx=MSRC[(miniK*3+1)%MSRC.length];miniK++;setTimeout(()=>{cb.textContent=tx;if(ci)ci.textContent=sx;cb.style.opacity=1;if(ci)ci.style.opacity=1},350)}})}
 function miniSwap(){if(miniDone)return;miniDone=true;miniPool=[];miniK=Math.floor(Math.random()*MCAP.length);miniApply();miniStop()}
 const _am=addMore;addMore=function(){_am();if(S.mini&&miniDone)miniApply(true)};
-document.addEventListener('click',()=>{if(((S.mini&&S.mshake)||(S.peg&&S.pshake))&&!window._pa){window._pa=1;perm()}},true);
+document.addEventListener('click',()=>{if(((S.eMini&&S.mshake)||(S.eBook&&S.pgOn&&S.pshake))&&!window._pa){window._pa=1;perm()}},true);
 let miniTm=null;
 function miniStop(){if(miniTm){clearInterval(miniTm);miniTm=null;const cd=$('#cd');if(cd&&!cdIv&&!pend)cd.hidden=true}}
 function miniTimer(){miniStop();if(!S.mini||!S.mauto||miniDone)return;let el=0;const N=S.msec||10;flDots(true,N);miniTm=setInterval(()=>{if(!S.mini||miniDone||c.mode!=='hidden'||pend||cdIv){clearInterval(miniTm);miniTm=null;return}el++;[...$('#cd').children].forEach((d,i)=>{d.style.opacity=i<el?0:''});if(el>=N){clearInterval(miniTm);miniTm=null;$('#cd').hidden=true;miniSwap()}},1000)}
 const _b3=build3;build3=function(){miniStop();_b3();setTimeout(miniTimer,50)};
+var PM=null;
+function setEff(m){S.money=m==='money';S.mini=m==='mini';S.book=m==='book';S.peg=m==='book'&&!!S.pgOn}
+function curMode(){return S.book?'book':S.money?'money':S.mini?'mini':'folded'}
+function baseMode(){return S.eMini?'mini':'folded'}
+function pickMode(v){if(PM)return PM;if(S.cn)return'folded';if(S.eMoney&&/\b(money|coins?)\b/i.test(v))return'money';if(S.eBook&&/\b(books?|pages?)\b/i.test(v))return'book';return baseMode()}
 
 /* ---- Book Test Mode ---- */
 const BKB=[[0,"Library shelves full of old books…","Shutterstock",738,414],[1,"Open book on a wooden table…","Pinterest",686,446],[2,"Book pages fanned open on black…","iStock",681,451],[3,"Cookbook cover on a white background…","Amazon.com",213,237],[4,"Stack of open books on a table…","Unsplash",738,414],[5,"Colorful bookshelf in a library…","Alamy",565,353],[6,"Teal hardcover book on white…","Shutterstock",200,200],[7,"Open books between stacks of books…","Pexels",547,365],[8,"Books seen from above in a circle…","Pinterest",678,452],[9,"Stack of old books close up…","Adobe Stock",452,678],[10,"Open book in front of a bookshelf…","Dreamstime",632,316],[11,"Illustration of a stack of books…","Freepik",678,452],[12,"Books on a shelf close up…","Reddit",547,365],[13,"Row of books on a small shelf…","Etsy",577,532],[14,"Open book with pages shaped like a heart…","iStock",680,451],[15,"Stacked pink and orange books…","Behance",554,554],[16,"Home library with wooden shelves…","Pinterest",549,364],[17,"Antique stack of old books…","Alamy",678,452],[18,"Bookshelves filled with books…","Wikipedia",597,335],[19,"Vintage books leaning on a blue shelf…","Pinterest",638,480],[20,"Stacks of books with one open…","Unsplash",738,369],[21,"Blurred bookshelf behind an open book…","Flickr",553,553],[22,"Stack of colorful hardcover books…","Shutterstock",559,548],[23,"Heart made from book pages…","Pinterest",600,400]],BKP=[["o", 0, "Book pages turned over a red blanket…", "Reddit", 415, 739], ["o", 1, "First page of a classic novel…", "Pinterest", 450, 680], ["o", 2, "Chemistry textbook page with a diagram…", "Wikimedia Commons", 446, 686], ["o", 3, "Illustrated storybook page with a flamingo…", "Pinterest", 443, 692], ["o", 4, "Vintage novel page scan…", "eBay", 553, 555], ["o", 5, "Page from an old novel…", "Pinterest", 448, 684], ["o", 6, "Printed book page, chapter text…", "Amazon.com", 400, 600], ["o", 7, "Highlighted novel page…", "Reddit", 398, 502], ["o", 8, "Vintage book page with chapter ornament…", "Etsy", 201, 251], ["o", 9, "E-reader screen, Chapter 3…", "Reddit", 387, 516], ["o", 10, "Hand holding an e-reader…", "Pocket-lint", 483, 634], ["o", 11, "Open paperback page close up…", "Flickr", 480, 640], ["o", 12, "Old book page, chapter heading…", "Alamy", 236, 380], ["o", 13, "Annotated book page with notes…", "Pinterest", 398, 502], ["o", 14, "Book page with a drop cap…", "Pinterest", 566, 541], ["o", 15, "E-book first chapter with highlights…", "Reddit", 408, 751], ["o", 16, "E-reader on a green blanket…", "Reddit", 480, 640], ["o", 17, "Reading a book on a tablet…", "Alamy", 480, 640], ["o", 18, "Two column book page…", "Pinterest", 359, 181], ["o", 19, "Magazine style book page, chapter title…", "eBay", 550, 550], ["x", 0, "Wall covered in book page wallpaper…", "Pinterest", 484, 632], ["x", 1, "Open book page close up…", "iStock", 418, 732], ["x", 2, "Framed book page art prints…", "Etsy", 554, 554], ["x", 3, "Vintage illustrated book pages framed…", "Pinterest", 620, 494], ["x", 4, "Book pages fluttering in motion…", "Shutterstock", 547, 365], ["x", 5, "Old book pages scattered…", "Alamy", 678, 452], ["x", 6, "Collage of torn book pages…", "Pinterest", 638, 480], ["x", 7, "Curved page of a book…", "Flickr", 330, 225], ["x", 8, "Paper rose made from book pages…", "Etsy", 554, 554], ["x", 9, "Vintage paper ephemera bundle…", "Pinterest", 554, 554], ["x", 10, "Framed book pages on a wall…", "Pinterest", 432, 709], ["x", 11, "Book page wall decor…", "Pinterest", 480, 640], ["x", 12, "Book pages fanned open…", "Pexels", 678, 452], ["x", 13, "Book page edges close up…", "Unsplash", 549, 364], ["x", 14, "Book page paper pack…", "Etsy", 447, 447], ["x", 15, "Vintage book pages printable…", "Etsy", 554, 554], ["x", 16, "Hand holding a torn book page…", "Pinterest", 480, 640], ["x", 17, "Blank open book on a wooden table…", "Shutterstock", 678, 452], ["x", 18, "Old blank book pages…", "Dreamstime", 669, 457], ["x", 19, "Open books laid out flat…", "Pinterest", 449, 445], ["x", 20, "Bundle of old book pages tied with twine…", "Etsy", 515, 388], ["x", 21, "DIY book page art…", "homesayshello.com", 387, 774], ["x", 22, "Highlighted book page with notes…", "Pinterest", 236, 394], ["x", 23, "Page of a vintage book…", "eBay", 235, 404], ["x", 24, "Book pages with notes…", "Reddit", 170, 296], ["x", 25, "Torn old book page with a marker…", "Pinterest", 452, 678], ["x", 26, "Open book with sample text…", "Shutterstock", 678, 452], ["x", 27, "Aged book pages with dried flowers", "Pinterest", 975, 1300], ["x", 28, "Book pages fanned in black and white", "Shutterstock", 400, 400], ["x", 29, "Vintage book pages spread on a table", "Etsy", 975, 1300], ["x", 30, "Open book close up, side view", "Unsplash", 678, 452]],BKW=[[0, "Alice chapter one page, classic novel", "Pinterest", 1199, 1312], [1, "Open novel page on a red blanket", "Reddit", 1086, 1448], [2, "Classic novel page, 112", "Pinterest", 1199, 1312], [3, "Chemistry textbook page with a diagram", "Wikimedia Commons", 1086, 1448], [4, "Illustrated storybook page with a flamingo", "Pinterest", 1086, 1448], [5, "Vintage novel page scan", "eBay", 1086, 1448], [6, "Old novel page, chapter text", "Pinterest", 1086, 1448], [7, "Printed book page, chapter text", "Amazon.com", 1086, 1448], [8, "Highlighted novel page", "Reddit", 1086, 1448], [9, "Vintage book page with chapter ornament", "Etsy", 1086, 1448], [10, "E-reader screen, chapter text", "Reddit", 1086, 1448], [11, "Hand holding an e-reader", "Pocket-lint", 1086, 1448], [12, "E-book chapter with a train photo", "Reddit", 1086, 1448], [13, "Annotated book page with highlights", "Pinterest", 1086, 1448], [14, "Old book page, dark vintage paper", "Alamy", 1086, 1448], [15, "Open book page close up, highlighted", "Flickr", 1199, 1312], [16, "E-reader on a green blanket", "Reddit", 1086, 1448], [17, "Two page book spread, vintage", "Pinterest", 1536, 1024], [18, "Old newspaper front page", "Alamy", 1536, 1024], [19, "Book page, chapter text", "Pinterest", 1199, 1312], [20, "Open book with leaf decoration", "Pinterest", 1073, 1466], [21, "Paperback page, chapter one", "eBay", 985, 1597], [22, "Old book page on a wooden table", "Etsy", 1086, 1448], [23, "Open vintage book, two pages", "Pinterest", 1409, 1117], [24, "Fairy tale book page with illustration", "Etsy", 1035, 1520], [25, "About the author page", "Amazon.com", 984, 1599], [26, "Illustrated book page, tea party", "Wikimedia Commons", 1014, 1550], [27, "Old novel page scan", "Pinterest", 992, 1586], [28, "Fable page with an engraving", "Etsy", 1010, 1557], [29, "Chapter one page with a village drawing", "Pinterest", 1007, 1561], [30, "Children's book introduction page", "eBay", 1024, 1536], [31, "Paperback page, chapter one", "Reddit", 932, 1688], [32, "Book page, chapter text", "Pinterest", 970, 1622], [33, "Highlighted paperback page", "Reddit", 925, 1701]];
@@ -560,7 +628,7 @@ function bkTile(it,cw,rel){const t=document.createElement('div'),im=document.cre
  t.dataset.u=it.k+it.n;if(it.k==='o')t.dataset.o=it.n;t.onclick=()=>{if(Date.now()-(BK.lp||0)<900)return;rel?bkRelOpen(t,it):bkOpen(t,it)};return [t,th]}
 function bkAbcRebuild(){const y=SC().scrollTop,N=Math.max(BK.ord.length,40),idx=Math.max(0,BK.ord.indexOf('w'+BK.sel)),pool=bkItems(2),kept=pool.find(x=>x.k==='w'),rest=pool.filter(x=>x!==kept);
  const seq=bkSeq(rest,Math.ceil(N/rest.length)+1,911).slice(0,N-1);seq.splice(Math.min(idx,seq.length),0,kept);bkBuild(seq);SC().scrollTop=y;BK.tile=document.querySelector('#c0>div[data-u="w'+BK.sel+'"],#c1>div[data-u="w'+BK.sel+'"]')}
-function bkBuild(sq){bkCur=bkSt($('#bq').textContent)||1;BK.moreN=0;BK.ord=[];if(S.peg&&bkCur===2)pegInit();const cols=[$('#c0'),$('#c1')];cols.forEach(x=>x.innerHTML='');thumb=null;const cw=(innerWidth-12)/2,hh=[0,0],cnt=[0,0];
+function bkBuild(sq){bkCur=bkSt($('#bq').textContent)||1;BK.moreN=0;BK.ord=[];if(S.peg&&bkCur===2){resetCard();pegInit()}const cols=[$('#c0'),$('#c1')];cols.forEach(x=>x.innerHTML='');thumb=null;const cw=(innerWidth-12)/2,hh=[0,0],cnt=[0,0];
  (sq||(S.peg&&bkCur===2?bkSeq(bkItems(2),4,21):bkCur===1?bkSeq(bkItems(1),3,7):bkShuf(bkItems(bkCur),7+bkCur))).forEach(it=>{BK.ord.push(it.k+it.n);const[t,th]=bkTile(it,cw),ci=hh[0]<=hh[1]?0:1;hh[ci]+=th+49;cols[ci].appendChild(t);cnt[ci]++;if(ci===1&&cnt[1]===5)hh[1]+=330});
  rel(cols[1]);if(bkCur===2)bkPre()}
 function bkMore(){BK.moreN++;const cols=[$('#c0'),$('#c1')],cw=(innerWidth-12)/2,hh=cols.map(x=>x.offsetHeight);
@@ -761,13 +829,13 @@ function addMore(){moreN++;const cols=[$('#c0'),$('#c1')],cw=(innerWidth-12)/2;l
   const ci=hh[0]<=hh[1]?0:1;hh[ci]+=th+49;cols[ci].appendChild(t)})}
 $('#more button').addEventListener('click',addMore);
 const q=$('#q');
-function go(){q.value=fixText(q.value);const v=q.value.trim();q.blur();SC().scrollTop=0;if(!v)return;document.body.classList.add('srch');$('#q0').blur();$('#bq').textContent=v;
+function go(){q.value=fixText(q.value);const v=q.value.trim();q.blur();SC().scrollTop=0;if(!v)return;document.body.classList.add('srch');{const m=pickMode(v);if(m!==curMode()){setEff(m);return mRef()}}$('#q0').blur();$('#bq').textContent=v;
  if(RXF().test(v)){setTab(true);$('#nr').hidden=true;document.body.classList.add('res');if(!$('#c0').children.length||CN.fresh||(S.book&&bkSt(v)!==bkCur)){CN.fresh=false;build3()}}
  else{document.body.classList.remove('res');$('#c0').innerHTML='';$('#c1').innerHTML='';thumb=null;$('#nr').textContent='Your search - '+v+' - did not match any images.';$('#nr').hidden=false}}
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
-const DICT=['book','books','page','pages','money','coin','coins','playing','card','cards','folded','fold','deck','poker','bicycle','origami','image','images'];
+const DICT=['book','books','page','pages','money','coin','coins','playing','card','cards','folded','fold','deck','poker','bicycle','origami','image','images','book','books','page','pages'];
 function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j}
- for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
 function fixWord(w){const l=w.toLowerCase();if(l.length<4||DICT.includes(l))return w;let best=null,bd=9;
  for(const d of DICT){const m=l.length>=6?2:1,x=lev(l,d);if(x<=m&&x<bd&&(l.length>=6||l[0]===d[0])){best=d;bd=x}}
  if(!best)return w;return w[0]===w[0].toUpperCase()?best[0].toUpperCase()+best.slice(1):best}
@@ -875,7 +943,7 @@ setInterval(()=>{if(!FL.on||!thumb)return;const t=performance.now()-FL.t0;let am
 /* ---- card name mode ---- */
 const PHRASE='what is my card?';
 const CN={secret:'',cap:'',flag:false,fresh:false,last:'',d:0,tm:null,el:null};
-function lev(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function lev(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
 const RK=[['Ace','ace','a','1'],['Two','two','2'],['Three','three','3'],['Four','four','4'],['Five','five','5'],['Six','six','6'],['Seven','seven','7'],['Eight','eight','8'],['Nine','nine','9'],['Ten','ten','10','t'],['Jack','jack','j'],['Queen','queen','q'],['King','king','k']];
 const ST=[['Hearts','hearts','heart','h'],['Diamonds','diamonds','diamond','d'],['Clubs','clubs','club','c'],['Spades','spades','spade','s']];
 function near(list,w){let best=null,bd=99;for(const e of list)for(let i=1;i<e.length;i++){const a=e[i];if(a.length<=2){if(a===w&&bd>0){bd=0;best=e[0]}continue}const d=lev(a,w),lim=Math.max(1,Math.floor(Math.max(a.length,w.length)/3));if(d<=lim&&d<bd){bd=d;best=e[0]}}return best?[best,bd]:null}
@@ -907,7 +975,7 @@ const CHE=[...document.querySelectorAll('.ch')].find(e=>e.textContent.includes('
 const CHB=['Stack:b/17','Library:b/16','Open book:b/01','Vintage:b/19','Aesthetic:b/15','Pages:x/05'].map(x=>{const[n,i]=x.split(':');return "<span><i class='th' style='background:#333 url("+i+".jpg) center/cover'></i>"+n+"</span>"}).join('');
 const CHM=['Cash:00','Coins:35','Euro:10','Dollar bills:07','Old money:33'].map(x=>{const[n,i]=x.split(':');return "<span><i class='th' style='background:#333 url(m/"+i+".jpg) center/cover'></i>"+n+"</span>"}).join('');
 function mUi(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=e.dataset.t.split('|')[S.money?1:0]});$('#trs').classList.toggle('off',!!(S.money||S.mini||S.book));$('#trs .ma').textContent=S.peg?' (Pegasus Page Mode Active)':S.book?' (Book Test Mode Active)':S.mini?' (Mini Card Mode Active)':' (Money Mode Active)';$('#bk').classList.toggle('on',!!S.book&&!S.peg);$('#pg').classList.toggle('on',!!S.peg);document.documentElement.style.setProperty('--bm',S.peg?`' (Pegasus Page Mode Active)'`:`' (Book Test Mode Active)'`);$('#pgw').hidden=!S.peg;$('#pgs').checked=!!S.pshake;$('#pga').checked=S.pauto!==false;$('#pgtw').hidden=S.pauto===false;$('#pgt').value=S.psec||6;$('#pgtv').textContent=S.psec||6;$('#pgf').value=S.pgf||5;$('#pgfv').textContent=S.pgf||5;['#bw','#bwh','#bww'].forEach(q=>$(q).classList.toggle('boff',!!S.book&&!S.peg));document.querySelectorAll('.sec[data-bo]').forEach(e=>e.classList.toggle('boff',!!S.book&&(!S.peg||e.dataset.bo==='1')));$('#bkw').hidden=!(S.book&&!S.peg);$('#bkl').checked=S.bklo!==false;$('#bka').checked=!!S.abc;$('#bkh').value=S.bkhold||5;$('#bkhv').textContent=S.bkhold||5;$('#nm').classList.toggle('on',!!S.mini);$('#nmw').hidden=!S.mini;$('#nma').checked=!!S.mauto;$('#nms').checked=!!S.mshake;nshUp();$('#nsec').value=S.msec||10;$('#nsecv').textContent=S.msec||10;$('#nsecw').hidden=!S.mauto;$('#nsz').value=S.nsz||100;$('#nszv').textContent=S.nsz||100;if(S.mini)miniPre();$('#mmw').hidden=!S.money;$('#mtb').classList.toggle('on',S.mtype!=='coin');$('#mtc').classList.toggle('on',S.mtype==='coin');if(CHE)CHE.innerHTML=S.book?CHB:S.money?CHM:CHC;$('#mm').classList.toggle('on',!!S.money);$('#cap').value=CAPT();$('#src').value=SRCT();
- ['#lib','#libn'].forEach(x=>$(x).hidden=!!(S.money||S.mini||S.book));const ac=document.querySelector('#panel .acts');if(ac)ac.hidden=!!(S.money||S.mini||S.book);
+ ['#lib','#libn'].forEach(x=>$(x).hidden=!!(S.money||S.mini||S.book));const ac=document.querySelector('#trs .acts');if(ac)ac.hidden=!!(S.money||S.mini||S.book);
  }
 async function mRef(){save();mUi();cnUi();$('#c0').innerHTML='';$('#c1').innerHTML='';thumb=null;await buildCard();style();if(document.body.classList.contains('srch'))go()}
 $('#mm').onclick=()=>{S.money=!S.money;if(S.money&&S.cn){S.cn=false;CN.secret='';CN.d=0;CN.cap='';cnUi()}if(S.money){S.mini=false;S.book=false;S.peg=false}mRef()};
@@ -919,6 +987,38 @@ $('#mtb').onclick=()=>{S.mtype='bill';mRef()};$('#mtc').onclick=()=>{S.mtype='co
 mUi();
 $('#cn').onclick=()=>{if(!S.cn&&S.money){$('#mm').click()}if(!S.cn&&S.mini){$('#nm').click()}if(!S.cn&&S.book&&!S.peg){$('#bk').click()}if(!S.cn&&S.peg){$('#pg').click()}S.cn=!S.cn;CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap=S.cn?CN.cap:'';save();cnUi()};
 $('#cns').onchange=e=>{S.cns=e.target.checked;save()};
+const SLOTS={cardF:['trs','s-loc','s-tim','s-phn','blowsec','cnsec'],cardM:['minisec','s-loc','s-tim','s-phn','blowsec'],money:['moneysec','s-loc','s-tim','s-phn','blowsec'],book:['s-tim','s-phn','blowsec']};
+const INSK={card:()=>S.eMini?'mini':'folded',money:()=>'money',book:()=>S.pgOn?'peg':S.abc?'abc':'easy'};
+const INST={folded:'Folded Card Mode',mini:'Mini Card Mode',money:'Money Mode',easy:'Book Test Mode: Easy',abc:'Book Test Mode: Advanced',peg:'Book Test Mode: Pegasus'};
+function bkv(){return S.pgOn?'peg':S.abc?'abc':'easy'}
+function pgIns(){const v=bkv();document.querySelectorAll('#bkvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('#cdvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.eMini?'mini':'folded')));const sl=document.querySelector('#pm-book .slot');if(sl)sl.hidden=v!=='peg'}
+function bkVar(v){S.abc=v==='abc';S.pgOn=v==='peg';BKF.length=0;setEff('book');fillSlot('book');mRef()}
+function cardVar(v){S.eMini=v==='mini';if(S.eMini){cnOff();window._pa=1;perm()}PM=S.eMini?'mini':'folded';setEff(PM);save();fillSlot('card');mUi();cnUi()}
+{const _m=mUi;mUi=function(){_m();pgIns()}}
+function cnOff(){if(S.cn){S.cn=false;CN.secret='';CN.d=0;CN.cap='';cnUi()}}
+function fillSlot(m){['trs','minisec','moneysec','s-loc','s-tim','s-phn','blowsec','cnsec'].forEach(id=>$('#store').appendChild($('#'+id)));const slot=document.querySelector('#pm-'+m+' .slot'),k=m==='card'?(S.eMini?'cardM':'cardF'):m;SLOTS[k].forEach(id=>slot.appendChild($('#'+id)))}
+function showMain(){$('#panel').classList.remove('inpg');document.querySelectorAll('.pgm').forEach(e=>e.hidden=true);$('#panel').scrollTop=0}
+function openMode(m){PM=m==='card'?baseMode():m==='money'?'money':'book';setEff(PM);const pn=$('#panel');pn.classList.add('inpg');document.querySelectorAll('.pgm').forEach(e=>e.hidden=e.id!=='pm-'+m);fillSlot(m);mUi();cnUi();pn.scrollTop=0}
+function showIns(k){const src=document.querySelector('#insrc [data-k="'+k+'"]');if(!src)return;$('#insbody').innerHTML=src.innerHTML;document.querySelector('#ins .ph h2').textContent=INST[k];$('#ins').hidden=false;$('#ins').scrollTop=0}
+['#nm','#mm','#bk','#pg'].forEach(x=>{$(x).onclick=null});
+document.querySelectorAll('.mrow').forEach(b=>{b.onclick=()=>openMode(b.dataset.m)});
+document.querySelectorAll('.insbox').forEach(b=>{b.onclick=()=>showIns(INSK[b.dataset.m]())});
+document.querySelectorAll('.pmb').forEach(b=>{b.onclick=()=>{PM=null;showMain()}});
+document.querySelectorAll('#bkvs button').forEach(b=>{b.onclick=()=>bkVar(b.dataset.v)});
+document.querySelectorAll('#cdvs button').forEach(b=>{b.onclick=()=>cardVar(b.dataset.v)});
+$('#cn').onclick=()=>{const on=!S.cn;S.cn=on;CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap=on?CN.cap:'';save();cnUi()};
+let flng=false,flEls=[];
+function flipEls(){return [...document.body.children].filter(e=>!/^(SCRIPT|STYLE)$/.test(e.tagName)&&!['panel','ins','insrc'].includes(e.id)&&!e.hidden&&getComputedStyle(e).display!=='none')}
+function flipAnim(els,cls,done){const W=innerWidth,H=innerHeight;els.forEach(e=>{const r=e.getBoundingClientRect();e.style.transformOrigin=(W/2-r.left)+'px '+(H/2-r.top)+'px';e.classList.add(cls)});setTimeout(()=>{els.forEach(e=>{e.classList.remove(cls);e.style.transformOrigin=''});if(done)done()},273)}
+function openSet(){if(flng||!P.hidden)return;flng=true;showMain();flEls=flipEls();flipAnim(flEls,'flipOut',()=>{flEls.forEach(e=>{e.style.visibility='hidden'});P.hidden=false;P.classList.add('flipIn');setTimeout(()=>{P.classList.remove('flipIn');flng=false},283)})}
+$('#gear').onclick=openSet;
+$('#cls2').onclick=()=>{if(flng)return;flng=true;if(PM){PM=null;showMain()}const m=document.body.classList.contains('srch')?pickMode($('#bq').textContent):baseMode();P.classList.add('flipOut');setTimeout(()=>{P.classList.remove('flipOut');if(m!==curMode()){P.hidden=true;setEff(m);mRef()}else closeP();flEls.forEach(e=>{e.style.visibility=''});flipAnim(flEls,'flipIn',()=>{flng=false})},273)};
+$('#hsh').onclick=()=>{const o=$('#hsb').hidden;$('#hsb').hidden=!o;$('#hsh').setAttribute('aria-expanded',o?'true':'false')};
+{const st=[...document.querySelectorAll('#hf span')].find(e=>e.textContent.trim()==='Settings');if(st){st.style.cursor='pointer';st.onclick=openSet}}
+function pmxUp(){const el=$('#pmxs');if(!el)return;const bad=/denied|error/.test(permRes),ok=/granted|no prompt/.test(permRes)&&!bad;el.textContent=bad?'Motion access was denied. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.':ok?'✓ Phone movement is allowed.':'';el.style.color=bad?'#f28b82':'#34c759'}
+{const _p=perm;perm=async function(f){await _p(f);pmxUp()}}
+$('#pmx').onclick=()=>{window._pa=1;perm(true)};
+mUi();
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
