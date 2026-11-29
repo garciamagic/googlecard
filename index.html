@@ -236,6 +236,15 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 
 .pza{align-self:center;color:#9aa0a6;font-size:26px;padding:0 2px}#pzth.lc{overflow:hidden}#pzth.op{border-color:#1a73e8}
 
+body:not(.srch) #hb,body:not(.srch) #tr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#trl.qs{overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:8px}#trl .qr{padding:12px 4px 4px 16px;border-bottom:1px solid #3c4043}#trl .qt{font-size:13px;color:#9aa0a6;margin-bottom:8px;letter-spacing:.2px}#trl .qt:empty{display:none}
+#trl .qc{display:inline-block;padding:8px 14px;margin:0 8px 8px 0;border-radius:18px;border:1px solid #5f6368;background:transparent;color:#e8eaed;font-size:15px;font-family:inherit}#trl .qc.on{border-color:#8ab4f8;background:#2f4a7a}#trl .qg{display:inline-flex;align-items:center;margin-right:6px}#trl .qg .qc{margin-right:4px}
+html.lt #trl .qc{color:#202124;border-color:#dadce0}html.lt #trl .qc.on{background:#d2e3fc;border-color:#1a73e8}html.lt #trl .qr{border-bottom-color:#dadce0}
+
+body.qso #hf{display:none}body.qso #trl.qs{overflow:visible;margin-bottom:40px}
+
+#trl .qc{padding:8px 11px;margin:0 6px 8px 0}#trl .qr{padding-left:12px}#trl .qg .qc{padding:8px 10px}
+
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
 
@@ -367,7 +376,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 58</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 59</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -1244,6 +1253,27 @@ pzThumb();
 
 function pzTxt(root,on){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n._o===undefined)n._o=n.nodeValue;n.nodeValue=on?n._o.replace(/\bcard\b/g,'folded page').replace(/\bCard\b/g,'Folded Page'):n._o}}
 {const _mu4=mUi;mUi=function(){_mu4();['#s-phn','#blowsec'].forEach(q=>{const r=$(q);if(r)pzTxt(r,!!S.book)})}}
+/* ---- Quick options: press and hold on the first page ---- */
+let QSON=false;
+function qsE(t,on,f){const b=document.createElement('button');b.type='button';b.className='qc'+(on?' on':'');b.textContent=t;b.onclick=e=>{e.stopPropagation();f()};return b}
+function qsRow(title,kids){const r=document.createElement('div');r.className='qr';const h=document.createElement('div');h.className='qt';h.textContent=title;r.appendChild(h);kids.forEach(k=>r.appendChild(k));return r}
+function qsApply(keep){save();try{mRef()}catch(e){}if(keep)qsBuild();else qsOpen(false)}
+function qsLb(x){return String(x.label).replace('Walking Liberty','Liberty').replace('Kennedy Half','Kennedy').replace('Morgan Dollar','Morgan')}
+function qsBook(v){S.combo=v==='combo';if(S.combo){S.cmbO=['easy','abc','peg'];S.cmbOn={easy:true,abc:true,peg:true};S.abc=false;S.pgOn=cmbOrder().includes('peg')}else{S.abc=v==='abc';S.pgOn=v==='peg'}BKF.length=0;if(curMode()==='book')setEff('book');qsApply()}
+function qsBuild(){const L=$('#trl');L.innerHTML='';L.classList.add('qs');
+ L.appendChild(qsRow('Blow mode',[qsE('Off',!S.blow,()=>{S.blow=false;qsApply(1)}),qsE('On',!!S.blow,()=>{S.blow=true;qsApply(1)})]));
+ const cnOff=()=>{if(S.cn){S.cn=false;CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap='';cnUi()}};
+ L.appendChild(qsRow('Card',[qsE('Folded',!S.eMini&&!S.cn,()=>{cnOff();S.eMini=false;if(curMode()==='mini')setEff('folded');qsApply()}),qsE('Folded Name',!!S.cn,()=>{if(!S.cn){S.cn=true;setEff('folded');CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap='';cnUi()}qsApply()}),qsE('Mini',!!S.eMini&&!S.cn,()=>{cnOff();S.eMini=true;if(curMode()==='folded')setEff('mini');qsApply()})]));
+ const cur=MCUR().id,all=MALL();
+ L.appendChild(qsRow('Money - notes',all.filter(x=>x.type==='note').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='bill';qsApply()}))));
+ L.appendChild(qsRow('Money - coins',all.filter(x=>x.type==='coin').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='coin';qsApply()}))));
+ const bv=bkv();L.appendChild(qsRow('Book test',[['easy','Easy'],['abc','Advanced'],['peg','Pegasus'],['combo','Combo']].map(([v,t])=>qsE(t,bv===v,()=>qsBook(v)))));
+}
+function qsOpen(v){QSON=v;document.body.classList.toggle('qso',v);const h=document.querySelector('#tr h3'),L=$('#trl');if(v){if(document.body.classList.contains('ti'))setTab(false);h.textContent='Quick options';qsBuild()}else{h.textContent='Trending searches';L.classList.remove('qs');loadTr()}}
+(function(){let tm=null,sx=0,sy=0;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
+ document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('srch')||!$('#panel').hidden||!$('#ed').hidden||!$('#ins').hidden||e.target.closest('#panel,#ed,#ins,#bv,.qs'))return;sx=e.clientX;sy=e.clientY;cl();tm=setTimeout(()=>{tm=null;qsOpen(!QSON)},700)},true);
+ document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>12)cl()},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,cl,true));document.addEventListener('scroll',cl,true)})();
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
