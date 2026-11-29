@@ -364,7 +364,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 52</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 53</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -1185,16 +1185,26 @@ function cmbKeepSet(){const K=CB.keep[CB.keep.length-1];if(K&&document.body.cont
 {const _pp=pegPlace;pegPlace=function(Y){_pp(Y);cmbKeepPlace()}}
 /* ---- Pegasus: double tap zoom ---- */
 function pzXf(W,H){const Z=(S.pzz||375)/100,zx=S.pzx==null?.5:S.pzx,zy=S.pzy==null?.5:S.pzy;return{Z,tx:Math.min(0,Math.max(W*(1-Z),W/2-Z*zx*W)),ty:Math.min(0,Math.max(H*(1-Z),H/2-Z*zy*H))}}
+async function pzFace(W,H){const im=await ld(PEGP);if(!im)return null;const k=3,Wc=Math.round(W*k),Hc=Math.round(H*k),cv=document.createElement('canvas');cv.width=Wc;cv.height=Hc;const x=cv.getContext('2d'),r=Wc*.07;
+ x.beginPath();x.moveTo(r,0);x.arcTo(Wc,0,Wc,Hc,r);x.arcTo(Wc,Hc,0,Hc,r);x.arcTo(0,Hc,0,0,r);x.arcTo(0,0,Wc,0,r);x.closePath();x.clip();
+ const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s0=Math.max(Wc/iw,Hc/ih),dw=iw*s0,dh=ih*s0,X=pzXf(Wc,Hc);
+ x.save();x.translate(X.tx,X.ty);x.scale(X.Z,X.Z);x.drawImage(im,(Wc-dw)/2,(Hc-dh)/2,dw,dh);x.restore();
+ let gr=x.createLinearGradient(0,0,Wc,Hc);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(.35,'rgba(255,255,255,0)');gr.addColorStop(.6,'rgba(0,0,0,.05)');gr.addColorStop(1,'rgba(0,0,0,.32)');x.fillStyle=gr;x.fillRect(0,0,Wc,Hc);
+ gr=x.createRadialGradient(Wc/2,Hc/2,0,Wc/2,Hc/2,Math.hypot(Wc,Hc)*.55);gr.addColorStop(.55,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=gr;x.fillRect(0,0,Wc,Hc);
+ gr=x.createLinearGradient(0,Hc*.9,0,Hc);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.2)');x.fillStyle=gr;x.fillRect(0,Hc*.9,Wc,Hc*.1);
+ return cv.toDataURL('image/png')}
 function pegZoom(t){if(PG.changed||!S.peg||!document.body.contains(t))return;PG.changed=true;pegStop();
- const im=t.querySelector('.im'),g=im.querySelector('img');if(!g)return;const W=im.offsetWidth,H=im.offsetHeight,X=pzXf(W,H);
- const zw=document.createElement('div');zw.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none';im.style.position='relative';im.style.overflow='hidden';im.insertBefore(zw,g);zw.appendChild(g);
+ const im=t.querySelector('.im'),g=im.querySelector('img');if(!g)return;const W=im.offsetWidth,H=im.offsetHeight,X=pzXf(W,H),rad=getComputedStyle(im).borderRadius||'14px';
+ const zw=document.createElement('div');zw.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:'+rad;im.style.position='relative';im.style.overflow='visible';im.style.background='#000';im.insertBefore(zw,g);zw.appendChild(g);
  g.style.cssText='width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.7,.2,1)';
  const sh=document.createElement('div');sh.className='pzg';sh.style.cssText='opacity:0;transition:opacity .5s ease';zw.appendChild(sh);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transform='translate('+X.tx+'px,'+X.ty+'px) scale('+X.Z+')';sh.style.opacity=1}));
- const[w0,h0]=dims();thumbSc=Math.min(1,W*.92/w0,H*.92/h0);thumbRot=0;thumb=zw;
+ const[w0,h0]=dims();thumbSc=Math.min(1,W/w0,H/h0);thumbRot=0;thumb=zw;
+ pzFace(W,H).then(u=>{if(u){CARDURL=u;try{style()}catch(e){}}});
  const b=t.querySelector('.cp b'),i2=t.querySelector('.cp i');if(b)b.textContent='Folded Book Page';if(i2)i2.textContent='Pinterest';
  t.onclick=()=>{if(Date.now()-(BK.lp||0)<900)return;trigger()};
  {let sx=0,sy=0,on=false;t.addEventListener('touchstart',e=>{const q=e.touches[0];sx=q.clientX;sy=q.clientY;on=!!S.scrollgo},{passive:true});t.addEventListener('touchmove',e=>{if(!on)return;const q=e.touches[0];if(Math.hypot(q.clientX-sx,q.clientY-sy)>14){on=false;trigger()}},{passive:true})}}
+{const _pi=pegInit;pegInit=function(){_pi();if(S.peg&&CARDURL!==PEGF){CARDURL=PEGF;try{style()}catch(e){}}}}
 function pzUi(){if(!$('#pdz'))return;$('#pdz').checked=!!S.pdz;$('#pzw').hidden=!S.pdz;const z=S.pzz||375;$('#pzz').value=z;$('#pzv').textContent=z;
  const im=$('#pzi'),F=$('#pzf');if(im.getAttribute('src')!==PEGP)im.src=PEGP;
  const W=F.offsetWidth;if(!W)return;const ar=(im.naturalHeight&&im.naturalWidth)?im.naturalHeight/im.naturalWidth:(PEGH&&PEGW?PEGH/PEGW:1.5),H=Math.round(W*Math.min(1.6,Math.max(.5,ar)));F.style.height=H+'px';const X=pzXf(W,H);im.style.transform='translate('+X.tx+'px,'+X.ty+'px) scale('+X.Z+')'}
