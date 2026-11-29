@@ -359,7 +359,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 40</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 41</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -693,7 +693,7 @@ function bkRelMore(){const R=BK.rel;if(!R)return;const cw=(innerWidth-12)/2,cols
 $('#bvsee').onclick=bkRelMore;
 function bkFill(it){$('#bvtt').textContent=it.t.replace(/…$/,'');$('#bvsite').textContent=it.s;$('#bvqt').textContent=$('#bq').textContent;
  {const f=$('#bvfav'),cl=['#c5221f','#1a73e8','#188038','#e37400','#9334e6','#d93025'];f.textContent=it.s[0];f.style.color=cl[(it.s.charCodeAt(0)+it.s.length)%cl.length]}
- BK.rel={list:bkShuf((cmbRelPool(it)||(S.abc&&bkCur===2?bkWItems():bkItems(bkCur))).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0)),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
+ BK.rel={list:cmbPin(bkShuf((cmbRelPool(it)||(S.abc&&bkCur===2?bkWItems():bkItems(bkCur))).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0))),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
  const sg=bkCur===2?[['first page of a book','x/05'],['vintage book page','x/02'],['old book page background','x/17'],['book page art','x/09']]:[['stack of books','b/17'],['library bookshelf','b/16'],['open book on table','b/01'],['books aesthetic','b/15']];
  $('#bvsgl').innerHTML=sg.map(x=>'<div class="bvsg"><i style="background-image:url('+x[1]+'.jpg)"></i><span>'+x[0]+'</span></div>').join('')}
 function bkLayout(it,low){const W=innerWidth,tb=$('#bvtop').offsetHeight,Hh=Math.round(innerHeight*.547),ra=it.h/it.w;let fw=Math.min(W-32,Hh/ra),fh=fw*ra;if(low){fw*=.62;fh*=.62}
@@ -1169,6 +1169,8 @@ function cmbPlacePeg(){if(!S.combo||!S.peg)return;const cw=(innerWidth-12)/2;let
  const h=best.querySelector('.im').style.height,[tt]=bkTile(PGI(),cw);if(h)tt.querySelector('.im').style.height=h;best.replaceWith(tt);PG.tile=tt;PG.done=true;PG.opened=true}
 
 const bkCx=a=>!(S.combo&&a[0]==='x'&&(a[1]===22||a[1]===23));
+
+function cmbPin(l){const i=l.findIndex(x=>x.k==='p');if(i<0||i<10)return l;const t=3+Math.floor(Math.random()*5),p=l.splice(i,1)[0];l.splice(t,0,p);return l}
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
