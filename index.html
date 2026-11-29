@@ -245,6 +245,10 @@ body.qso #hf{display:none}body.qso #trl.qs{overflow:visible;margin-bottom:40px}
 
 #trl .qc{padding:8px 11px;margin:0 6px 8px 0}#trl .qr{padding-left:12px}#trl .qg .qc{padding:8px 10px}
 
+#trl .qb .qc{padding:8px 8px;margin-right:4px;font-size:14px}
+#trl .qb{padding-left:8px}#trl .qb .qc{padding:8px 6px;margin-right:3px;font-size:13px}
+@media(max-width:370px){#trl .qb .qc{padding:8px 4px;margin-right:2px;font-size:12px}}
+
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
 
@@ -1259,7 +1263,7 @@ function qsE(t,on,f){const b=document.createElement('button');b.type='button';b.
 function qsRow(title,kids){const r=document.createElement('div');r.className='qr';const h=document.createElement('div');h.className='qt';h.textContent=title;r.appendChild(h);kids.forEach(k=>r.appendChild(k));return r}
 function qsApply(keep){save();try{mRef()}catch(e){}qsBuild();if(!keep)setTimeout(()=>{if(QSON)qsOpen(false)},450)}
 function qsLb(x){return String(x.label).replace('Walking Liberty','Liberty').replace('Kennedy Half','Kennedy').replace('Morgan Dollar','Morgan')}
-function qsBook(v){S.combo=v==='combo';if(S.combo){S.cmbO=['easy','abc','peg'];S.cmbOn={easy:true,abc:true,peg:true};S.abc=false;S.pgOn=cmbOrder().includes('peg')}else{S.abc=v==='abc';S.pgOn=v==='peg'}BKF.length=0;if(curMode()==='book')setEff('book');qsApply()}
+function qsBook(v){S.combo=v==='combo3'||v==='combo2';if(S.combo){S.cmbO=['easy','abc','peg'];S.cmbOn={easy:true,abc:true,peg:v==='combo3'};S.abc=false;S.pgOn=cmbOrder().includes('peg')}else{S.abc=v==='abc';S.pgOn=v==='peg'}BKF.length=0;if(curMode()==='book')setEff('book');qsApply()}
 function qsBuild(){const L=$('#trl');L.innerHTML='';L.classList.add('qs');
  L.appendChild(qsRow('Blow mode',[qsE('Off',!S.blow,()=>{S.blow=false;qsApply(1)}),qsE('On',!!S.blow,()=>{S.blow=true;qsApply(1)})]));
  const cnOff=()=>{if(S.cn){S.cn=false;CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap='';cnUi()}};
@@ -1267,7 +1271,7 @@ function qsBuild(){const L=$('#trl');L.innerHTML='';L.classList.add('qs');
  const cur=MCUR().id,all=MALL();
  L.appendChild(qsRow('Money - notes',all.filter(x=>x.type==='note').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='bill';qsApply()}))));
  L.appendChild(qsRow('Money - coins',all.filter(x=>x.type==='coin').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='coin';qsApply()}))));
- const bv=bkv();L.appendChild(qsRow('Book test',[['easy','Easy'],['abc','Advanced'],['peg','Pegasus'],['combo','Combo']].map(([v,t])=>qsE(t,bv===v,()=>qsBook(v)))));
+ const bv=bkv(),cl=bv==='combo'?cmbOrder().length:0;{const r=qsRow('Book test',[['easy','Easy',bv==='easy'],['abc','Advanced',bv==='abc'],['peg','Pegasus',bv==='peg'],['combo3','Combo 3',cl===3],['combo2','Combo 2',cl===2]].map(([v,t,on])=>qsE(t,on,()=>qsBook(v))));r.classList.add('qb');L.appendChild(r)}
 }
 function qsOpen(v){QSON=v;if(v)QSLP=true;document.body.classList.toggle('qso',v);const h=document.querySelector('#tr h3'),L=$('#trl');if(v){if(document.body.classList.contains('ti'))setTab(false);h.textContent='Quick options';qsBuild()}else{h.textContent='Trending searches';L.classList.remove('qs');loadTr()}}
 (function(){let tm=null,sx=0,sy=0;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
