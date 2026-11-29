@@ -359,7 +359,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 34</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 35</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -693,12 +693,12 @@ function bkRelMore(){const R=BK.rel;if(!R)return;const cw=(innerWidth-12)/2,cols
 $('#bvsee').onclick=bkRelMore;
 function bkFill(it){$('#bvtt').textContent=it.t.replace(/…$/,'');$('#bvsite').textContent=it.s;$('#bvqt').textContent=$('#bq').textContent;
  {const f=$('#bvfav'),cl=['#c5221f','#1a73e8','#188038','#e37400','#9334e6','#d93025'];f.textContent=it.s[0];f.style.color=cl[(it.s.charCodeAt(0)+it.s.length)%cl.length]}
- BK.rel={list:bkShuf((S.abc&&bkCur===2?bkWItems():bkItems(bkCur)).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0)),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
+ BK.rel={list:bkShuf((cmbRelPool()||(S.abc&&bkCur===2?bkWItems():bkItems(bkCur))).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0)),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
  const sg=bkCur===2?[['first page of a book','x/05'],['vintage book page','x/02'],['old book page background','x/17'],['book page art','x/09']]:[['stack of books','b/17'],['library bookshelf','b/16'],['open book on table','b/01'],['books aesthetic','b/15']];
  $('#bvsgl').innerHTML=sg.map(x=>'<div class="bvsg"><i style="background-image:url('+x[1]+'.jpg)"></i><span>'+x[0]+'</span></div>').join('')}
 function bkLayout(it,low){const W=innerWidth,tb=$('#bvtop').offsetHeight,Hh=Math.round(innerHeight*.547),ra=it.h/it.w;let fw=Math.min(W-32,Hh/ra),fh=fw*ra;if(low){fw*=.62;fh*=.62}
  const fl=(W-fw)/2,ft=tb+(Hh-fh)/2;BK.ft=ft;BK.fl=fl;BK.fw=fw;BK.fh=fh;BK.lt=tb+Hh-16-35;$('#bvarea').style.height=(tb+Hh)+'px';{const ab=$('#bvab');ab.style.top=tb+'px';ab.style.height=Hh+'px'}$('#bvlens').style.top=BK.lt+'px';$('#bvtop').style.transform='';$('#bvfl').classList.remove('sc');return{fl,ft,fw,fh}}
-function bkHold(it,useF){clearTimeout(BK.tm);BK.cur=it;if(useF&&BK.sel!==it.n)BK.tm=setTimeout(()=>{if(BK.busy&&BK.cur===it)bkSetSel(it.n)},Math.max(1,S.bkhold||5)*1000)}
+function bkHold(it,useF){clearTimeout(BK.tm);BK.cur=it;if(useF&&BK.sel!==it.n)BK.tm=setTimeout(()=>{if(BK.busy&&BK.cur===it)bkSetSel(it.n);cmbSelDone()},Math.max(1,S.bkhold||5)*1000)}
 async function bkOpen(t,it){if(BK.busy)return;BK.busy=true;if(it.k==='p'){PG.opened=true;PG.tile=t;pegStop()}BK.tile=t;const d=bkDecide(it);BK.low=d.low;let url=d.src;if(d.low)url=bkLowUrl(t.querySelector('.im img'),it,d.src);
  const r0=t.querySelector('.im').getBoundingClientRect();bkFill(it);
  bvE.hidden=false;bvE.classList.remove('on');bvSC.scrollTop=0;lockS(true);const L=bkLayout(d.dm,d.low);
@@ -716,7 +716,7 @@ function bkClose(){if(!BK.busy)return;clearTimeout(BK.tm);bkZoomReset(true);bvSC
  const tl=BK.tile&&document.body.contains(BK.tile)?BK.tile.querySelector('.im'):null;
  if(tl){const r=tl.getBoundingClientRect();bvW.style.transition='left .3s cubic-bezier(.3,.7,.2,1),top .3s cubic-bezier(.3,.7,.2,1),width .3s cubic-bezier(.3,.7,.2,1),height .3s cubic-bezier(.3,.7,.2,1),border-radius .3s';bvW.style.left=r.left+'px';bvW.style.top=r.top+'px';bvW.style.width=r.width+'px';bvW.style.height=r.height+'px';bvW.style.borderRadius='14px'}
  else{bvW.style.transition='opacity .25s';bvW.style.opacity=0}
- setTimeout(()=>{bvE.hidden=true;lockS(false);BK.busy=false;BK.tile=null;bvW.style.opacity='';if(S.peg)pegClosed();cmbClosed()},330)}
+ setTimeout(()=>{bvE.hidden=true;lockS(false);BK.busy=false;BK.tile=null;bvW.style.opacity='';if(S.peg)pegClosed()},330)}
 $('#bvx').onclick=bkClose;
 bvSC.addEventListener('scroll',()=>{const y=bvSC.scrollTop;$('#bvtop').style.transform='translateY('+(-y)+'px)';$('#bvlens').style.top=(BK.lt-y)+'px';$('#bvfl').classList.toggle('sc',y>8);if(BK.zs===1&&BK.busy&&bvE.classList.contains('on')){bvW.style.transition='none';bvW.style.top=(BK.ft-y)+'px'}},{passive:true});
 function bkZApply(){bvE.classList.toggle('zmx',BK.zs>1.02);bvI.style.transform='translate('+BK.zx+'px,'+BK.zy+'px) scale('+BK.zs+')';bvI.classList.toggle('px',BK.low&&BK.zs>1.5);bvD.style.opacity=Math.min(.9,Math.max(0,(BK.zs-1)*.5))}
@@ -1158,8 +1158,9 @@ function cmbUi(){const P=$('#cmbp');if(!P)return;P.hidden=!S.combo;if(!S.combo)r
 {const _m=mUi;mUi=function(){_m();cmbUi();if(S.combo&&S.book){const o=cmbOrder();$('#bkw').hidden=!(o.includes('easy')||o.includes('abc'));$('#pgw').hidden=true}}}
 function cmbFlags(v){S.abc=v==='abc';S.peg=v==='peg';BKF.length=0;BK.sel=-1;BK.picks=0;CB.lifted=false;buildCard().then(()=>{try{style()}catch(e){}})}
 {const _bb=bkBuild;bkBuild=function(sq){if(S.combo&&S.book&&!sq&&!CB.adv){CB.i=0;cmbFlags(cmbOrder()[0])}return _bb(sq)}}
-function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;resetCard();cmbFlags(o[CB.i]);CB.adv=true;try{bkBuild();SC().scrollTop=0}finally{CB.adv=false}}
-function cmbClosed(){if(S.combo&&S.book&&bkCur===2&&!S.peg&&BK.sel>=0)cmbNext()}
+function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;resetCard();cmbFlags(o[CB.i]);BK.picks=1;CB.adv=true;try{bkBuild();SC().scrollTop=0}finally{CB.adv=false}}
+function cmbSelDone(){if(S.combo&&S.book&&bkCur===2&&!S.peg&&BK.sel>=0)cmbNext()}
+function cmbRelPool(){if(!(S.combo&&S.book&&bkCur===2))return null;const v=cmbOrder()[CB.i+1];if(!v)return null;return v==='peg'?bkOs().concat(bkXp()):v==='abc'?bkWItems():BKP.map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}))}
 {const _lf=lift;lift=function(np){const m=c.mode;_lf(np);if(m==='hidden'&&c.mode!=='hidden')CB.lifted=true}}
 setInterval(()=>{if(S.combo&&S.peg&&CB.lifted&&c.mode==='gone'){CB.lifted=false;cmbNext()}},400);
 cnUi();
