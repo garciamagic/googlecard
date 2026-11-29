@@ -1257,7 +1257,7 @@ function pzTxt(root,on){const w=document.createTreeWalker(root,NodeFilter.SHOW_T
 let QSON=false;
 function qsE(t,on,f){const b=document.createElement('button');b.type='button';b.className='qc'+(on?' on':'');b.textContent=t;b.onclick=e=>{e.stopPropagation();f()};return b}
 function qsRow(title,kids){const r=document.createElement('div');r.className='qr';const h=document.createElement('div');h.className='qt';h.textContent=title;r.appendChild(h);kids.forEach(k=>r.appendChild(k));return r}
-function qsApply(keep){save();try{mRef()}catch(e){}if(keep)qsBuild();else qsOpen(false)}
+function qsApply(keep){save();try{mRef()}catch(e){}qsBuild();if(!keep)setTimeout(()=>{if(QSON)qsOpen(false)},450)}
 function qsLb(x){return String(x.label).replace('Walking Liberty','Liberty').replace('Kennedy Half','Kennedy').replace('Morgan Dollar','Morgan')}
 function qsBook(v){S.combo=v==='combo';if(S.combo){S.cmbO=['easy','abc','peg'];S.cmbOn={easy:true,abc:true,peg:true};S.abc=false;S.pgOn=cmbOrder().includes('peg')}else{S.abc=v==='abc';S.pgOn=v==='peg'}BKF.length=0;if(curMode()==='book')setEff('book');qsApply()}
 function qsBuild(){const L=$('#trl');L.innerHTML='';L.classList.add('qs');
