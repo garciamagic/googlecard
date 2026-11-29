@@ -1272,13 +1272,13 @@ function qsBuild(){const L=$('#trl');L.innerHTML='';L.classList.add('qs');
  L.appendChild(qsRow('Money - coins',all.filter(x=>x.type==='coin').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='coin';qsApply()}))));
  const bv=bkv(),cl=bv==='combo'?cmbOrder().length:0;{const r=qsRow('Book test',[['easy','Easy',bv==='easy'],['abc','Adv',bv==='abc'],['peg','Peg',bv==='peg'],['combo2','Combo 2',cl===2],['combo3','Combo 3',cl===3]].map(([v,t,on])=>qsE(t,on,()=>qsBook(v))));r.classList.add('qb');L.appendChild(r)}
 }
-function qsOpen(v){QSON=v;if(v)QSLP=true;document.body.classList.toggle('qso',v);const h=document.querySelector('#tr h3'),L=$('#trl');if(v){if(document.body.classList.contains('ti'))setTab(false);h.textContent='Quick options';qsBuild()}else{h.textContent='Trending searches';L.classList.remove('qs');loadTr()}}
+function qsOpen(v){QSON=v;if(v)QSLP=true;document.body.classList.toggle('qso',v);const h=document.querySelector('#tr h3'),L=$('#trl');if(v){if(document.body.classList.contains('ti'))setTab(false);h.textContent='Quick Set Options';qsBuild()}else{h.textContent='Trending searches';L.classList.remove('qs');loadTr()}}
 (function(){let tm=null,sx=0,sy=0;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
  document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('srch')||!$('#panel').hidden||!$('#ed').hidden||!$('#ins').hidden||e.target.closest('#panel,#ed,#ins,#bv,.qs'))return;sx=e.clientX;sy=e.clientY;cl();tm=setTimeout(()=>{tm=null;qsOpen(!QSON)},700)},true);
  document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>12)cl()},true);
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{cl();if(QSLP)setTimeout(()=>{QSLP=false},400)},true));document.addEventListener('click',e=>{if(QSON&&!QSLP&&!e.target.closest('.qc'))qsOpen(false)},true);document.addEventListener('scroll',cl,true)})();
 
-(function(){const a=document.getElementById('pmxs0');if(a&&!document.getElementById('qtip')){const d=document.createElement('div');d.className='sec';d.id='qtip';d.innerHTML='<h3>Quick Options</h3><p class="d">On the first page, press and hold anywhere on the screen for about a second. Trending searches changes to Quick Options. Tap what you want: blow mode, card type, money, or book test version. It sets itself and the list goes away. Tap anywhere else to close it without changing anything.</p>';a.parentNode.insertBefore(d,a)}})();
+(function(){const a=document.getElementById('pmxs0');if(a&&!document.getElementById('qtip')){const d=document.createElement('div');d.className='sec';d.id='qtip';d.innerHTML='<h3>Quick Set Options</h3><p class="d">On the first page, press and hold anywhere on the screen for about a second. Trending searches changes to Quick Options. Tap what you want: blow mode, card type, money, or book test version. It sets itself and the list goes away. Tap anywhere else to close it without changing anything.</p>';a.parentNode.insertBefore(d,a)}})();
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
