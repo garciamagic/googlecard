@@ -221,7 +221,12 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 #bkvs,#cdvs{margin-top:12px}
 #plib,#pplib{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 
-.mlib{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.mlc{height:auto!important;width:86px!important;background:#202124!important;display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px!important;color:#e8eaed}.mlc img{height:64px!important;width:100%;object-fit:contain}.mlc small{font-size:11px;line-height:1.1;margin-top:4px;text-align:center}#edm .edr input[type=number],#edm .edr input[type=text]{flex:1;min-width:0;font-size:16px;padding:8px;border-radius:8px;background:#303134;color:#e8eaed;border:1px solid #3c4043;width:70px}#edm .edr b,#edm .edr i{color:#9aa0a6;font-style:normal;padding:0 6px}
+.mlib{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.mlc{height:auto!important;width:86px!important;background:#202124!important;display:flex;flex-direction:column;align-items:center;padding:4px 2px!important;color:#e8eaed}.mlc img{height:64px!important;width:100%;object-fit:contain}.mlc small{font-size:11px;line-height:1.1;margin-top:4px;text-align:center}#edm .edr input[type=number],#edm .edr input[type=text]{flex:1;min-width:0;font-size:16px;padding:8px;border-radius:8px;background:#303134;color:#e8eaed;border:1px solid #3c4043;width:70px}#edm .edr b,#edm .edr i{color:#9aa0a6;font-style:normal;padding:0 6px}
+
+#pzb{position:relative;margin-top:8px;max-width:260px;border-radius:10px;overflow:hidden;border:2px solid #3c4043;line-height:0}#pzi{width:100%;display:block}#pzr{position:absolute;border:2px solid #1a73e8;background:rgba(26,115,232,.18);box-sizing:border-box;pointer-events:none}
+
+#bkvs{flex-wrap:wrap}#bkvs button[data-v=combo]{flex:1 1 100%}#cmbp{margin-top:12px}.cmr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid #3c4043;border-radius:10px;background:#2b2c2f;margin-top:8px}.cmr.drag{border-color:#8ab4f8;background:#2f4a7a}.cmr.off{opacity:.55}.cmr .cmh{touch-action:none;font-size:24px;color:#9aa0a6;padding:4px 8px;cursor:grab;user-select:none}.cmr .cmt{flex:1;font-weight:600}.cmr .cmt small{display:block;font-weight:400;color:#9aa0a6;font-size:12px;margin-top:2px}.cmr input{width:22px;height:22px}.cmr .cmn{width:24px;height:24px;border-radius:12px;background:#1a73e8;color:#fff;text-align:center;font-size:13px;line-height:24px;flex:none}.cmr.off .cmn{background:#5f6368}
+#cmbp{margin:14px 0}
 
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
@@ -354,7 +359,7 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
   </div>
  </div>
 
- <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 32</p></div>
+ <div style="text-align:center;margin:30px 0 24px"><button class="btn" id="rst" style="margin:0">Restart routine</button><p class="hint" style="margin:14px 0 0;opacity:.6">Version 34</p></div>
 </div>
 <div id="store" hidden><div class="sec" id="trs">
   <h3>Your Trigger Card<span class="ma"> (Money Mode Active)</span></h3>
@@ -443,8 +448,8 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 <div class="slot" data-m="money"></div></div>
 <div class="pgm" id="pm-book" hidden><div class="ph"><h2>Book Test Mode</h2><button class="btn pmb" type="button">Back</button></div>
 <button type="button" class="insbox" data-m="book"><span><b>Instructions</b><small>Step by step, with pictures</small></span><span class="mch">&#8250;</span></button>
-<div class="sec"><h3>Version</h3><div class="seg" id="bkvs"><button type="button" data-v="easy">Easy</button><button type="button" data-v="abc">Advanced</button><button type="button" data-v="peg">Pegasus</button></div><p class="hint"><b>Easy ::</b> First word on the page is "Experience", Each page # is 317<br><b>Advanced ::</b> Each page uses the ABC word bank<br><b>Pegasus ::</b> Set your own page and pull the page off the screen</p></div>
-<div class="sec" id="booksec"><h3>Book Test Settings</h3><div id="bkw" hidden><label class="row" hidden style="display:none"><span>ABC Mode<small>The grid shows the Word Bank pages. After one stays open, the grid turns back to normal pages.</small></span><input type="checkbox" id="bka"></label><label class="row"><span>Small first image<small>The first picture you open is small and turns blocky when you zoom in. Everything after it opens full size.</small></span><input type="checkbox" id="bkl"></label><label for="bkh">Time before the page stays: <span id="bkhv"></span> seconds</label><input type="range" id="bkh" min="2" max="15" step="1"><p class="hint">If a full page stays open this long, it is the one that stays. After they close it, every other picture opens as itself.</p></div>
+<div class="sec"><h3>Version</h3><div class="seg" id="bkvs"><button type="button" data-v="easy">Easy</button><button type="button" data-v="abc">Advanced</button><button type="button" data-v="peg">Pegasus</button><button type="button" data-v="combo">Combo Performance</button></div><p class="hint"><b>Easy ::</b> First word on the page is "Experience", Each page # is 317<br><b>Advanced ::</b> Each page uses the ABC word bank<br><b>Pegasus ::</b> Set your own page and pull the page off the screen<br><b>Combo ::</b> Perform 2 or all 3 versions back to back</p></div>
+<div id="cmbp" hidden><p class="d">Tick the versions to perform and drag the handle to set the order.</p><div id="cmbl"></div></div><div class="sec" id="booksec"><h3>Book Test Settings</h3><div id="bkw" hidden><label class="row" hidden style="display:none"><span>ABC Mode<small>The grid shows the Word Bank pages. After one stays open, the grid turns back to normal pages.</small></span><input type="checkbox" id="bka"></label><label class="row"><span>Small first image<small>The first picture you open is small and turns blocky when you zoom in. Everything after it opens full size.</small></span><input type="checkbox" id="bkl"></label><label for="bkh">Time before the page stays: <span id="bkhv"></span> seconds</label><input type="range" id="bkh" min="2" max="15" step="1"><p class="hint">If a full page stays open this long, it is the one that stays. After they close it, every other picture opens as itself.</p></div>
   <div id="pgw" hidden><label class="row"><span>Shake Change<small>Shake your phone to change the page to the folded page. Needs motion access.</small></span><input type="checkbox" id="pgs"></label><label class="row"><span>Timer Change<small>The page changes by itself after they close it.</small></span><input type="checkbox" id="pga"></label><div id="pgtw"><label for="pgt">Time before change: <span id="pgtv"></span> seconds</label><input type="range" id="pgt" min="2" max="30" step="1"></div><p class="hint" id="pgh" hidden style="color:#f28b82">Motion access was denied, so shaking can't work yet. Fully close this app (swipe it up from the app switcher), open it again, and allow motion access and orientation.</p><label for="pgf">Scroll speed needed: <span id="pgfv"></span></label><input type="range" id="pgf" min="1" max="10" step="1"><p class="hint">1 needs a very fast flick. 10 works with a gentler one.</p><h3 style="margin:20px 0 4px;font-size:17px">Page photo</h3><p class="d">The page they open and read.</p><div id="pplib"></div><p class="hint" id="pplibn"></p><div class="acts"><label class="btn">+ Add a page photo<input type="file" id="pgpi" accept="image/*" hidden></label><button class="btn dl" id="ppdel" type="button">Delete</button></div><h3 style="margin:20px 0 4px;font-size:17px">Folded page photo</h3><p class="d">The folded page that lifts off the screen. Add a photo of your folded page, then line it up with the template.</p><div id="plib"></div><p class="hint" id="plibn"></p><div class="acts"><label class="btn">+ Add a folded page photo<input type="file" id="pgfi" accept="image/*" hidden></label><button class="btn" id="pfit" type="button">Adjust fit</button><button class="btn dl" id="pdel" type="button">Delete</button></div><p class="hint" id="pgm"></p></div>
  </div>
 <div class="slot" data-m="book"></div></div>
@@ -535,7 +540,16 @@ html.lt .l2,html.lt .l3{color:#0b57d0}
 <h3 style="margin-top:8px">Practice and reset</h3>
 <div class="st"><div class="n">&#8635;</div><div><b>Double tap anywhere</b> to put the folded card back on the page, ready to practice again, without starting the countdown.</div></div>
 <div class="st"><div class="n">&#8635;</div><div><b>Tap the Google logo</b> at the top to start over from the blank home page.</div></div>
-<div class="tip">Open Settings any time with the small gear in the top left corner of the home page. If the card on screen does not match the real one in size, tap "Advanced Settings" at the bottom of Settings and use "Card size".</div></div><div data-k="home">
+<div class="tip">Open Settings any time with the small gear in the top left corner of the home page. If the card on screen does not match the real one in size, tap "Advanced Settings" at the bottom of Settings and use "Card size".</div></div><div data-k="combo"><h3>Book Test Mode: Combo Performance</h3><p class="sub">Perform two or three Book Test versions back to back, in the order you choose.</p>
+<div class="st"><div class="n">1</div><div><b>Open the app.</b> It starts on Google's home page with a blank search bar.</div></div>
+<div class="st"><div class="n">2</div><div><b>Tap "IMAGES"</b> at the top left, next to "ALL". The app opens on ALL with Google's trending searches. Switch to IMAGES before you search, just like on real Google.
+ <div class="tip" style="margin-top:10px">If you forget and search from ALL, it's fine. As soon as you search for one of the search words, the app switches to IMAGES by itself and shows the photo grid.</div></div></div>
+<div class="st"><div class="n">3</div><div><b>Search for book or books.</b> Tap the search bar, type it, and tap search.<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>books</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">The grid fills with book photos. It keeps going as you scroll.</div></div></div>
+<div class="st"><div class="n">4</div><div><b>Add the word pages</b> to the search, for example "book pages".<div class="pic"><svg width='250' height='46' viewBox='0 0 250 46'><rect x='1' y='3' width='248' height='40' rx='20' fill='#303134' stroke='#5f6368'/><circle cx='24' cy='23' r='7' fill='none' stroke='#9aa0a6' stroke-width='2'/><path d='M29 28l6 6' stroke='#9aa0a6' stroke-width='2'/><text x='48' y='29' fill='#e8eaed' font-size='15' font-family='Arial'>book pages</text></svg></div><div style="margin-top:8px;color:#c4c7c5;font-size:14px">The grid now shows pages of text.</div></div></div>
+<div class="st"><div class="n">5</div><div><b>Choose your order.</b> In the settings, pick <span class="kbd">Combo Performance</span>. Tick the versions you want (two or all three) and drag the handle on the right to put them in the order you will perform them.</div></div>
+<div class="st"><div class="n">6</div><div><b>Perform the first version</b> exactly as you normally would. When the page they kept is closed, the grid fills with the pages for the next version by itself.</div></div>
+<div class="st"><div class="n">7</div><div><b>Go on to the next version.</b> Perform it the same way. A Pegasus step is finished when the folded page has slid off the screen, then the grid fills with the next version.</div></div>
+<div class="st"><div class="n">8</div><div><b>Start over.</b> Press and hold the pictures for about a second. The combo starts again from the first version.</div></div></div><div data-k="home">
  <h3>Add to Home Screen</h3>
  <p class="sub">Do this once. The app then opens full screen, with no Safari bars, like a real app. Use Safari, not another browser.</p>
 
@@ -702,7 +716,7 @@ function bkClose(){if(!BK.busy)return;clearTimeout(BK.tm);bkZoomReset(true);bvSC
  const tl=BK.tile&&document.body.contains(BK.tile)?BK.tile.querySelector('.im'):null;
  if(tl){const r=tl.getBoundingClientRect();bvW.style.transition='left .3s cubic-bezier(.3,.7,.2,1),top .3s cubic-bezier(.3,.7,.2,1),width .3s cubic-bezier(.3,.7,.2,1),height .3s cubic-bezier(.3,.7,.2,1),border-radius .3s';bvW.style.left=r.left+'px';bvW.style.top=r.top+'px';bvW.style.width=r.width+'px';bvW.style.height=r.height+'px';bvW.style.borderRadius='14px'}
  else{bvW.style.transition='opacity .25s';bvW.style.opacity=0}
- setTimeout(()=>{bvE.hidden=true;lockS(false);BK.busy=false;BK.tile=null;bvW.style.opacity='';if(S.peg)pegClosed()},330)}
+ setTimeout(()=>{bvE.hidden=true;lockS(false);BK.busy=false;BK.tile=null;bvW.style.opacity='';if(S.peg)pegClosed();cmbClosed()},330)}
 $('#bvx').onclick=bkClose;
 bvSC.addEventListener('scroll',()=>{const y=bvSC.scrollTop;$('#bvtop').style.transform='translateY('+(-y)+'px)';$('#bvlens').style.top=(BK.lt-y)+'px';$('#bvfl').classList.toggle('sc',y>8);if(BK.zs===1&&BK.busy&&bvE.classList.contains('on')){bvW.style.transition='none';bvW.style.top=(BK.ft-y)+'px'}},{passive:true});
 function bkZApply(){bvE.classList.toggle('zmx',BK.zs>1.02);bvI.style.transform='translate('+BK.zx+'px,'+BK.zy+'px) scale('+BK.zs+')';bvI.classList.toggle('px',BK.low&&BK.zs>1.5);bvD.style.opacity=Math.min(.9,Math.max(0,(BK.zs-1)*.5))}
@@ -1017,11 +1031,11 @@ mUi();
 $('#cn').onclick=()=>{if(!S.cn&&S.money){$('#mm').click()}if(!S.cn&&S.mini){$('#nm').click()}if(!S.cn&&S.book&&!S.peg){$('#bk').click()}if(!S.cn&&S.peg){$('#pg').click()}S.cn=!S.cn;CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap=S.cn?CN.cap:'';save();cnUi()};
 $('#cns').onchange=e=>{S.cns=e.target.checked;save()};
 const SLOTS={cardF:['trs','s-loc','s-tim','s-phn','blowsec','cnsec'],cardM:['minisec','s-loc','s-tim','s-phn','blowsec'],money:['moneysec','s-loc','s-tim','s-phn','blowsec'],book:['s-tim','s-phn','blowsec']};
-const INSK={card:()=>S.eMini?'mini':'folded',money:()=>'money',home:()=>'home',book:()=>S.pgOn?'peg':S.abc?'abc':'easy'};
-const INST={folded:'Folded Card Mode',mini:'Mini Card Mode',money:'Money Mode',easy:'Book Test Mode: Easy',abc:'Book Test Mode: Advanced',peg:'Book Test Mode: Pegasus',home:'Add to Home Screen'};
-function bkv(){return S.pgOn?'peg':S.abc?'abc':'easy'}
-function pgIns(){const v=bkv();document.querySelectorAll('#bkvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('#cdvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.eMini?'mini':'folded')));const sl=document.querySelector('#pm-book .slot');if(sl)sl.hidden=v!=='peg'}
-function bkVar(v){S.abc=v==='abc';S.pgOn=v==='peg';BKF.length=0;setEff('book');fillSlot('book');mRef()}
+const INSK={card:()=>S.eMini?'mini':'folded',money:()=>'money',home:()=>'home',book:()=>S.combo?'combo':S.pgOn?'peg':S.abc?'abc':'easy'};
+const INST={folded:'Folded Card Mode',mini:'Mini Card Mode',money:'Money Mode',easy:'Book Test Mode: Easy',abc:'Book Test Mode: Advanced',peg:'Book Test Mode: Pegasus',combo:'Book Test Mode: Combo Performance',home:'Add to Home Screen'};
+function bkv(){return S.combo?'combo':S.pgOn?'peg':S.abc?'abc':'easy'}
+function pgIns(){const v=bkv();document.querySelectorAll('#bkvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('#cdvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.eMini?'mini':'folded')));const sl=document.querySelector('#pm-book .slot');if(sl)sl.hidden=!S.pgOn||!!S.combo}
+function bkVar(v){S.combo=v==='combo';if(S.combo){S.abc=false;S.pgOn=cmbOrder().includes('peg')}else{S.abc=v==='abc';S.pgOn=v==='peg'}BKF.length=0;setEff('book');fillSlot('book');mRef()}
 function cardVar(v){S.eMini=v==='mini';if(S.eMini){cnOff();window._pa=1;perm()}PM=S.eMini?'mini':'folded';setEff(PM);save();fillSlot('card');mUi();cnUi()}
 {const _m=mUi;mUi=function(){_m();pgIns()}}
 function cnOff(){if(S.cn){S.cn=false;CN.secret='';CN.d=0;CN.cap='';cnUi()}}
@@ -1079,7 +1093,7 @@ $('#pfit').onclick=()=>{const a=lsg2('pegfa'),f=lsg2('pegff');if(a)openPegEd(a,f
 pegLib();
 /* ---- Money Mode: notes and coins library + template editor ---- */
 function mSaveU(list){try{localStorage.setItem('mitems',JSON.stringify(list));MUC=list;return true}catch(e){MUC=null;return false}}
-function mLib(){const cur=MCUR();[['note','#mnlib','#mnfit','#mndel'],['coin','#mclib','#mcfit','#mcdel']].forEach(([t,id,fb,db])=>{const L=$(id);if(!L)return;L.innerHTML='';MALL().filter(x=>x.type===t).forEach(it=>{const b=document.createElement('button');b.type='button';b.className='lc mlc'+(it.id===cur.id?' on':'');const im=document.createElement('img');im.src=it.th;b.appendChild(im);const sp=document.createElement('small');sp.textContent=it.label;b.appendChild(sp);b.onclick=()=>{S.mid=it.id;S.mtype=t==='coin'?'coin':'bill';mRef()};L.appendChild(b)});
+function mLib(){const cur=MCUR();[['note','#mnlib','#mnfit','#mndel'],['coin','#mclib','#mcfit','#mcdel']].forEach(([t,id,fb,db])=>{const L=$(id);if(!L)return;L.innerHTML='';MALL().filter(x=>x.type===t).forEach(it=>{const b=document.createElement('button');b.type='button';b.className='lc mlc'+(it.id===cur.id?' on':'');const im=document.createElement('img');im.src=it.th;b.appendChild(im);b.title=it.label;b.onclick=()=>{S.mid=it.id;S.mtype=t==='coin'?'coin':'bill';mRef()};L.appendChild(b)});
  const u=cur.type===t&&cur.user;$(fb).disabled=!u;$(db).disabled=!u});
  $('#mnbox').hidden=cur.type!=='note';$('#mcbox').hidden=cur.type!=='coin';document.querySelectorAll('#mnvs button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur.type));S.mrem=S.mrem||{};S.mrem[cur.type]=cur.id;
  const n=MCUR();$('#mmn').textContent='Showing: '+n.label+(n.user?' (yours)':'')+' - lifts off at '+(n.h*25.4*(n.type==='coin'?1:1)).toFixed(1)+' mm tall.'}
@@ -1124,6 +1138,30 @@ function mEdEnd(){if(!ED||!ED.money)return;TPL.w=ED.t0.w;TPL.h=ED.t0.h;TPL.bb=ED
    S.mid=id;S.mtype=coin?'coin':'bill';if(S.mcaps)delete S.mcaps[id];mRef();return}_s2()}}
 
 document.querySelectorAll('#mnvs button').forEach(b=>{b.onclick=()=>{const t=b.dataset.v,all=MALL(),id=(S.mrem&&S.mrem[t])||(t==='coin'?'cWL':'n20'),it=all.find(x=>x.id===id&&x.type===t)||all.find(x=>x.type===t);S.mid=it.id;S.mtype=t==='coin'?'coin':'bill';mRef()}});
+/* ---- Book Test Mode: Combo Performance ---- */
+const CBV={easy:['Easy','First word is "Experience", page # is 317'],abc:['Advanced','ABC word bank pages'],peg:['Pegasus','Flick scroll and pull the page off']};
+const CB={i:0,adv:false,lifted:false};
+function cmbOrder(){const o=S.cmbO||['easy','abc','peg'],en=S.cmbOn||{easy:true,abc:true,peg:true},r=o.filter(v=>en[v]);return r.length>=2?r:['easy','abc','peg']}
+function cmbUi(){const P=$('#cmbp');if(!P)return;P.hidden=!S.combo;if(!S.combo)return;const L=$('#cmbl');L.innerHTML='';
+ S.cmbO=S.cmbO||['easy','abc','peg'];S.cmbOn=S.cmbOn||{easy:true,abc:true,peg:true};const act=cmbOrder();
+ S.cmbO.forEach(v=>{const row=document.createElement('div');row.className='cmr'+(S.cmbOn[v]?'':' off');row.dataset.v=v;
+  const ck=document.createElement('input');ck.type='checkbox';ck.checked=!!S.cmbOn[v];
+  ck.onchange=()=>{const n=Object.values(S.cmbOn).filter(Boolean).length;if(!ck.checked&&n<=2){ck.checked=true;return}S.cmbOn[v]=ck.checked;S.pgOn=cmbOrder().includes('peg');setEff('book');save();mUi()};
+  const nb=document.createElement('div');nb.className='cmn';nb.textContent=S.cmbOn[v]?String(act.indexOf(v)+1):'-';
+  const t=document.createElement('div');t.className='cmt';t.innerHTML=CBV[v][0]+'<small>'+CBV[v][1]+'</small>';
+  const h=document.createElement('div');h.className='cmh';h.textContent='☰';
+  h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);row.classList.add('drag')};
+  h.onpointermove=e=>{if(!row.classList.contains('drag'))return;const sib=[...L.children].filter(r=>r!==row),idx=sib.filter(r=>{const b=r.getBoundingClientRect();return b.top+b.height/2<e.clientY}).length;if(row.nextSibling!==(sib[idx]||null))L.insertBefore(row,sib[idx]||null)};
+  const end=()=>{if(!row.classList.contains('drag'))return;row.classList.remove('drag');S.cmbO=[...L.children].map(r=>r.dataset.v);save();cmbUi()};
+  h.onpointerup=end;h.onpointercancel=end;
+  row.append(ck,nb,t,h);L.appendChild(row)})}
+{const _m=mUi;mUi=function(){_m();cmbUi();if(S.combo&&S.book){const o=cmbOrder();$('#bkw').hidden=!(o.includes('easy')||o.includes('abc'));$('#pgw').hidden=true}}}
+function cmbFlags(v){S.abc=v==='abc';S.peg=v==='peg';BKF.length=0;BK.sel=-1;BK.picks=0;CB.lifted=false;buildCard().then(()=>{try{style()}catch(e){}})}
+{const _bb=bkBuild;bkBuild=function(sq){if(S.combo&&S.book&&!sq&&!CB.adv){CB.i=0;cmbFlags(cmbOrder()[0])}return _bb(sq)}}
+function cmbNext(){const o=cmbOrder();if(!S.combo||!S.book||CB.i>=o.length-1)return;CB.i++;resetCard();cmbFlags(o[CB.i]);CB.adv=true;try{bkBuild();SC().scrollTop=0}finally{CB.adv=false}}
+function cmbClosed(){if(S.combo&&S.book&&bkCur===2&&!S.peg&&BK.sel>=0)cmbNext()}
+{const _lf=lift;lift=function(np){const m=c.mode;_lf(np);if(m==='hidden'&&c.mode!=='hidden')CB.lifted=true}}
+setInterval(()=>{if(S.combo&&S.peg&&CB.lifted&&c.mode==='gone'){CB.lifted=false;cmbNext()}},400);
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
