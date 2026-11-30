@@ -253,6 +253,9 @@ body.qso #hf{display:none}body.qso #trl.qs{overflow:visible;margin-bottom:40px}
 .sgn{display:flex;align-items:center;height:40px;padding:0 20px;border-radius:20px;background:#c2e7ff;color:#001d35;font-size:15px;font-weight:500}
 html.lt .sgn{background:#0b57d0;color:#fff}
 
+.gi .av{width:auto;height:36px;padding:0 18px;border-radius:18px;background:#c2e7ff;color:#001d35;font-size:14px;font-weight:500;letter-spacing:0;white-space:nowrap}
+html.lt .gi .av{background:#0b57d0;color:#fff}
+
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
 
@@ -1289,6 +1292,7 @@ function insLbl(){const nm={folded:'Folded Card',mini:'Mini Card',money:'Money',
  [['card',INSK.card()],['money','money'],['book',INSK.book()]].forEach(([m,k])=>{const b=document.querySelector('.insbox[data-m="'+m+'"] b');if(b)b.textContent='Instructions - '+nm[k]})}
 (function(){const o=mUi;mUi=function(){const r=o.apply(this,arguments);insLbl();return r}})();
 document.addEventListener('click',()=>setTimeout(insLbl,0),true);insLbl();
+document.querySelectorAll('.gi .av').forEach(a=>a.textContent='Sign in');
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
