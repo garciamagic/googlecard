@@ -736,7 +736,7 @@ function bkRelMore(){const R=BK.rel;if(!R)return;const cw=(innerWidth-12)/2,cols
 $('#bvsee').onclick=bkRelMore;
 function bkFill(it){$('#bvtt').textContent=it.t.replace(/…$/,'');$('#bvsite').textContent=it.s;$('#bvqt').textContent=$('#bq').textContent;
  {const f=$('#bvfav'),cl=['#c5221f','#1a73e8','#188038','#e37400','#9334e6','#d93025'];f.textContent=it.s[0];f.style.color=cl[(it.s.charCodeAt(0)+it.s.length)%cl.length]}
- BK.rel={list:cmbPin(bkShuf((cmbRelPool(it)||(S.abc&&bkCur===2?bkWItems():bkItems(bkCur))).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0))),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
+ BK.rel={list:cmbPin(cmbFF(bkShuf((cmbRelPool(it)||(S.abc&&bkCur===2?bkWItems():bkItems(bkCur))).filter(x=>!(x.k===it.k&&x.n===it.n)),it.n*7+3+it.k.charCodeAt(0)))),n:0};$('#bvr0').innerHTML='';$('#bvr1').innerHTML='';bkRelMore();
  const sg=bkCur===2?[['first page of a book','x/05'],['vintage book page','x/02'],['old book page background','x/17'],['book page art','x/09']]:[['stack of books','b/17'],['library bookshelf','b/16'],['open book on table','b/01'],['books aesthetic','b/15']];
  $('#bvsgl').innerHTML=sg.map(x=>'<div class="bvsg"><i style="background-image:url('+x[1]+'.jpg)"></i><span>'+x[0]+'</span></div>').join('')}
 function bkLayout(it,low){const W=innerWidth,tb=$('#bvtop').offsetHeight,Hh=Math.round(innerHeight*.547),ra=it.h/it.w;let fw=Math.min(W-32,Hh/ra),fh=fw*ra;if(low){fw*=.62;fh*=.62}
@@ -1222,6 +1222,8 @@ function cmbKeepAdd(v){const t=BK.tile,it=BK.cur;if(!t||!it||!document.body.cont
 function cmbKeepPlace(){if(!S.combo||!CB.keep.length)return;CB.keep.forEach(K=>{if(document.body.contains(K.el))return;const o=$('#c0').getBoundingClientRect();let best=null,bd=1e9;[$('#c0'),$('#c1')].forEach(col=>[...col.children].forEach(k=>{if(!k.dataset.u||k.classList.contains('rl')||k.dataset.u[0]==='p'||CB.keep.some(z=>z.el===k))return;const im=k.querySelector('.im');if(!im)return;const r=im.getBoundingClientRect(),d=Math.hypot(r.left-K.x,(r.top-o.top)-K.y);if(r.height>0&&d<bd){bd=d;best=k}}));if(best)best.replaceWith(K.el)})}
 function cmbKeepSet(){const K=CB.keep[CB.keep.length-1];if(K&&document.body.contains(K.el)){BK.tile=K.el;BK.gh=null}}
 {const _pp=pegPlace;pegPlace=function(Y){_pp(Y);cmbKeepPlace()}}
+
+function cmbFF(l){if(!S.combo||!S.book||bkCur!==2)return l;const f=[];for(let i=0;i<l.length&&f.length<2;i++)if(l[i].k==='x')f.push(i);if(f.length<2)return l;const a=l.filter((x,i)=>f.includes(i)),b=l.filter((x,i)=>!f.includes(i));return a.concat(b)}
 /* ---- Pegasus: double tap zoom ---- */
 function pzXf(W,H){const Z=(S.pzz||375)/100,zx=S.pzx==null?.5:S.pzx,zy=S.pzy==null?.5:S.pzy;return{Z,tx:Math.min(0,Math.max(W*(1-Z),W/2-Z*zx*W)),ty:Math.min(0,Math.max(H*(1-Z),H/2-Z*zy*H))}}
 async function pzFace(W,H,rr){const im=await ld(PEGP);if(!im)return null;const k=3,Wc=Math.round(W*k),Hc=Math.round(H*k),cv=document.createElement('canvas');cv.width=Wc;cv.height=Hc;const x=cv.getContext('2d'),r=Wc*(rr||.04);
