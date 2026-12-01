@@ -1314,6 +1314,16 @@ document.querySelectorAll('.gi .av').forEach(a=>a.textContent='Sign in');
 document.addEventListener('click',e=>{const c=e.target.closest('.ch span');if(!c||!S.book||c.textContent.trim()!=='Pages')return;q.value='book pages';$('#q0').value='book pages';go()},true);
 (function(){const g=document.querySelector('header.g .gt');if(g&&!g.querySelector('.hmr')){g.insertAdjacentHTML('afterbegin',"<svg class='hmr' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#9aa0a6' stroke-width='2.2' stroke-linecap='round'><path d='M3 6h18M3 12h18M3 18h18'/></svg>")}})();
 document.addEventListener('click',e=>{if(e.target.closest('.hm,.hmr')){e.preventDefault();openSet()}},true);
+/* ---- Long press the first image tile: open a real Google Images search for the same words ---- */
+(function(){let tm=null,sx=0,sy=0,fired=false;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
+ const first=()=>document.querySelector('#c0>div:first-child');
+ document.addEventListener('pointerdown',e=>{fired=false;cl();if(!document.body.classList.contains('srch')||!$('#bv').hidden)return;const f=first();if(!f||!f.contains(e.target))return;sx=e.clientX;sy=e.clientY;
+  tm=setTimeout(()=>{tm=null;const t=(($('#q').value||$('#bq').textContent)||'').trim();if(!t)return;fired=true;location.replace('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(t))},650)},true);
+ document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cl()},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,cl,true));
+ document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{if(first()&&first().contains(e.target))e.preventDefault()},true);
+})();
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
