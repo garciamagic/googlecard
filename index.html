@@ -272,6 +272,14 @@ header.g .hmr{padding:10px;box-sizing:content-box;left:8px;margin-top:-10px;z-in
 
 #trl .qbm .qc{min-width:78px;text-align:center}
 
+body.prdon .sb>svg:first-child{animation:prdf .8s ease-in-out infinite}@keyframes prdf{0%,100%{opacity:1;stroke:#8ab4f8}50%{opacity:.1}}
+#prdtoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:#303134;color:#e8eaed;padding:10px 16px;border-radius:18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99999;max-width:86vw;text-align:center}#prdtoast.on{opacity:1;transform:translateX(-50%)}
+#prdh{position:fixed;inset:0;z-index:99998;background:#202124;display:none;align-items:center;justify-content:center}#prdh.on{display:flex}html.lt #prdh{background:#fff}
+#prdh i{width:26px;height:26px;border-radius:50%;border:3px solid #5f6368;border-top-color:#8ab4f8;animation:prdsp .9s linear infinite}@keyframes prdsp{to{transform:rotate(360deg)}}html.lt #prdh i{border-color:#dadce0;border-top-color:#1a73e8}
+#prdsec input[type=text]{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid #5f6368;background:transparent;color:inherit;font:inherit;font-size:16px;margin:4px 0 12px}html.lt #prdsec input[type=text]{border-color:#dadce0}
+#prdsec .prl{display:block;font-size:13px;color:#9aa0a6;margin-top:10px}#prdsec #prdfc{color:#8ab4f8;margin-left:6px}
+#prdfl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.pfi{position:relative;width:64px;height:64px;border-radius:10px;background:#222 center/cover}.pfi button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#5f6368;color:#fff;font-size:15px;line-height:20px;padding:0}
+
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
 
@@ -630,7 +638,7 @@ const MCUR=()=>{const a=MALL(),id=S.mid||(S.mtype==='coin'?'cWL':'n20');return a
 const MSEL=()=>{const c=MCUR();return{u:c.u,asp:c.asp,h:c.h}};
 const MCAPN=()=>{const c=MCUR();return(S.mcaps&&S.mcaps[c.id])||c.cap};
 
-const LST=()=>S.money?MPH:PH,PDIR=()=>S.money?"m/":"p/",TILEH=()=>S.money?1.15:1.49,RXF=()=>S.book?/\b(books?|pages?)\b/i:S.money?/\b(money|coins?)\b/i:/\bcards?\b/i,CAPT=()=>S.mini?S.ncap:S.money?MCAPN():S.cap,SRCT=()=>S.mini?S.nsrc:S.money?S.msrc:S.src;
+const LST=()=>S.money?MPH:PH,PDIR=()=>S.money?"m/":"p/",TILEH=()=>S.money?1.15:1.49,RXF=()=>PRDG()?/./:S.book?/\b(books?|pages?)\b/i:S.money?/\b(money|coins?)\b/i:/\bcards?\b/i,CAPT=()=>S.mini?S.ncap:S.money?MCAPN():S.cap,SRCT=()=>S.mini?S.nsrc:S.money?S.msrc:S.src;
 const S={useCut:true,ppi:160,swap:false,deck:"#b3202a",img:null,pos:0,pics:[],cap:"Folded Playing Card",src:"Pinterest",mcap:"Folded $20 Bill",msrc:"Pinterest",mtype:"bill",nsz:100,mauto:true,msec:10,mshake:false,ncap:"Mini Playing Card",nsrc:"Pinterest",ccap:"Old Half Dollar",csrc:"Pinterest",motion:false,shake:false,delay:5};
 try{const o=JSON.parse(localStorage.getItem("fc2")||"{}");if(o.cap===undefined)delete o.pos;Object.assign(S,o)}catch(e){}
 S.useCut=true;S.img=null;if(S.mcap==="Folded Dollar Bill")S.mcap="Folded $20 Bill";if(S.ccap==="1918 Walking Liberty Half Dollar")S.ccap="Old Half Dollar";if(S.cap==="Red Playing Card")S.cap="Folded Playing Card";if(S.src==="Folded Card")S.src="Pinterest";if(!S.mv4){let sv={};try{sv=JSON.parse(localStorage.getItem('fc2')||'{}')}catch(e){}if(sv.nsz&&!sv.mv4)S.nsz=Math.min(110,Math.round(sv.nsz/0.97));S.mv4=1}if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){S.motion=false;S.shake=false;if(S.mshake){S.mshake=false;S.mauto=true}}if(!S.mv3){S.mauto=true;S.mshake=false;S.msec=10;S.mv3=1}if(S.mauto&&S.mshake)S.mauto=false;
@@ -695,7 +703,7 @@ var PM=null;
 function setEff(m){S.money=m==='money';S.mini=m==='mini';S.book=m==='book';S.peg=m==='book'&&!!S.pgOn}
 function curMode(){return S.book?'book':S.money?'money':S.mini?'mini':'folded'}
 function baseMode(){return S.eMini?'mini':'folded'}
-function pickMode(v){if(PM)return PM;if(S.cn)return'folded';if(S.eMoney&&/\b(money|coins?)\b/i.test(v))return'money';if(S.eBook&&/\b(books?|pages?)\b/i.test(v))return'book';return baseMode()}
+function pickMode(v){if(PM)return PM;if(PRDG())return'book';if(S.cn)return'folded';if(S.eMoney&&/\b(money|coins?)\b/i.test(v))return'money';if(S.eBook&&/\b(books?|pages?)\b/i.test(v))return'book';return baseMode()}
 
 /* ---- Book Test Mode ---- */
 const BKB=[[0,"Library shelves full of old books…","Shutterstock",738,414],[1,"Open book on a wooden table…","Pinterest",686,446],[2,"Book pages fanned open on black…","iStock",681,451],[3,"Cookbook cover on a white background…","Amazon.com",213,237],[4,"Stack of open books on a table…","Unsplash",738,414],[5,"Colorful bookshelf in a library…","Alamy",565,353],[6,"Teal hardcover book on white…","Shutterstock",200,200],[7,"Open books between stacks of books…","Pexels",547,365],[8,"Books seen from above in a circle…","Pinterest",678,452],[9,"Stack of old books close up…","Adobe Stock",452,678],[10,"Open book in front of a bookshelf…","Dreamstime",632,316],[11,"Illustration of a stack of books…","Freepik",678,452],[12,"Books on a shelf close up…","Reddit",547,365],[13,"Row of books on a small shelf…","Etsy",577,532],[14,"Open book with pages shaped like a heart…","iStock",680,451],[15,"Stacked pink and orange books…","Behance",554,554],[16,"Home library with wooden shelves…","Pinterest",549,364],[17,"Antique stack of old books…","Alamy",678,452],[18,"Bookshelves filled with books…","Wikipedia",597,335],[19,"Vintage books leaning on a blue shelf…","Pinterest",638,480],[20,"Stacks of books with one open…","Unsplash",738,369],[21,"Blurred bookshelf behind an open book…","Flickr",553,553],[22,"Stack of colorful hardcover books…","Shutterstock",559,548],[23,"Heart made from book pages…","Pinterest",600,400]],BKP=[["o", 0, "Book pages turned over a red blanket…", "Reddit", 415, 739], ["o", 1, "First page of a classic novel…", "Pinterest", 450, 680], ["o", 2, "Chemistry textbook page with a diagram…", "Wikimedia Commons", 446, 686], ["o", 3, "Illustrated storybook page with a flamingo…", "Pinterest", 443, 692], ["o", 4, "Vintage novel page scan…", "eBay", 553, 555], ["o", 5, "Page from an old novel…", "Pinterest", 448, 684], ["o", 6, "Printed book page, chapter text…", "Amazon.com", 400, 600], ["o", 7, "Highlighted novel page…", "Reddit", 398, 502], ["o", 8, "Vintage book page with chapter ornament…", "Etsy", 201, 251], ["o", 9, "E-reader screen, Chapter 3…", "Reddit", 387, 516], ["o", 10, "Hand holding an e-reader…", "Pocket-lint", 483, 634], ["o", 11, "Open paperback page close up…", "Flickr", 480, 640], ["o", 12, "Old book page, chapter heading…", "Alamy", 236, 380], ["o", 13, "Annotated book page with notes…", "Pinterest", 398, 502], ["o", 14, "Book page with a drop cap…", "Pinterest", 566, 541], ["o", 15, "E-book first chapter with highlights…", "Reddit", 408, 751], ["o", 16, "E-reader on a green blanket…", "Reddit", 480, 640], ["o", 17, "Reading a book on a tablet…", "Alamy", 480, 640], ["o", 18, "Two column book page…", "Pinterest", 359, 181], ["o", 19, "Magazine style book page, chapter title…", "eBay", 550, 550], ["x", 0, "Wall covered in book page wallpaper…", "Pinterest", 484, 632], ["x", 1, "Open book page close up…", "iStock", 418, 732], ["x", 2, "Framed book page art prints…", "Etsy", 554, 554], ["x", 3, "Vintage illustrated book pages framed…", "Pinterest", 620, 494], ["x", 4, "Book pages fluttering in motion…", "Shutterstock", 547, 365], ["x", 5, "Old book pages scattered…", "Alamy", 678, 452], ["x", 6, "Collage of torn book pages…", "Pinterest", 638, 480], ["x", 7, "Curved page of a book…", "Flickr", 330, 225], ["x", 8, "Paper rose made from book pages…", "Etsy", 554, 554], ["x", 9, "Vintage paper ephemera bundle…", "Pinterest", 554, 554], ["x", 10, "Framed book pages on a wall…", "Pinterest", 432, 709], ["x", 11, "Book page wall decor…", "Pinterest", 480, 640], ["x", 12, "Book pages fanned open…", "Pexels", 678, 452], ["x", 13, "Book page edges close up…", "Unsplash", 549, 364], ["x", 14, "Book page paper pack…", "Etsy", 447, 447], ["x", 15, "Vintage book pages printable…", "Etsy", 554, 554], ["x", 16, "Hand holding a torn book page…", "Pinterest", 480, 640], ["x", 17, "Blank open book on a wooden table…", "Shutterstock", 678, 452], ["x", 18, "Old blank book pages…", "Dreamstime", 669, 457], ["x", 19, "Open books laid out flat…", "Pinterest", 449, 445], ["x", 20, "Bundle of old book pages tied with twine…", "Etsy", 515, 388], ["x", 21, "DIY book page art…", "homesayshello.com", 387, 774], ["x", 22, "Highlighted book page with notes…", "Pinterest", 236, 394], ["x", 23, "Page of a vintage book…", "eBay", 235, 404], ["x", 24, "Book pages with notes…", "Reddit", 170, 296], ["x", 25, "Torn old book page with a marker…", "Pinterest", 452, 678], ["x", 26, "Open book with sample text…", "Shutterstock", 678, 452], ["x", 27, "Aged book pages with dried flowers", "Pinterest", 975, 1300], ["x", 28, "Book pages fanned in black and white", "Shutterstock", 400, 400], ["x", 29, "Vintage book pages spread on a table", "Etsy", 975, 1300], ["x", 30, "Open book close up, side view", "Unsplash", 678, 452]],BKW=[[0, "Alice chapter one page, classic novel", "Pinterest", 1199, 1312], [1, "Open novel page on a red blanket", "Reddit", 1086, 1448], [2, "Classic novel page, 112", "Pinterest", 1199, 1312], [3, "Chemistry textbook page with a diagram", "Wikimedia Commons", 1086, 1448], [4, "Illustrated storybook page with a flamingo", "Pinterest", 1086, 1448], [5, "Vintage novel page scan", "eBay", 1086, 1448], [6, "Old novel page, chapter text", "Pinterest", 1086, 1448], [7, "Printed book page, chapter text", "Amazon.com", 1086, 1448], [8, "Highlighted novel page", "Reddit", 1086, 1448], [9, "Vintage book page with chapter ornament", "Etsy", 1086, 1448], [10, "E-reader screen, chapter text", "Reddit", 1086, 1448], [11, "Hand holding an e-reader", "Pocket-lint", 1086, 1448], [12, "E-book chapter with a train photo", "Reddit", 1086, 1448], [13, "Annotated book page with highlights", "Pinterest", 1086, 1448], [14, "Old book page, dark vintage paper", "Alamy", 1086, 1448], [15, "Open book page close up, highlighted", "Flickr", 1199, 1312], [16, "E-reader on a green blanket", "Reddit", 1086, 1448], [17, "Two page book spread, vintage", "Pinterest", 1536, 1024], [18, "Old newspaper front page", "Alamy", 1536, 1024], [19, "Book page, chapter text", "Pinterest", 1199, 1312], [20, "Open book with leaf decoration", "Pinterest", 1073, 1466], [21, "Paperback page, chapter one", "eBay", 985, 1597], [22, "Old book page on a wooden table", "Etsy", 1086, 1448], [23, "Open vintage book, two pages", "Pinterest", 1409, 1117], [24, "Fairy tale book page with illustration", "Etsy", 1035, 1520], [25, "About the author page", "Amazon.com", 984, 1599], [26, "Illustrated book page, tea party", "Wikimedia Commons", 1014, 1550], [27, "Old novel page scan", "Pinterest", 992, 1586], [28, "Fable page with an engraving", "Etsy", 1010, 1557], [29, "Chapter one page with a village drawing", "Pinterest", 1007, 1561], [30, "Children's book introduction page", "eBay", 1024, 1536], [31, "Paperback page, chapter one", "Reddit", 932, 1688], [32, "Book page, chapter text", "Pinterest", 970, 1622], [33, "Highlighted paperback page", "Reddit", 925, 1701]];
@@ -705,7 +713,7 @@ const bkPad=n=>String(n).padStart(2,'0');
 const bkXs=()=>BKP.filter(a=>a[0]==='x'&&bkCx(a)).map(a=>({k:'x',d:'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]})),bkOs=()=>BKP.filter(a=>a[0]==='o').map(a=>({k:'o',d:'o/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}));
 const bkXp=()=>bkXs().filter(x=>!(x.n===25||/marker/i.test(x.t)));
 const bkItems=st=>st===2&&S.peg?bkOs().concat(bkXp()):st===2&&S.abc?(BK.sel>=0?bkOs().concat(bkXs(),bkWItems().filter(x=>x.n===BK.sel)):bkWItems().concat(bkXs())):st===1?BKB.map(a=>({k:'b',d:'b/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]})):BKP.filter(bkCx).map(a=>({k:a[0],d:a[0]==='o'?'o/':'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]}));
-const bkUrl=(it,fo)=>it.k==='p'?PEGP:it.k==='w'?'w/'+bkPad(it.n)+'.jpg':(fo?'f/':it.d)+bkPad(it.n)+'.jpg';
+const bkUrl=(it,fo)=>it.k==='u'?it.u:it.k==='p'?PEGP:it.k==='w'?'w/'+bkPad(it.n)+'.jpg':(fo?'f/':it.d)+bkPad(it.n)+'.jpg';
 const bkWItems=()=>BKW.map(a=>({k:'w',d:'w/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]}));
 const bkTU=it=>bkUrl(it,!S.abc&&it.k==='o'&&BK.sel===it.n);
 function bkShuf(a,seed){a=a.slice();const r=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
@@ -720,8 +728,8 @@ function bkTile(it,cw,rel){const t=document.createElement('div'),im=document.cre
  t.dataset.u=it.k+it.n;if(it.k==='o')t.dataset.o=it.n;t.onclick=()=>{if(Date.now()-(BK.lp||0)<900)return;rel?bkRelOpen(t,it):bkOpen(t,it)};return [t,th]}
 function bkAbcRebuild(){const y=SC().scrollTop,N=Math.max(BK.ord.length,40),idx=Math.max(0,BK.ord.indexOf('w'+BK.sel)),pool=bkItems(2),kept=pool.find(x=>x.k==='w'),rest=pool.filter(x=>x!==kept);
  const seq=bkSeq(rest,Math.ceil(N/rest.length)+1,911).slice(0,N-1);seq.splice(Math.min(idx,seq.length),0,kept);bkBuild(seq);SC().scrollTop=y;BK.tile=document.querySelector('#c0>div[data-u="w'+BK.sel+'"],#c1>div[data-u="w'+BK.sel+'"]')}
-function bkBuild(sq){bkCur=bkSt($('#bq').textContent)||1;BK.moreN=0;BK.ord=[];if(S.peg&&bkCur===2){resetCard();pegInit()}const cols=[$('#c0'),$('#c1')];cols.forEach(x=>x.innerHTML='');thumb=null;const cw=(innerWidth-12)/2,hh=[0,0],cnt=[0,0];
- (sq||(S.peg&&bkCur===2?bkSeq(bkItems(2),4,21):bkCur===1?bkSeq(bkItems(1),3,7):bkShuf(bkItems(bkCur),7+bkCur))).forEach(it=>{BK.ord.push(it.k+it.n);const[t,th]=bkTile(it,cw),ci=hh[0]<=hh[1]?0:1;hh[ci]+=th+49;cols[ci].appendChild(t);cnt[ci]++;if(ci===1&&cnt[1]===5)hh[1]+=330});
+function bkBuild(sq){bkCur=PRDG()?1:(bkSt($('#bq').textContent)||1);BK.moreN=0;BK.ord=[];if(S.peg&&bkCur===2){resetCard();pegInit()}const cols=[$('#c0'),$('#c1')];cols.forEach(x=>x.innerHTML='');thumb=null;const cw=(innerWidth-12)/2,hh=[0,0],cnt=[0,0];
+ (sq||(PRDG()?PRDSEQ():S.peg&&bkCur===2?bkSeq(bkItems(2),4,21):bkCur===1?bkSeq(bkItems(1),3,7):bkShuf(bkItems(bkCur),7+bkCur))).forEach(it=>{BK.ord.push(it.k+it.n);const[t,th]=bkTile(it,cw),ci=hh[0]<=hh[1]?0:1;hh[ci]+=th+49;cols[ci].appendChild(t);cnt[ci]++;if(ci===1&&cnt[1]===5)hh[1]+=330});
  rel(cols[1]);if(bkCur===2)bkPre()}
 function bkMore(){BK.moreN++;const cols=[$('#c0'),$('#c1')],cw=(innerWidth-12)/2,hh=cols.map(x=>x.offsetHeight);
  const tl=[...document.querySelectorAll('#c0>div[data-u],#c1>div[data-u]')].map(x=>x.dataset.u).slice(-12);bkSeq(bkItems(bkCur),bkCur===1?3:1,101+BK.moreN*37,tl).forEach(it=>{BK.ord.push(it.k+it.n);const[t,th]=bkTile(it,cw),ci=hh[0]<=hh[1]?0:1;hh[ci]+=th+49;cols[ci].appendChild(t)})}
@@ -1302,7 +1310,7 @@ function qsBuild(){const L=$('#trl');L.innerHTML='';L.classList.add('qs');
 }
 function qsOpen(v){QSON=v;if(v)QSLP=true;document.body.classList.toggle('qso',v);const h=document.querySelector('#tr h3'),L=$('#trl');if(v){if(document.body.classList.contains('ti'))setTab(false);h.textContent='Quick Set Options';qsBuild()}else{h.textContent='Trending searches';L.classList.remove('qs');loadTr()}}
 (function(){let tm=null,sx=0,sy=0;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
- document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('srch')||!$('#panel').hidden||!$('#ed').hidden||!$('#ins').hidden||e.target.closest('#panel,#ed,#ins,#bv,.qs'))return;sx=e.clientX;sy=e.clientY;cl();tm=setTimeout(()=>{tm=null;qsOpen(!QSON)},700)},true);
+ document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('srch')||!$('#panel').hidden||!$('#ed').hidden||!$('#ins').hidden||e.target.closest('#panel,#ed,#ins,#bv,.qs,.sb'))return;sx=e.clientX;sy=e.clientY;cl();tm=setTimeout(()=>{tm=null;qsOpen(!QSON)},700)},true);
  document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>12)cl()},true);
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{cl();if(QSLP)setTimeout(()=>{QSLP=false},400)},true));document.addEventListener('click',e=>{if(QSON&&!QSLP&&!e.target.closest('.qc'))qsOpen(false)},true);document.addEventListener('scroll',cl,true)})();
 
@@ -1320,7 +1328,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.hm,.hmr')){e.prevent
 (function(){let tm=null,sx=0,sy=0,fired=false;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
  const first=()=>document.querySelector('#c0>div:first-child');
  document.addEventListener('pointerdown',e=>{fired=false;cl();if(!document.body.classList.contains('srch')||!$('#bv').hidden)return;const f=first();if(!f||!f.contains(e.target))return;sx=e.clientX;sy=e.clientY;
-  tm=setTimeout(()=>{tm=null;const t=(($('#q').value||$('#bq').textContent)||'').trim();if(!t)return;fired=true;try{sessionStorage.setItem('gx','1');sessionStorage.setItem('gxp','1')}catch(e){}const u='https://encrypted.google.com/search?tbm=isch&q='+encodeURIComponent(t);if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.assign(u);else{const sf='x-safari-'+u.replace('https://encrypted.google.com','https://www.google.com');setTimeout(()=>{if(document.visibilityState==='visible')location.replace(u)},1300);location.replace(sf)}},650)},true);
+  tm=setTimeout(()=>{tm=null;const t=(($('#q').value||$('#bq').textContent)||'').trim();if(!t)return;fired=true;gGoogle(t)},650)},true);
  document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cl()},true);
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,cl,true));
  document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
@@ -1337,6 +1345,83 @@ addEventListener('pageshow',()=>{try{if((navigator.standalone||matchMedia('(disp
  document.addEventListener('visibilitychange',()=>{try{if(st)return;if(document.visibilityState==='hidden'&&sessionStorage.getItem(PX))sessionStorage.setItem(F,'1');else if(document.visibilityState==='visible'&&sessionStorage.getItem(F))bounce()}catch(e){}});
  addEventListener('pageshow',e=>{try{if(!st&&e.persisted&&sessionStorage.getItem(F))bounce()}catch(e){}});
 })();
+/* ---- Prediction Mode (two phones) ---- */
+var PRD={on:false,real:'',grid:false,sent:'',hold:null};
+function PRDG(){return typeof PRD!=='undefined'&&!!PRD&&!!PRD.grid}
+const PRD_DEF='What book do you recommend for me';
+PRD.sentence=()=>(S.psent&&S.psent.trim())||PRD_DEF;
+PRD.favs=()=>{try{return JSON.parse(localStorage.getItem('prdfav')||'[]')}catch(e){return[]}};
+PRD.saveFavs=a=>{try{localStorage.setItem('prdfav',JSON.stringify(a));return true}catch(e){return false}};
+PRD.toast=t=>{let d=$('#prdtoast');if(!d){d=document.createElement('div');d.id='prdtoast';document.body.appendChild(d)}d.textContent=t;d.classList.add('on');clearTimeout(PRD.tt);PRD.tt=setTimeout(()=>d.classList.remove('on'),2600)};
+/* crypto + relay */
+PRD.norm=k=>String(k||'').trim().toLowerCase();
+PRD.hash=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return new Uint8Array(b)};
+PRD.topic=async k=>'glr'+[...await PRD.hash('t|'+PRD.norm(k))].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('');
+PRD.akey=async k=>crypto.subtle.importKey('raw',await PRD.hash('k|'+PRD.norm(k)),'AES-GCM',false,['encrypt','decrypt']);
+PRD.b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+PRD.unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+PRD.enc=async(k,obj)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await PRD.akey(k),new TextEncoder().encode(JSON.stringify(obj))));const o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return PRD.b64(o)};
+PRD.dec=async(k,s)=>{const u=PRD.unb64(s),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await PRD.akey(k),u.slice(12));return JSON.parse(new TextDecoder().decode(pt))};
+PRD.send=async text=>{try{const body=await PRD.enc(S.pkey,{t:text,ts:Date.now()}),url='https://ntfy.sh/'+await PRD.topic(S.pkey);let ok=false;for(let i=0;i<2&&!ok;i++){try{const r=await fetch(url,{method:'POST',body});ok=r.ok}catch(e){}}if(!ok)PRD.toast('Not sent - check the internet')}catch(e){PRD.toast('Not sent')}};
+/* google redirect (shared with the first-tile long press) */
+function gGoogle(t){try{sessionStorage.setItem('gx','1');sessionStorage.setItem('gxp','1')}catch(e){}const u='https://encrypted.google.com/search?tbm=isch&q='+encodeURIComponent(t);if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.assign(u);else{const sf='x-safari-'+u.replace('https://encrypted.google.com','https://www.google.com');setTimeout(()=>{if(document.visibilityState==='visible')location.replace(u)},1300);location.replace(sf)}}
+/* holding page on the other phone */
+PRD.startHold=async key=>{if(PRD.hold)return;PRD.hold={done:false};const H=PRD.hold;let ov=$('#prdh');if(!ov){ov=document.createElement('div');ov.id='prdh';ov.innerHTML='<i></i><b></b>';document.body.appendChild(ov)}ov.classList.add('on');document.body.classList.add('prdhold');
+ $('#q').value='';$('#q0').value='';try{$('#q').blur();$('#q0').blur()}catch(e){}
+ const t0=Math.floor(Date.now()/1000),topic=await PRD.topic(key);
+ const got=async raw=>{if(H.done)return;try{const j=JSON.parse(raw);if(j.event!=='message'||!j.message)return;const o=await PRD.dec(key,j.message);if(!o||!o.t||!o.ts||o.ts<t0*1000-8000)return;H.done=true;try{H.es&&H.es.close()}catch(e){}clearInterval(H.pl);try{H.wl&&H.wl.release()}catch(e){}gGoogle(String(o.t))}catch(e){}};
+ const sse=()=>{try{H.es=new EventSource('https://ntfy.sh/'+topic+'/sse?since='+(t0-5));H.es.onmessage=e=>got(e.data)}catch(e){}};
+ sse();
+ H.pl=setInterval(async()=>{if(H.done)return;try{const r=await fetch('https://ntfy.sh/'+topic+'/json?poll=1&since='+(t0-5));const tx=await r.text();for(const ln of tx.split('\n'))if(ln.trim())await got(ln)}catch(e){}},7000);
+ const wl=async()=>{try{if(navigator.wakeLock&&!H.done)H.wl=await navigator.wakeLock.request('screen')}catch(e){}};wl();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!H.done){wl();if(!H.es||H.es.readyState===2)sse()}});
+ /* secret exit for you: press and hold the top-left corner */
+ let ex=null;ov.addEventListener('pointerdown',e=>{if(e.clientX<90&&e.clientY<90)ex=setTimeout(()=>location.reload(),1500)});['pointerup','pointercancel'].forEach(n=>ov.addEventListener(n,()=>{clearTimeout(ex)}))};
+/* settings section */
+PRD.favUi=()=>{const box=$('#prdfl');if(!box)return;const a=PRD.favs();box.innerHTML='';a.forEach((f,i)=>{const d=document.createElement('div');d.className='pfi';d.style.backgroundImage='url('+f.d+')';const x=document.createElement('button');x.type='button';x.textContent='×';x.onclick=()=>{const b=PRD.favs();b.splice(i,1);PRD.saveFavs(b);PRD.favUi()};d.appendChild(x);box.appendChild(d)});$('#prdfc').textContent=a.length?a.length+' of 8':'No images yet'};
+PRD.shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);res({d:cv.toDataURL('image/jpeg',.82),w,h})};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)});
+(function(){if(document.getElementById('prdsec'))return;const d=document.createElement('div');d.className='sec';d.id='prdsec';
+ d.innerHTML='<h3>Prediction Mode</h3><p class="d">Use two phones. On their phone, search <b>prediction</b> and your key (for example <b>prediction 4821</b>). On your phone, press and hold the search bar until the magnifying glass flashes, then type what they say. It shows your sentence below while you type, and sends their words to their phone as a Google search.</p>'
+ +'<label class="prl">Your key</label><input id="prdk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="for example 4821">'
+ +'<label class="prl">Sentence shown in the search bar</label><input id="prds" type="text" autocomplete="off" autocorrect="off" spellcheck="false">'
+ +'<label class="prl">Your favorite book pictures <span id="prdfc"></span></label><div id="prdfl"></div><button type="button" class="btn" id="prda">Add pictures</button><input id="prdf" type="file" accept="image/*" multiple hidden>'
+ +'<p class="d" style="margin-top:10px">The first and third pictures in the grid are your first two pictures here. The rest appear among other book pictures and pages.</p>';
+ const a=document.getElementById('qtip')||document.getElementById('pmxs0');if(a&&a.parentNode){if(a.id==='qtip')a.after(d);else a.parentNode.insertBefore(d,a)}else return;
+ const k=$('#prdk'),s=$('#prds');k.value=S.pkey||'';s.value=S.psent||PRD_DEF;
+ k.oninput=()=>{S.pkey=k.value.trim();save()};s.oninput=()=>{S.psent=s.value;save()};s.onblur=()=>{if(!s.value.trim()){s.value=PRD_DEF;S.psent=PRD_DEF;save()}};
+ $('#prda').onclick=()=>$('#prdf').click();
+ $('#prdf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const a=PRD.favs(),n0=a.length;let full=false;for(const f of fs){if(a.length>=8){full=true;break}const o=await PRD.shrink(f);if(o)a.push(o)}if(!PRD.saveFavs(a)){a.length=n0;PRD.saveFavs(a);PRD.toast('Not enough space - add fewer or smaller pictures')}else if(full)PRD.toast('Maximum of 8 pictures');PRD.favUi()};
+ PRD.favUi()})();
+/* hold the search bar to switch it on/off */
+PRD.setOn=v=>{if(v&&!S.pkey){PRD.toast('Add your key in Settings > Prediction Mode');return}PRD.on=v;PRD.real='';document.body.classList.toggle('prdon',v);['#q0','#q'].forEach(s=>{const el=$(s);if(v){el.value='';el.setAttribute('autocorrect','off');el.setAttribute('autocapitalize','none');el.setAttribute('spellcheck','false')}else{el.value=''}});try{document.activeElement&&document.activeElement.blur()}catch(e){}};
+(function(){let tm=null,sx=0,sy=0;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
+ document.addEventListener('pointerdown',e=>{cl();if(!e.target.closest('.sb')||!$('#panel').hidden||!$('#bv').hidden)return;sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>{tm=null;PRD.lp=Date.now();try{getSelection().removeAllRanges()}catch(x){}PRD.setOn(!PRD.on)},600)},true);
+ document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cl()},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,cl,true));
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('.sb'))e.preventDefault()},true);
+ document.addEventListener('click',e=>{if(Date.now()-(PRD.lp||0)<700&&e.target.closest('.sb')){e.preventDefault();e.stopPropagation()}},true)})();
+/* masked typing */
+['#q0','#q'].forEach(sel=>{const el=$(sel);
+ const show=()=>{const s=PRD.sentence();el.value=s.slice(0,PRD.real.length);try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}};
+ el.addEventListener('beforeinput',e=>{if(!PRD.on)return;const it=e.inputType||'';if(it==='insertLineBreak'||it==='insertParagraph'){return}
+  if(e.cancelable)e.preventDefault();else return;e.stopImmediatePropagation();
+  if(it.indexOf('delete')===0){PRD.real=it==='deleteWordBackward'?PRD.real.replace(/\S*\s*$/,''):PRD.real.slice(0,-1)}
+  else{const d=e.data!=null?e.data:(e.dataTransfer?e.dataTransfer.getData('text'):'');PRD.real+=d||''}
+  show()},true);
+ el.addEventListener('input',()=>{if(!PRD.on)return;const s=PRD.sentence(),exp=s.slice(0,PRD.real.length),v=el.value;if(v===exp)return;if(v.length>exp.length)PRD.real+=v.slice(exp.length);else PRD.real=PRD.real.slice(0,Math.max(0,PRD.real.length-(exp.length-v.length)));show()},true)});
+/* searching */
+const _goPRD=go;
+go=function(){const raw=$('#q').value||'',m=/^\s*prediction\s+(\S+)\s*$/i.exec(raw);
+ if(m&&!PRD.on){PRD.startHold(m[1]);return}
+ if(PRD.on&&PRD.real.trim())return PRD.fire();
+ if(PRD.grid&&raw.trim()!==PRD.sent)PRD.grid=false;
+ return _goPRD()};
+PRD.fire=function(){const text=PRD.real.trim(),sent=PRD.sentence(),sv={abc:S.abc,combo:S.combo,pgOn:S.pgOn};PRD.send(text);S.abc=false;S.combo=false;S.pgOn=false;PRD.grid=true;PRD.sent=sent;PRD.setOn(false);
+ $('#q').value=sent;$('#q0').value=sent;_goPRD();setTimeout(()=>{S.abc=sv.abc;S.combo=sv.combo;S.pgOn=sv.pgOn;save()},2200)};
+PRD.items=()=>{const F=PRD.favs().map((f,i)=>({k:'u',n:i,u:f.d,d:'',t:'Book cover on a table…',s:'Amazon.com',w:f.w,h:f.h})),
+ fil=BKP.filter(a=>a[0]==='x'&&bkCx(a)).map(a=>({k:'x',d:'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]})),
+ bk=BKB.map(a=>({k:'b',d:'b/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]}));return{F,fil,bk}};
+function PRDSEQ(){const{F,fil,bk}=PRD.items(),seed=(Date.now()%2147483000)+1,pool=bkSeq(bkShuf(fil.concat(bk,F.slice(2)),seed),1,seed,[]);if(F.length){pool.splice(0,0,F[0]);pool.splice(2,0,F[1]||F[0])}return pool}
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
