@@ -286,6 +286,7 @@ body.prdflash .sb>svg:first-child{animation:prdf .8s ease-in-out 2}@keyframes pr
 #panel .sec label.row.cimon{flex:1;margin:0;font-size:16px;gap:10px;justify-content:flex-start}.cimx{border:0;border-radius:10px;background:#5f6368;color:#fff;padding:9px 14px;font-size:15px}
 .cimp{margin-bottom:6px}#panel .cimp button{padding:9px 4px;font-size:14px}.cimsz{display:block;margin-top:10px}#cimlist input[type=range]{width:100%}
 body.hlh:not(.ti) .blg,body.hlt.ti .blg{display:none}body:not(.ti) .cimw.hom:not(.cm),body.ti .cimw.hom:not(.ci){display:none}body.hli .gt .gl{visibility:hidden}
+body.qso #trl.qs{touch-action:pan-y;-webkit-overflow-scrolling:touch;transform:translateZ(0)}body.qso #trl.qs *{touch-action:pan-y}
 
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
@@ -1481,9 +1482,9 @@ CIM.ui=()=>{const box=$('#cimlist');if(!box)return;const a=CIM.get();box.innerHT
  CIM.ui();CIM.render()})();
 
 /* Quick Set Options: keep it scrollable when a Doodle pushes it down */
-CIM.fit=()=>{const L=$('#trl');if(!L||!document.body.classList.contains('qso'))return;L.style.maxHeight='';const t=L.getBoundingClientRect().top,h=(window.visualViewport?window.visualViewport.height:innerHeight);L.style.maxHeight=Math.max(160,h-t-16)+'px'};
+CIM.fit=()=>{const L=$('#trl');if(!L||!document.body.classList.contains('qso'))return;L.style.maxHeight='';const t=L.getBoundingClientRect().top,h=Math.min(innerHeight,document.documentElement.clientHeight||innerHeight,window.visualViewport?window.visualViewport.height:innerHeight);L.style.maxHeight=Math.max(160,h-t-16)+'px'};
 const _qsoC=qsOpen;qsOpen=function(v){const r=_qsoC.apply(this,arguments);if(v){CIM.fit();setTimeout(CIM.fit,150);setTimeout(CIM.fit,600)}else{const L=$('#trl');if(L)L.style.maxHeight=''}return r};
-window.addEventListener('resize',CIM.fit);
+window.addEventListener('resize',CIM.fit);if(window.visualViewport)visualViewport.addEventListener('resize',CIM.fit);
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
