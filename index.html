@@ -279,6 +279,13 @@ body.prdflash .sb>svg:first-child{animation:prdf .8s ease-in-out 2}@keyframes pr
 #prdsec input[type=text]{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid #5f6368;background:transparent;color:inherit;font:inherit;font-size:16px;margin:4px 0 12px}html.lt #prdsec input[type=text]{border-color:#dadce0}
 #prdsec .prl{display:block;font-size:13px;color:#9aa0a6;margin-top:10px}#prdsec #prdfc{color:#8ab4f8;margin-left:6px}
 #prdfl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.pfi{position:relative;width:64px;height:64px;border-radius:10px;background:#222 center/cover}.pfi button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#5f6368;color:#fff;font-size:15px;line-height:20px;padding:0}
+.cimw{display:flex;justify-content:center;padding:6px 16px;pointer-events:none;-webkit-user-select:none;user-select:none}.cimw img{max-width:100%;height:auto;display:block;-webkit-touch-callout:none}
+#cimsec{margin-top:22px;border-top:1px solid #3c4043;padding-top:6px}html.lt #cimsec{border-top-color:#dadce0}.cimh{margin:14px 0 4px;font-size:17px}.cimh span{color:#8ab4f8;font-weight:400;font-size:14px;margin-left:6px}
+.cimr{margin:14px 0;padding:12px;border-radius:12px;background:#2b2c30}html.lt .cimr{background:#f1f3f4}
+.cimt{display:flex;align-items:center;gap:12px;margin-bottom:10px}.cimt i{width:52px;height:52px;border-radius:8px;background:#222 center/contain no-repeat;flex:none;border:1px solid #3c4043}
+.cimon{display:flex;align-items:center;gap:8px;flex:1;margin:0!important;font-size:16px}.cimon input{width:22px;height:22px}.cimx{border:0;border-radius:10px;background:#5f6368;color:#fff;padding:9px 14px;font-size:15px}
+.cimp{margin-bottom:6px}#panel .cimp button{padding:9px 4px;font-size:14px}.cimsz{display:block;margin-top:10px}#cimlist input[type=range]{width:100%}
+body.hlh .blg{display:none}body.hli .gt .gl{visibility:hidden}
 
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
@@ -1369,11 +1376,12 @@ function gGoogle(t){try{sessionStorage.setItem('gx','1');sessionStorage.setItem(
 PRD.startHold=async key=>{if(PRD.hold)return;PRD.hold={done:false};const H=PRD.hold;let ov=$('#prdh');if(!ov){ov=document.createElement('div');ov.id='prdh';ov.innerHTML='<i></i><b></b>';document.body.appendChild(ov)}ov.classList.add('on');document.body.classList.add('prdhold');
  $('#q').value='';$('#q0').value='';try{$('#q').blur();$('#q0').blur()}catch(e){}
  const t0=Math.floor(Date.now()/1000),topic=await PRD.topic(key);
- const got=async raw=>{if(H.done)return;try{const j=JSON.parse(raw);if(j.event!=='message'||!j.message)return;const o=await PRD.dec(key,j.message);if(!o||!o.t||!o.ts||o.ts<t0*1000-8000)return;H.done=true;try{H.es&&H.es.close()}catch(e){}clearInterval(H.pl);try{H.wl&&H.wl.release()}catch(e){}gGoogle(String(o.t))}catch(e){}};
+ const got=async raw=>{if(H.done)return;try{const j=JSON.parse(raw);if(j.event!=='message'||!j.message)return;const o=await PRD.dec(key,j.message);if(!o||!o.t||!o.ts||o.ts<t0*1000-8000)return;H.done=true;try{H.es&&H.es.close()}catch(e){}clearInterval(H.pl);try{H.wl&&H.wl.release()}catch(e){}try{H.v&&H.v.remove()}catch(e){}gGoogle(String(o.t))}catch(e){}};
  const sse=()=>{try{H.es=new EventSource('https://ntfy.sh/'+topic+'/sse?since='+(t0-5));H.es.onmessage=e=>got(e.data)}catch(e){}};
  sse();
  H.pl=setInterval(async()=>{if(H.done)return;try{const r=await fetch('https://ntfy.sh/'+topic+'/json?poll=1&since='+(t0-5));const tx=await r.text();for(const ln of tx.split('\n'))if(ln.trim())await got(ln)}catch(e){}},7000);
  const wl=async()=>{try{if(navigator.wakeLock&&!H.done)H.wl=await navigator.wakeLock.request('screen')}catch(e){}};wl();
+ try{const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.muted=true;v.loop=true;v.setAttribute('muted','');v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';v.src='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANfbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAol0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAABAAAABAAAAAAIBbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABrG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAWxzdGJsAAAAvHN0c2QAAAAAAAAAAQAAAKxhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAMmF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADABA8SJZYAQAEaO+Py/34+AAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAALoAAAC6AAAAAYc3R0cwAAAAAAAAABAAAABAAAIAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAAChjdHRzAAAAAAAAAAMAAAABAABAAAAAAAEAAIAAAAAAAgAAIAAAAAAcc3RzYwAAAAAAAAABAAAAAQAAAAQAAAABAAAAJHN0c3oAAAAAAAAAAAAAAAQAAALEAAAADAAAAAwAAAAMAAAAFHN0Y28AAAAAAAAAAQAAA48AAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMAAAAAhmcmVlAAAC8G1kYXQAAAKqBgX//6bcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MSBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgzOjB4MyBtZT1oZXggc3VibWU9MiBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTMgYl9weXJhbWlkPTIgYl9hZGFwdD0xIGJfYmlhcz0wIGRpcmVjdD0xIHdlaWdodGI9MSBvcGVuX2dvcD0wIHdlaWdodHA9MSBrZXlpbnQ9MjUwIGtleWludF9taW49MiBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTEwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAABJliIQAFf/q/8JVP72zdFxF//EAAAAIQZojGIJf/uAAAAAIQZ5BQgn/nIEAAAAIAZ5iRBL/oYA=';document.body.appendChild(v);H.v=v;const pl=()=>{try{const r=v.play();r&&r.catch&&r.catch(()=>{})}catch(e){}};pl();document.addEventListener('visibilitychange',pl)}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!H.done){wl();if(!H.es||H.es.readyState===2)sse()}});
  /* secret exit for you: press and hold the top-left corner */
  let ex=null;ov.addEventListener('pointerdown',e=>{if(e.clientX<90&&e.clientY<90)ex=setTimeout(()=>location.reload(),1500)});['pointerup','pointercancel'].forEach(n=>ov.addEventListener(n,()=>{clearTimeout(ex)}))};
@@ -1443,6 +1451,35 @@ PRD.items=()=>{const F=PRD.favs().map((f,i)=>({k:'u',n:i,u:f.d,d:'',t:'Book cove
  fil=BKP.filter(a=>a[0]==='x'&&bkCx(a)).map(a=>({k:'x',d:'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]})),
  bk=BKB.map(a=>({k:'b',d:'b/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]}));return{F,fil,bk}};
 function PRDSEQ(){const{F,fil,bk}=PRD.items(),seed=(Date.now()%2147483000)+1,pool=bkSeq(bkShuf(fil.concat(bk,F.slice(2)),seed),1,seed,[]);if(F.length){pool.splice(0,0,F[0]);pool.splice(2,0,F[1]||F[0]);let j=0;for(let p=6;p<pool.length&&j<14;p+=4+(j%3),j++)pool.splice(p,0,Object.assign({},F[(j+2)%F.length]))}return pool}
+/* ---- My Images (own pictures above the search bar) ---- */
+var CIM={max:6};
+CIM.get=()=>{try{return JSON.parse(localStorage.getItem('cimg')||'[]')}catch(e){return[]}};
+CIM.put=a=>{try{localStorage.setItem('cimg',JSON.stringify(a));return true}catch(e){return false}};
+CIM.toast=t=>{if(typeof PRD!=='undefined'&&PRD.toast)PRD.toast(t)};
+CIM.render=()=>{document.querySelectorAll('.cimw').forEach(e=>e.remove());const a=CIM.get().filter(x=>x.on);
+ [['home','.sb.sb0'],['img','header.g .sb']].forEach(([pg,sel])=>{const t=document.querySelector(sel);if(!t)return;a.filter(x=>x.pg==='both'||x.pg===pg).forEach(x=>{const w=document.createElement('div');w.className='cimw';w.dataset.id=x.id;const im=document.createElement('img');im.src=x.d;im.alt='';im.draggable=false;im.style.width=x.sz+'%';w.appendChild(im);t.parentNode.insertBefore(w,t)})})};
+CIM.shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const png=file.type==='image/png',m=png?700:900,k=Math.min(1,m/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);res({d:png?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.85),w,h})};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)});
+CIM.ui=()=>{const box=$('#cimlist');if(!box)return;const a=CIM.get();box.innerHTML='';
+ a.forEach((x,i)=>{const d=document.createElement('div');d.className='cimr';
+  d.innerHTML='<div class="cimt"><i style="background-image:url('+x.d+')"></i><label class="cimon"><input type="checkbox"'+(x.on?' checked':'')+'><span>Show</span></label><button type="button" class="cimx">Delete</button></div>'
+   +'<div class="seg cimp">'+[['home','Main page'],['img','Images page'],['both','Both']].map(p=>'<button type="button" data-p="'+p[0]+'"'+(x.pg===p[0]?' class="on"':'')+'>'+p[1]+'</button>').join('')+'</div>'
+   +'<label class="cimsz">Size: <span>'+x.sz+'</span>%</label><input type="range" min="10" max="100" step="1" value="'+x.sz+'">';
+  const up=f=>{const b=CIM.get();if(!b[i])return;f(b[i]);CIM.put(b);CIM.render()};
+  d.querySelector('input[type=checkbox]').onchange=e=>up(o=>o.on=e.target.checked);
+  d.querySelector('.cimx').onclick=()=>{const b=CIM.get();b.splice(i,1);CIM.put(b);CIM.ui();CIM.render()};
+  d.querySelectorAll('.cimp button').forEach(bt=>bt.onclick=()=>{up(o=>o.pg=bt.dataset.p);d.querySelectorAll('.cimp button').forEach(z=>z.classList.toggle('on',z===bt))});
+  const rg=d.querySelector('input[type=range]'),lb=d.querySelector('.cimsz span');rg.oninput=()=>{lb.textContent=rg.value;const im=document.querySelector('.cimw[data-id="'+x.id+'"] img');document.querySelectorAll('.cimw[data-id="'+x.id+'"] img').forEach(m=>m.style.width=rg.value+'%')};rg.onchange=()=>up(o=>o.sz=+rg.value);
+  box.appendChild(d)});
+ const n=$('#cimn');if(n)n.textContent=a.length?a.length+' of '+CIM.max:'';const ad=$('#cima');if(ad)ad.disabled=a.length>=CIM.max};
+(function(){const b=document.getElementById('advb');if(!b||document.getElementById('cimsec'))return;const d=document.createElement('div');d.id='cimsec';
+ d.innerHTML='<h4 class="cimh">My Images <span id="cimn"></span></h4><label class="row"><span>Hide Google logo on the main page</span><input type="checkbox" id="hlh"></label><label class="row"><span>Hide Google logo on the images page</span><input type="checkbox" id="hli"></label><p class="hint">Add your own pictures above the search bar. Choose where each one shows and how big it is. A bigger picture moves the search bar down, and a smaller one moves it up. Turn a picture off to hide it without deleting it.</p><div id="cimlist"></div><div class="acts"><button type="button" class="btn" id="cima">+ Add a picture</button></div><input id="cimf" type="file" accept="image/*" multiple hidden>';
+ b.appendChild(d);
+ $('#cima').onclick=()=>$('#cimf').click();
+ $('#cimf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const a=CIM.get(),n0=a.length;let full=false;for(const f of fs){if(a.length>=CIM.max){full=true;break}const o=await CIM.shrink(f);if(o)a.push({id:Date.now().toString(36)+a.length,d:o.d,w:o.w,h:o.h,on:true,pg:'both',sz:60})}
+  if(!CIM.put(a)){a.length=n0;CIM.put(a);CIM.toast('Not enough space - add fewer or smaller pictures')}else if(full)CIM.toast('Maximum of '+CIM.max+' pictures');CIM.ui();CIM.render()};
+ const hl=()=>{document.body.classList.toggle('hlh',!!S.hlh);document.body.classList.toggle('hli',!!S.hli)};
+ $('#hlh').checked=!!S.hlh;$('#hli').checked=!!S.hli;$('#hlh').onchange=e=>{S.hlh=e.target.checked;save();hl()};$('#hli').onchange=e=>{S.hli=e.target.checked;save();hl()};hl();
+ CIM.ui();CIM.render()})();
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
