@@ -245,8 +245,6 @@ body.qso #hf{display:none}body.qso #trl.qs{overflow:visible;margin-bottom:40px}
 
 #trl .qc{padding:8px 11px;margin:0 6px 8px 0}#trl .qr{padding-left:12px}#trl .qg .qc{padding:8px 10px}
 
-@media(max-width:370px){#trl .qb .qc{padding:8px 8px;margin-right:3px;font-size:14px}}
-#trl .qb .qc{padding:8px 9px;margin-right:4px}#trl .qb{padding-left:10px}
 
 .bt{position:relative}.hm{display:block;position:absolute;left:19px;top:19px}.hm path{stroke:#9aa0a6}html.lt .hm path{stroke:#5f6368}
 .btabs{margin-left:56px}.av2{display:none}
@@ -269,6 +267,10 @@ header.g .hmr{padding:10px;box-sizing:content-box;left:8px;margin-top:-10px;z-in
 #bvw{will-change:transform}
 
 #bvw{will-change:auto;touch-action:pan-y}#bvw.zm{touch-action:none}
+
+#trl .qn{white-space:nowrap}@media(max-width:400px){#trl .qn{padding-left:10px}#trl .qn .qc{padding:8px 9px;margin-right:4px}}@media(max-width:350px){#trl .qn .qc{padding:8px 7px;margin-right:3px;font-size:14px}}
+
+#trl .qbm .qc{min-width:78px;text-align:center}
 
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
@@ -1290,13 +1292,13 @@ function qsApply(keep){save();try{mRef()}catch(e){}qsBuild();if(!keep)setTimeout
 function qsLb(x){return String(x.label).replace('Walking Liberty','Liberty').replace('Kennedy Half','Kennedy').replace('Morgan Dollar','Morgan')}
 function qsBook(v){S.combo=v==='combo3'||v==='combo2';if(S.combo){S.cmbO=['easy','abc','peg'];S.cmbOn={easy:true,abc:true,peg:v==='combo3'};S.abc=false;S.pgOn=cmbOrder().includes('peg')}else{S.abc=v==='abc';S.pgOn=v==='peg'}BKF.length=0;if(curMode()==='book')setEff('book');qsApply()}
 function qsBuild(){const L=$('#trl');L.innerHTML='';L.classList.add('qs');
- L.appendChild(qsRow('Blow mode',[qsE('Off',!S.blow,()=>{S.blow=false;qsApply(1)}),qsE('On',!!S.blow,()=>{S.blow=true;qsApply(1)})]));
+ {const r=qsRow('Blow mode',[qsE('Off',!S.blow,()=>{S.blow=false;qsApply(1)}),qsE('On',!!S.blow,()=>{S.blow=true;qsApply(1)})]);r.classList.add('qbm');L.appendChild(r)}
  const cnOff=()=>{if(S.cn){S.cn=false;CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap='';cnUi()}};
  L.appendChild(qsRow('Card',[qsE('Folded',!S.eMini&&!S.cn,()=>{cnOff();S.eMini=false;if(curMode()==='mini')setEff('folded');qsApply()}),qsE('Folded Name',!!S.cn,()=>{if(!S.cn){S.cn=true;setEff('folded');CN.secret='';CN.d=0;clearTimeout(CN.tm);CN.cap='';cnUi()}qsApply()}),qsE('Mini',!!S.eMini&&!S.cn,()=>{cnOff();S.eMini=true;if(curMode()==='folded')setEff('mini');qsApply()})]));
  const cur=MCUR().id,all=MALL();
- L.appendChild(qsRow('Money - notes',all.filter(x=>x.type==='note').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='bill';qsApply()}))));
+ {const r=qsRow('Money - notes',all.filter(x=>x.type==='note').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='bill';qsApply()})));r.classList.add('qn');L.appendChild(r)}
  L.appendChild(qsRow('Money - coins',all.filter(x=>x.type==='coin').map(x=>qsE(qsLb(x),x.id===cur,()=>{S.mid=x.id;S.mtype='coin';qsApply()}))));
- const bv=bkv(),cl=bv==='combo'?cmbOrder().length:0;{const r=qsRow('Book test',[['easy','Easy',bv==='easy'],['abc','Adv',bv==='abc'],['peg','Peg',bv==='peg'],['combo2','Combo 2',cl===2],['combo3','Combo 3',cl===3]].map(([v,t,on])=>qsE(t,on,()=>qsBook(v))));r.classList.add('qb');L.appendChild(r)}
+ const bv=bkv(),cl=bv==='combo'?cmbOrder().length:0;{const r=qsRow('Book test',[['easy','Easy',bv==='easy'],['abc','Adv',bv==='abc'],['peg','Peg',bv==='peg'],['combo3','Combo',cl===3]].map(([v,t,on])=>qsE(t,on,()=>qsBook(v))));r.classList.add('qb');L.appendChild(r)}
 }
 function qsOpen(v){QSON=v;if(v)QSLP=true;document.body.classList.toggle('qso',v);const h=document.querySelector('#tr h3'),L=$('#trl');if(v){if(document.body.classList.contains('ti'))setTab(false);h.textContent='Quick Set Options';qsBuild()}else{h.textContent='Trending searches';L.classList.remove('qs');loadTr()}}
 (function(){let tm=null,sx=0,sy=0;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
