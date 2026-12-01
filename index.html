@@ -241,7 +241,7 @@ body:not(.srch) #hb,body:not(.srch) #tr{-webkit-user-select:none;user-select:non
 #trl .qc{display:inline-block;padding:8px 14px;margin:0 8px 8px 0;border-radius:18px;border:1px solid #5f6368;background:transparent;color:#e8eaed;font-size:15px;font-family:inherit}#trl .qc.on{border-color:#8ab4f8;background:#2f4a7a}#trl .qg{display:inline-flex;align-items:center;margin-right:6px}#trl .qg .qc{margin-right:4px}
 html.lt #trl .qc{color:#202124;border-color:#dadce0}html.lt #trl .qc.on{background:#d2e3fc;border-color:#1a73e8}html.lt #trl .qr{border-bottom-color:#dadce0}
 
-body.qso #hf{display:none}body.qso #trl.qs{overflow:visible;margin-bottom:40px}
+body.qso #hf{display:none}body.qso #trl.qs{overflow-y:auto;overscroll-behavior:contain;margin-bottom:12px}
 
 #trl .qc{padding:8px 11px;margin:0 6px 8px 0}#trl .qr{padding-left:12px}#trl .qg .qc{padding:8px 10px}
 
@@ -1479,6 +1479,11 @@ CIM.ui=()=>{const box=$('#cimlist');if(!box)return;const a=CIM.get();box.innerHT
  $('#cimf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const a=CIM.get(),n0=a.length;let full=false;for(const f of fs){if(a.length>=CIM.max){full=true;break}const o=await CIM.shrink(f);if(o)a.push({id:Date.now().toString(36)+a.length,d:o.d,w:o.w,h:o.h,on:true,pg:'m',sz:60})}
   if(!CIM.put(a)){a.length=n0;CIM.put(a);CIM.toast('Not enough space - add fewer or smaller pictures')}else if(full)CIM.toast('Maximum of '+CIM.max+' pictures');CIM.ui();CIM.render()};
  CIM.ui();CIM.render()})();
+
+/* Quick Set Options: keep it scrollable when a Doodle pushes it down */
+CIM.fit=()=>{const L=$('#trl');if(!L||!document.body.classList.contains('qso'))return;L.style.maxHeight='';const t=L.getBoundingClientRect().top,h=(window.visualViewport?window.visualViewport.height:innerHeight);L.style.maxHeight=Math.max(160,h-t-16)+'px'};
+const _qsoC=qsOpen;qsOpen=function(v){const r=_qsoC.apply(this,arguments);if(v){CIM.fit();setTimeout(CIM.fit,150);setTimeout(CIM.fit,600)}else{const L=$('#trl');if(L)L.style.maxHeight=''}return r};
+window.addEventListener('resize',CIM.fit);
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
