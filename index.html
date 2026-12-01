@@ -1318,7 +1318,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.hm,.hmr')){e.prevent
 (function(){let tm=null,sx=0,sy=0,fired=false;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
  const first=()=>document.querySelector('#c0>div:first-child');
  document.addEventListener('pointerdown',e=>{fired=false;cl();if(!document.body.classList.contains('srch')||!$('#bv').hidden)return;const f=first();if(!f||!f.contains(e.target))return;sx=e.clientX;sy=e.clientY;
-  tm=setTimeout(()=>{tm=null;const t=(($('#q').value||$('#bq').textContent)||'').trim();if(!t)return;fired=true;location.replace('https://www.google.com/search?tbm=isch&q='+encodeURIComponent(t))},650)},true);
+  tm=setTimeout(()=>{tm=null;const t=(($('#q').value||$('#bq').textContent)||'').trim();if(!t)return;fired=true;location.replace('https://encrypted.google.com/search?tbm=isch&q='+encodeURIComponent(t))},650)},true);
  document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cl()},true);
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,cl,true));
  document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
