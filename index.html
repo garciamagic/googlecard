@@ -285,7 +285,7 @@ body.prdflash .sb>svg:first-child{animation:prdf .8s ease-in-out 2}@keyframes pr
 .cimt{display:flex;align-items:center;gap:12px;margin-bottom:10px}.cimt i{width:52px;height:52px;border-radius:8px;background:#222 center/contain no-repeat;flex:none;border:1px solid #3c4043}
 .cimon{display:flex;align-items:center;gap:8px;flex:1;margin:0!important;font-size:16px}.cimon input{width:22px;height:22px}.cimx{border:0;border-radius:10px;background:#5f6368;color:#fff;padding:9px 14px;font-size:15px}
 .cimp{margin-bottom:6px}#panel .cimp button{padding:9px 4px;font-size:14px}.cimsz{display:block;margin-top:10px}#cimlist input[type=range]{width:100%}
-body.hlh .blg{display:none}body.hli .gt .gl{visibility:hidden}
+body.hlh:not(.ti) .blg,body.hlt.ti .blg{display:none}body:not(.ti) .cimw.hom:not(.cm),body.ti .cimw.hom:not(.ci){display:none}body.hli .gt .gl{visibility:hidden}
 
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
@@ -1453,32 +1453,32 @@ PRD.items=()=>{const F=PRD.favs().map((f,i)=>({k:'u',n:i,u:f.d,d:'',t:'Book cove
 function PRDSEQ(){const{F,fil,bk}=PRD.items(),seed=(Date.now()%2147483000)+1,pool=bkSeq(bkShuf(fil.concat(bk,F.slice(2)),seed),1,seed,[]);if(F.length){pool.splice(0,0,F[0]);pool.splice(2,0,F[1]||F[0]);let j=0;for(let p=6;p<pool.length&&j<14;p+=4+(j%3),j++)pool.splice(p,0,Object.assign({},F[(j+2)%F.length]))}return pool}
 /* ---- My Images (own pictures above the search bar) ---- */
 var CIM={max:6};
-CIM.get=()=>{try{return JSON.parse(localStorage.getItem('cimg')||'[]')}catch(e){return[]}};
+CIM.get=()=>{try{return JSON.parse(localStorage.getItem('cimg')||'[]').map(x=>{if(x.m===undefined){const p=x.pg;x.m=p==='home'||p==='both';x.i=p==='home'||p==='both';x.g=p==='img'||p==='both'}return x})}catch(e){return[]}};
 CIM.put=a=>{try{localStorage.setItem('cimg',JSON.stringify(a));return true}catch(e){return false}};
 CIM.toast=t=>{if(typeof PRD!=='undefined'&&PRD.toast)PRD.toast(t)};
 CIM.render=()=>{document.querySelectorAll('.cimw').forEach(e=>e.remove());const a=CIM.get().filter(x=>x.on);
- [['home','.sb.sb0'],['img','header.g .sb']].forEach(([pg,sel])=>{const t=document.querySelector(sel);if(!t)return;a.filter(x=>x.pg==='both'||x.pg===pg).forEach(x=>{const w=document.createElement('div');w.className='cimw';w.dataset.id=x.id;const im=document.createElement('img');im.src=x.d;im.alt='';im.draggable=false;im.style.width=x.sz+'%';w.appendChild(im);t.parentNode.insertBefore(w,t)})})};
+ [['hom','.sb.sb0'],['grd','header.g .sb']].forEach(([pg,sel])=>{const t=document.querySelector(sel);if(!t)return;a.filter(x=>pg==='hom'?(x.m||x.i):x.g).forEach(x=>{const w=document.createElement('div');w.className='cimw '+pg+(pg==='hom'?(x.m?' cm':'')+(x.i?' ci':''):'');w.dataset.id=x.id;const im=document.createElement('img');im.src=x.d;im.alt='';im.draggable=false;im.style.width=x.sz+'%';w.appendChild(im);t.parentNode.insertBefore(w,t)})})};
 CIM.shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const png=file.type==='image/png',m=png?700:900,k=Math.min(1,m/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);res({d:png?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.85),w,h})};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)});
 CIM.ui=()=>{const box=$('#cimlist');if(!box)return;const a=CIM.get();box.innerHTML='';
  a.forEach((x,i)=>{const d=document.createElement('div');d.className='cimr';
   d.innerHTML='<div class="cimt"><i style="background-image:url('+x.d+')"></i><label class="cimon"><input type="checkbox"'+(x.on?' checked':'')+'><span>Show</span></label><button type="button" class="cimx">Delete</button></div>'
-   +'<div class="seg cimp">'+[['home','Main page'],['img','Images page'],['both','Both']].map(p=>'<button type="button" data-p="'+p[0]+'"'+(x.pg===p[0]?' class="on"':'')+'>'+p[1]+'</button>').join('')+'</div>'
+   +'<div class="seg cimp">'+[['m','Main Page'],['i','Image Page'],['g','Grid Page']].map(p=>'<button type="button" data-p="'+p[0]+'"'+(x[p[0]]?' class="on"':'')+'>'+p[1]+'</button>').join('')+'</div>'
    +'<label class="cimsz">Size: <span>'+x.sz+'</span>%</label><input type="range" min="10" max="100" step="1" value="'+x.sz+'">';
   const up=f=>{const b=CIM.get();if(!b[i])return;f(b[i]);CIM.put(b);CIM.render()};
   d.querySelector('input[type=checkbox]').onchange=e=>up(o=>o.on=e.target.checked);
   d.querySelector('.cimx').onclick=()=>{const b=CIM.get();b.splice(i,1);CIM.put(b);CIM.ui();CIM.render()};
-  d.querySelectorAll('.cimp button').forEach(bt=>bt.onclick=()=>{up(o=>o.pg=bt.dataset.p);d.querySelectorAll('.cimp button').forEach(z=>z.classList.toggle('on',z===bt))});
+  d.querySelectorAll('.cimp button').forEach(bt=>bt.onclick=()=>{up(o=>{o[bt.dataset.p]=!o[bt.dataset.p];bt.classList.toggle('on',o[bt.dataset.p])})});
   const rg=d.querySelector('input[type=range]'),lb=d.querySelector('.cimsz span');rg.oninput=()=>{lb.textContent=rg.value;const im=document.querySelector('.cimw[data-id="'+x.id+'"] img');document.querySelectorAll('.cimw[data-id="'+x.id+'"] img').forEach(m=>m.style.width=rg.value+'%')};rg.onchange=()=>up(o=>o.sz=+rg.value);
   box.appendChild(d)});
  const n=$('#cimn');if(n)n.textContent=a.length?a.length+' of '+CIM.max:'';const ad=$('#cima');if(ad)ad.disabled=a.length>=CIM.max};
 (function(){const b=document.getElementById('advb');if(!b||document.getElementById('cimsec'))return;const d=document.createElement('div');d.id='cimsec';
- d.innerHTML='<h4 class="cimh">My Images <span id="cimn"></span></h4><label class="row"><span>Hide Google logo on the main page</span><input type="checkbox" id="hlh"></label><label class="row"><span>Hide Google logo on the images page</span><input type="checkbox" id="hli"></label><p class="hint">Add your own pictures above the search bar. Choose where each one shows and how big it is. A bigger picture moves the search bar down, and a smaller one moves it up. Turn a picture off to hide it without deleting it.</p><div id="cimlist"></div><div class="acts"><button type="button" class="btn" id="cima">+ Add a picture</button></div><input id="cimf" type="file" accept="image/*" multiple hidden>';
+ d.innerHTML='<h4 class="cimh">My Images <span id="cimn"></span></h4><label class="row"><span>Hide Google logo on the Main Page</span><input type="checkbox" id="hlh"></label><label class="row"><span>Hide Google logo on the Image Page</span><input type="checkbox" id="hlt"></label><label class="row"><span>Hide Google logo on the Grid Page</span><input type="checkbox" id="hli"></label><p class="hint">Add your own pictures above the search bar. Choose which pages each one shows on (you can pick more than one) and how big it is. A bigger picture moves the search bar down, and a smaller one moves it up. Turn a picture off to hide it without deleting it.</p><div id="cimlist"></div><div class="acts"><button type="button" class="btn" id="cima">+ Add a picture</button></div><input id="cimf" type="file" accept="image/*" multiple hidden>';
  b.appendChild(d);
  $('#cima').onclick=()=>$('#cimf').click();
- $('#cimf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const a=CIM.get(),n0=a.length;let full=false;for(const f of fs){if(a.length>=CIM.max){full=true;break}const o=await CIM.shrink(f);if(o)a.push({id:Date.now().toString(36)+a.length,d:o.d,w:o.w,h:o.h,on:true,pg:'both',sz:60})}
+ $('#cimf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const a=CIM.get(),n0=a.length;let full=false;for(const f of fs){if(a.length>=CIM.max){full=true;break}const o=await CIM.shrink(f);if(o)a.push({id:Date.now().toString(36)+a.length,d:o.d,w:o.w,h:o.h,on:true,m:true,i:true,g:true,sz:60})}
   if(!CIM.put(a)){a.length=n0;CIM.put(a);CIM.toast('Not enough space - add fewer or smaller pictures')}else if(full)CIM.toast('Maximum of '+CIM.max+' pictures');CIM.ui();CIM.render()};
- const hl=()=>{document.body.classList.toggle('hlh',!!S.hlh);document.body.classList.toggle('hli',!!S.hli)};
- $('#hlh').checked=!!S.hlh;$('#hli').checked=!!S.hli;$('#hlh').onchange=e=>{S.hlh=e.target.checked;save();hl()};$('#hli').onchange=e=>{S.hli=e.target.checked;save();hl()};hl();
+ const hl=()=>{document.body.classList.toggle('hlh',!!S.hlh);document.body.classList.toggle('hli',!!S.hli);document.body.classList.toggle('hlt',!!S.hlt)};
+ $('#hlt').checked=!!S.hlt;$('#hlt').onchange=e=>{S.hlt=e.target.checked;save();hl()};$('#hlh').checked=!!S.hlh;$('#hli').checked=!!S.hli;$('#hlh').onchange=e=>{S.hlh=e.target.checked;save();hl()};$('#hli').onchange=e=>{S.hli=e.target.checked;save();hl()};hl();
  CIM.ui();CIM.render()})();
 cnUi();
 
