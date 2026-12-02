@@ -1485,6 +1485,17 @@ CIM.ui=()=>{const box=$('#cimlist');if(!box)return;const a=CIM.get();box.innerHT
 CIM.fit=()=>{const L=$('#trl');if(!L||!document.body.classList.contains('qso'))return;L.style.maxHeight='';const t=L.getBoundingClientRect().top,h=Math.min(innerHeight,document.documentElement.clientHeight||innerHeight,window.visualViewport?window.visualViewport.height:innerHeight);L.style.maxHeight=Math.max(160,h-t-16)+'px'};
 const _qsoC=qsOpen;qsOpen=function(v){const r=_qsoC.apply(this,arguments);if(v){CIM.fit();setTimeout(CIM.fit,150);setTimeout(CIM.fit,600)}else{const L=$('#trl');if(L)L.style.maxHeight=''}return r};
 window.addEventListener('resize',CIM.fit);if(window.visualViewport)visualViewport.addEventListener('resize',CIM.fit);
+/* ---- Independent settings for each mode and version ---- */
+var IND={K:['delay','dots','scrollgo','vanish','motion','shake','tilt','shake_s']};
+IND.ctx=()=>{if(S.book)return 'b-'+(S.combo?'combo':S.pgOn?'peg':S.abc?'abc':'easy');if(S.money)return 'm-'+(S.mtype||'bill');if(S.mini)return 'mini';if(S.cn)return 'name';return 'card'};
+(function(){if(!S.pmx||typeof S.pmx!=='object')S.pmx={};if(!S.lgx||typeof S.lgx!=='object'){S.lgx={};IND.K.forEach(k=>{if(S[k]!==undefined)S.lgx[k]=S[k]})}
+ IND.K.forEach(k=>{Object.defineProperty(S,k,{enumerable:true,configurable:true,get(){const o=S.pmx[IND.ctx()];return o&&k in o?o[k]:S.lgx[k]},set(v){const c=IND.ctx();(S.pmx[c]||(S.pmx[c]={}))[k]=v}})})})();
+IND.ui=()=>{try{const g=id=>document.getElementById(id);if(g('dl')){g('dl').value=S.delay||0;g('dv').textContent=S.delay||0}if(g('dt'))g('dt').value=S.dots||'top';if(g('sg'))g('sg').checked=!!S.scrollgo;if(g('vn'))g('vn').checked=!!S.vanish;
+ if(g('tl')){g('tl').value=S.tilt||5;g('tv').textContent=S.tilt||5}if(g('sl')){g('sl').value=S.shake_s||7;g('sv').textContent=S.shake_s||7}
+ if(g('en'))g('en').classList.toggle('on',!!S.motion);if(g('tst'))g('tst').classList.toggle('on',!!S.shake);if(g('tw'))g('tw').hidden=!S.motion;if(g('sw2'))g('sw2').hidden=!S.shake}catch(e){}};
+{const _se=setEff;setEff=function(){const a=IND.ctx();const r=_se.apply(this,arguments);if(IND.ctx()!==a)IND.ui();return r}}
+{const _mu=mUi;mUi=function(){const r=_mu.apply(this,arguments);IND.ui();return r}}
+IND.ui();
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
