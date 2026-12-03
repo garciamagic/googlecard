@@ -1510,6 +1510,16 @@ IND.ui();
 (function(){if(S.ncap==='Mini Playing Card'){S.ncap='Folded 4 of Spades';save();try{mUi()}catch(e){}}const m=document.getElementById('minisec');if(!m||document.getElementById('mcard'))return;const d=document.createElement('div');
  d.innerHTML='<label class="row"><span>Use Mini Card<small>Off: the trigger picture you pull off is your folded card (the one set up in Folded Card settings). On: it is the original mini card instead.</small></span><input type="checkbox" id="mcard"></label>';
  m.appendChild(d);const nz=document.getElementById('nsz');if(nz){const l=m.querySelector('label[for="nsz"]'),h=nz.nextElementSibling;[l,nz,h&&h.tagName==='P'?h:null].forEach(e=>{if(e){e.classList.add('nszb');m.appendChild(e)}})}const vis=()=>m.classList.toggle('nomc',!S.mcard);const cb=d.querySelector('#mcard');cb.checked=!!S.mcard;cb.onchange=()=>{S.mcard=cb.checked;vis();save();mRef()};vis()})();
+/* Grid Change: the related-search chips change along with the grid */
+{const _ms=miniSwap;miniSwap=function(){const was=miniDone;_ms.apply(this,arguments);if(was||!S.mini||typeof CHE==='undefined'||!CHE)return;
+  const ix=SPD.map((d,i)=>i).filter(i=>i!==16).sort(()=>Math.random()-.5).slice(0,5),nm=['Vintage','Tattoo','Drawing','Black','Aesthetic'];
+  CHE.style.transition='opacity .5s';CHE.style.opacity=0;setTimeout(()=>{CHE.innerHTML=nm.map((n,k)=>"<span><i class='th' style='background:#333 url(s/"+String(ix[k]).padStart(2,'0')+".jpg) center/cover'></i>"+n+"</span>").join('');CHE.scrollLeft=0;CHE.dataset.gc=1;CHE.style.opacity=1},500)}}
+{const _b3x=build3;build3=function(){if(S.mini&&typeof CHE!=='undefined'&&CHE&&CHE.dataset.gc){CHE.innerHTML=CHC;delete CHE.dataset.gc}return _b3x.apply(this,arguments)}}
+/* Grid Change: the Related searches blocks in the grid change too */
+const MREL=['Four of spades tattoo','Vintage four of spades card','Four of spades card meaning','Black four of spades drawing'];
+function miniRelApply(fade){document.querySelectorAll('.rl:not([data-m])').forEach(rl=>{rl.dataset.m='1';const ix=SPD.map((d,i)=>i).filter(i=>i!==16).sort(()=>Math.random()-.5);[...rl.querySelectorAll('.ri')].forEach((ri,k)=>{const tx=ri.querySelector('.rx'),th=ri.querySelector('.rt');const go=()=>{if(tx)tx.textContent=MREL[k%MREL.length];if(th){th.innerHTML='';th.style.background="url(s/"+String(ix[k]).padStart(2,'0')+".jpg) center/cover"};ri.style.opacity=1};if(fade){ri.style.transition='opacity .5s';ri.style.opacity=0;setTimeout(go,550+k*120)}else go()})})}
+{const _rl=rel;rel=function(){const r=_rl.apply(this,arguments);if(S.mini&&miniDone)miniRelApply(false);return r}}
+{const _ms2=miniSwap;miniSwap=function(){const was=miniDone;_ms2.apply(this,arguments);if(!was&&S.mini)miniRelApply(true)}}
 cnUi();
 
 function bwUi(){$('#bw').classList.toggle('on',!!S.blow);$('#bww').hidden=!S.blow;$('#bn').value=flN();$('#bd').value=flRest();$('#bdv').textContent=flRest()}
