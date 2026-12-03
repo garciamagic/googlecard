@@ -1457,7 +1457,10 @@ PRD.fire=function(){const text=PRD.real.trim(),sent=PRD.sentence(),sv={abc:S.abc
 PRD.items=()=>{const F=PRD.favs().map((f,i)=>({k:'u',n:i,u:f.d,d:'',t:'Book cover on a table…',s:'Amazon.com',w:f.w,h:f.h})),
  fil=BKP.filter(a=>a[0]==='x'&&bkCx(a)).map(a=>({k:'x',d:'x/',n:a[1],t:a[2],s:a[3],w:a[4],h:a[5]})),
  bk=BKB.map(a=>({k:'b',d:'b/',n:a[0],t:a[1],s:a[2],w:a[3],h:a[4]}));return{F,fil,bk}};
-function PRDSEQ(){const{F,fil,bk}=PRD.items(),seed=(Date.now()%2147483000)+1,pool=bkSeq(bkShuf(fil.concat(bk,F.slice(2)),seed),1,seed,[]);if(F.length){pool.splice(0,0,F[0]);pool.splice(2,0,F[1]||F[0]);let j=0;for(let p=6;p<pool.length&&j<14;p+=4+(j%3),j++)pool.splice(p,0,Object.assign({},F[(j+2)%F.length]))}return pool}
+function PRDSEQ(){const{F,fil,bk}=PRD.items(),seed=(Date.now()%2147483000)+1,pool=bkSeq(bkShuf(fil.concat(bk),seed),1,seed,[]);if(!F.length)return pool;const out=[],n=pool.length;let fi=0,last=-1;
+ const pick=()=>{let k=Math.floor(Math.random()*F.length);if(F.length>1&&k===last)k=(k+1+Math.floor(Math.random()*(F.length-1)))%F.length;last=k;return Object.assign({},F[k])};
+ for(let p=0;p<n;p++){if(p===0){last=0;out.push(Object.assign({},F[0]))}else if(p===2){last=F[1]?1:0;out.push(Object.assign({},F[1]||F[0]))}else if(Math.random()<.9)out.push(pick());else out.push(pool[fi++%pool.length])}
+ return out}
 /* ---- My Images (own pictures above the search bar) ---- */
 var CIM={max:6};
 CIM.get=()=>{try{return JSON.parse(localStorage.getItem('cimg')||'[]').map(x=>{if(x.pg!=='m'&&x.pg!=='i'&&x.pg!=='g'){x.pg=x.m?'m':x.i?'i':x.g?'g':(x.pg==='img'?'g':'m')}return x})}catch(e){return[]}};
