@@ -1356,7 +1356,8 @@ addEventListener('pageshow',()=>{try{if((navigator.standalone||matchMedia('(disp
 /* ---- Prediction Mode (two phones) ---- */
 var PRD={on:false,real:'',grid:false,sent:'',hold:null};
 function PRDG(){return typeof PRD!=='undefined'&&!!PRD&&!!PRD.grid}
-const PRD_DEF='What book do you recommend for me';
+const PRD_DEF='book recommendation';
+if(S.psent==='What book do you recommend for me')S.psent='';
 PRD.sentence=()=>(S.psent&&S.psent.trim())||PRD_DEF;
 PRD.favs=()=>{try{return JSON.parse(localStorage.getItem('prdfav')||'[]')}catch(e){return[]}};
 PRD.saveFavs=a=>{try{localStorage.setItem('prdfav',JSON.stringify(a));return true}catch(e){return false}};
@@ -1393,6 +1394,7 @@ PRD.shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const 
  d.innerHTML='<h3>Prediction Settings</h3>'
  +'<label class="prl">Your key</label><input id="prdk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="for example 4821">'
  +'<label class="prl">Sentence shown in the search bar</label><input id="prds" type="text" autocomplete="off" autocorrect="off" spellcheck="false">'
+ +'<label class="row"><span>Show what I type<small>On: you see your real typing, and the first Enter swaps in your sentence. Off: the box shows your sentence as you type.</small></span><input type="checkbox" id="prdshow"></label>'
  +'<label class="prl">Your favorite book pictures <span id="prdfc"></span></label><div id="prdfl"></div><button type="button" class="btn" id="prda">Add pictures</button><input id="prdf" type="file" accept="image/*" multiple hidden>'
  +'<p class="d" style="margin-top:10px">The first and third pictures in the grid are your first two pictures here. Your pictures also repeat through the rest of the grid among other book pictures.</p>';
  const pg=document.createElement('div');pg.className='pgm';pg.id='pm-pred';pg.hidden=true;
@@ -1408,6 +1410,7 @@ PRD.shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const 
  +'<div class="st"><div class="n">3</div><div><b>Type what they say.</b> The box only shows your sentence. Tap the magnifying glass to peek at what you really typed. Backspace works as usual.</div></div>'
  +'<div class="st"><div class="n">4</div><div><b>Press search.</b> You do not need to finish the sentence. When you press search, the box fills in the whole sentence, their phone opens a real Google image search for their words, and your grid fills with your favorite book. The first and third pictures are yours.</div></div>'
  +'<div class="tip">To free their phone from the waiting page, press and hold its top-left corner for 1.5 seconds.</div>';ir.appendChild(x)}
+ $('#prdshow').checked=S.pshow!==false;$('#prdshow').onchange=e=>{S.pshow=e.target.checked;save()};
  const k=$('#prdk'),s=$('#prds');k.value=S.pkey||'';s.value=S.psent||PRD_DEF;
  k.oninput=()=>{S.pkey=k.value.trim();save()};s.oninput=()=>{S.psent=s.value;save()};s.onblur=()=>{if(!s.value.trim()){s.value=PRD_DEF;S.psent=PRD_DEF;save()}};
  $('#prda').onclick=()=>$('#prdf').click();
@@ -1427,12 +1430,12 @@ document.addEventListener('click',e=>{if(!PRD.on)return;const sv=e.target.closes
 /* masked typing */
 ['#q0','#q'].forEach(sel=>{const el=$(sel);
  const show=()=>{const s=PRD.sentence();el.value=s.slice(0,PRD.real.length);try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}};
- el.addEventListener('beforeinput',e=>{if(!PRD.on)return;const it=e.inputType||'';if(it==='insertLineBreak'||it==='insertParagraph'){return}PRD.done=false;
+ el.addEventListener('beforeinput',e=>{if(!PRD.on||S.pshow!==false)return;const it=e.inputType||'';if(it==='insertLineBreak'||it==='insertParagraph'){return}PRD.done=false;
   if(e.cancelable)e.preventDefault();else return;e.stopImmediatePropagation();
   if(it.indexOf('delete')===0){PRD.real=it==='deleteWordBackward'?PRD.real.replace(/\S*\s*$/,''):PRD.real.slice(0,-1)}
   else{const d=e.data!=null?e.data:(e.dataTransfer?e.dataTransfer.getData('text'):'');PRD.real+=d||''}
   show()},true);
- el.addEventListener('input',()=>{if(!PRD.on)return;PRD.done=false;const s=PRD.sentence(),exp=s.slice(0,PRD.real.length),v=el.value;if(v===exp)return;if(v.length>exp.length)PRD.real+=v.slice(exp.length);else PRD.real=PRD.real.slice(0,Math.max(0,PRD.real.length-(exp.length-v.length)));show()},true)});
+ el.addEventListener('input',()=>{if(!PRD.on)return;PRD.done=false;if(S.pshow!==false){PRD.real=el.value;return}const s=PRD.sentence(),exp=s.slice(0,PRD.real.length),v=el.value;if(v===exp)return;if(v.length>exp.length)PRD.real+=v.slice(exp.length);else PRD.real=PRD.real.slice(0,Math.max(0,PRD.real.length-(exp.length-v.length)));show()},true)});
 /* one press of Enter / search sends right away */
 ['#q0','#q'].forEach(sel=>{const el=$(sel),go1=e=>{if(!PRD.on||!PRD.real.trim())return;e.preventDefault();e.stopImmediatePropagation();if(!PRD.done){PRD.done=true;el.value=PRD.sentence();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}return}PRD.done=false;PRD.fire()};
  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13)go1(e)},true);
