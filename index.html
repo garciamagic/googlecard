@@ -287,6 +287,7 @@ body.prdflash .sb>svg:first-child{animation:prdf .8s ease-in-out 2}@keyframes pr
 .cimp{margin-bottom:6px}#panel .cimp button{padding:9px 4px;font-size:14px}.cimsz{display:block;margin-top:10px}#cimlist input[type=range]{width:100%}
 body.hlh:not(.ti) .blg,body.hlt.ti .blg{display:none}body:not(.ti) .cimw.hom:not(.cm),body.ti .cimw.hom:not(.ci){display:none}body.hli .gt .gl{visibility:hidden}
 body.qso #trl.qs{touch-action:pan-y;-webkit-overflow-scrolling:touch;transform:translateZ(0)}body.qso #trl.qs *{touch-action:pan-y}
+body.prdon .sb>svg:last-child circle{fill:#bdc1c6}
 
 #bww,#cnw,#tw,#sw2{margin-top:2px}
 #panel select{display:block}
@@ -1418,7 +1419,8 @@ PRD.shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const 
  PRD.favUi()})();
 const _omP=openMode;openMode=function(m){if(m!=='pred')return _omP(m);PM=null;const pn=$('#panel');pn.classList.add('inpg');document.querySelectorAll('.pgm').forEach(e=>e.hidden=e.id!=='pm-pred');pn.scrollTop=0};
 /* hold the search bar to switch it on/off */
-PRD.setOn=v=>{if(v&&!S.pkey){PRD.toast('Add your key in Settings > Prediction Mode');return}PRD.on=v;PRD.real='';PRD.done=false;document.body.classList.toggle('prdon',v);document.body.classList.remove('prdflash');if(v){void document.body.offsetWidth;document.body.classList.add('prdflash');clearTimeout(PRD.ft);PRD.ft=setTimeout(()=>document.body.classList.remove('prdflash'),1700)}['#q0','#q'].forEach(s=>{const el=$(s);if(v){el.value='';el.setAttribute('autocorrect','off');el.setAttribute('autocapitalize','none');el.setAttribute('spellcheck','false')}else{el.value=''}});try{document.activeElement&&document.activeElement.blur()}catch(e){}};
+PRD.haptic=n=>{try{if(navigator.vibrate)navigator.vibrate(n||[30])}catch(e){}try{let l=document.getElementById('prdhap');if(!l){l=document.createElement('label');l.id='prdhap';l.style.cssText='position:fixed;left:-60px;top:-60px;width:40px;height:40px;opacity:.01;pointer-events:none;overflow:hidden';l.innerHTML='<input type="checkbox" switch tabindex="-1" aria-hidden="true">';document.body.appendChild(l)}l.click()}catch(e){}};
+PRD.setOn=v=>{if(v&&!S.pkey){PRD.toast('Add your key in Settings > Prediction Mode');return}PRD.haptic(v?[40]:[25,40,25]);PRD.on=v;PRD.real='';PRD.done=false;document.body.classList.toggle('prdon',v);document.body.classList.remove('prdflash');if(v){void document.body.offsetWidth;document.body.classList.add('prdflash');clearTimeout(PRD.ft);PRD.ft=setTimeout(()=>document.body.classList.remove('prdflash'),1700)}['#q0','#q'].forEach(s=>{const el=$(s);if(v){el.value='';el.setAttribute('autocorrect','off');el.setAttribute('autocapitalize','none');el.setAttribute('spellcheck','false')}else{el.value=''}});try{document.activeElement&&document.activeElement.blur()}catch(e){}};
 (function(){let tm=null,sx=0,sy=0;const cl=()=>{if(tm){clearTimeout(tm);tm=null}};
  document.addEventListener('pointerdown',e=>{cl();if(!e.target.closest('.sb')||!$('#panel').hidden||!$('#bv').hidden)return;sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>{tm=null;PRD.lp=Date.now();try{getSelection().removeAllRanges()}catch(x){}PRD.setOn(!PRD.on)},600)},true);
  document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cl()},true);
