@@ -649,7 +649,7 @@ const MSEL=()=>{const c=MCUR();return{u:c.u,asp:c.asp,h:c.h}};
 const MCAPN=()=>{const c=MCUR();return(S.mcaps&&S.mcaps[c.id])||c.cap};
 
 const LST=()=>S.money?MPH:PH,PDIR=()=>S.money?"m/":"p/",TILEH=()=>S.money?1.15:1.49,RXF=()=>PRDG()?/./:S.book?/\b(books?|pages?)\b/i:S.money?/\b(money|coins?)\b/i:/\bcards?\b/i,CAPT=()=>S.mini?S.ncap:S.money?MCAPN():S.cap,SRCT=()=>S.mini?S.nsrc:S.money?S.msrc:S.src;
-const S={useCut:true,ppi:160,swap:false,deck:"#b3202a",img:null,pos:0,pics:[],cap:"Folded Playing Card",src:"Pinterest",mcap:"Folded $20 Bill",msrc:"Pinterest",mtype:"bill",nsz:100,mauto:true,msec:10,mshake:false,ncap:"Folded 4 of Spades",nsrc:"Pinterest",ccap:"Old Half Dollar",csrc:"Pinterest",motion:false,shake:false,delay:5};
+const S={useCut:true,ppi:160,swap:false,deck:"#b3202a",img:null,pos:0,pics:[],cap:"Folded Playing Card",src:"Pinterest",mcap:"Folded $20 Bill",msrc:"Pinterest",mtype:"bill",nsz:100,mauto:true,msec:10,mshake:false,ncap:"Folded Playing Card",nsrc:"Pinterest",ccap:"Old Half Dollar",csrc:"Pinterest",motion:false,shake:false,delay:5};
 try{const o=JSON.parse(localStorage.getItem("fc2")||"{}");if(o.cap===undefined)delete o.pos;Object.assign(S,o)}catch(e){}
 S.useCut=true;S.img=null;if(S.mcap==="Folded Dollar Bill")S.mcap="Folded $20 Bill";if(S.ccap==="1918 Walking Liberty Half Dollar")S.ccap="Old Half Dollar";if(S.cap==="Red Playing Card")S.cap="Folded Playing Card";if(S.src==="Folded Card")S.src="Pinterest";if(!S.mv4){let sv={};try{sv=JSON.parse(localStorage.getItem('fc2')||'{}')}catch(e){}if(sv.nsz&&!sv.mv4)S.nsz=Math.min(110,Math.round(sv.nsz/0.97));S.mv4=1}if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){S.motion=false;S.shake=false;if(S.mshake){S.mshake=false;S.mauto=true}}if(!S.mv3){S.mauto=true;S.mshake=false;S.msec=10;S.mv3=1}if(S.mauto&&S.mshake)S.mauto=false;
 if(!Array.isArray(S.cards)){S.cards=[];S.sel=-1;if(S.art){S.cards.push({art:S.art,fit:S.fit||null,corner:S.corner||'tl'});S.sel=0}}
@@ -1507,7 +1507,7 @@ IND.ui=()=>{try{const g=id=>document.getElementById(id);if(g('dl')){g('dl').valu
 {const _mu=mUi;mUi=function(){const r=_mu.apply(this,arguments);IND.ui();return r}}
 IND.ui();
 /* Grid Change: optional mini card as the trigger */
-(function(){if(S.ncap==='Mini Playing Card'){S.ncap='Folded 4 of Spades';save();try{mUi()}catch(e){}}const m=document.getElementById('minisec');if(!m||document.getElementById('mcard'))return;const d=document.createElement('div');
+(function(){if(S.ncap==='Mini Playing Card'||S.ncap==='Folded 4 of Spades'){S.ncap='Folded Playing Card';save();try{mUi()}catch(e){}}const m=document.getElementById('minisec');if(!m||document.getElementById('mcard'))return;const d=document.createElement('div');
  d.innerHTML='<label class="row"><span>Use Mini Card<small>Off: the trigger picture you pull off is your folded card (the one set up in Folded Card settings). On: it is the original mini card instead.</small></span><input type="checkbox" id="mcard"></label>';
  m.appendChild(d);const nz=document.getElementById('nsz');if(nz){const l=m.querySelector('label[for="nsz"]'),h=nz.nextElementSibling;[l,nz,h&&h.tagName==='P'?h:null].forEach(e=>{if(e){e.classList.add('nszb');m.appendChild(e)}})}const vis=()=>m.classList.toggle('nomc',!S.mcard);const cb=d.querySelector('#mcard');cb.checked=!!S.mcard;cb.onchange=()=>{S.mcard=cb.checked;vis();save();mRef()};vis()})();
 /* Grid Change: the related-search chips change along with the grid */
