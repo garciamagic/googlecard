@@ -1413,12 +1413,19 @@ PRD.shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const 
  pg.querySelector('.pmb').onclick=()=>{PM=null;showMain()};
  pg.querySelector('.insbox').onclick=()=>showIns('pred');
  INST.pred='Prediction Mode';INSK.pred=()=>'pred';
- const ir=document.getElementById('insrc');if(ir){const x=document.createElement('div');x.dataset.k='pred';x.innerHTML='<h3>Before you start</h3><p class="sub">Prediction Mode uses two phones that are both online. Set your key, your sentence and your favorite book pictures in this mode\'s settings.</p>'
+ const ir=document.getElementById('insrc');if(ir){const x=document.createElement('div');x.dataset.k='pred';x.innerHTML='<h3>Before You Begin</h3><p class="sub">Prediction Mode uses two phones that are both online. Set your key, your sentence and your favorite book pictures in this mode\'s settings. There are two ways to perform it.</p>'
+ +'<h3>Version 1: You type on your phone</h3><p class="sub">They search on their own phone and you type what they say on yours.</p>'
  +'<div class="st"><div class="n">1</div><div><b>On their phone.</b> Open Googler and search for <b>prediction</b> and your key, for example <b>prediction 4821</b>. A waiting page appears. Ask them to leave the phone awake.</div></div>'
- +'<div class="st"><div class="n">2</div><div><b>On your phone.</b> Press and hold the search bar until the magnifying glass flashes once. Prediction Mode is now on. Hold again to turn it off.</div></div>'
- +'<div class="st"><div class="n">3</div><div><b>Type what they say.</b> The box only shows your sentence. Tap the magnifying glass to peek at what you really typed. Backspace works as usual.</div></div>'
- +'<div class="st"><div class="n">4</div><div><b>Press search.</b> You do not need to finish the sentence. When you press search, the box fills in the whole sentence, their phone opens a real Google image search for their words, and your grid fills with your favorite book. The first and third pictures are yours.</div></div>'
- +'<div class="tip">To free their phone from the waiting page, press and hold its top-left corner for 1.5 seconds.</div>';ir.appendChild(x)}
+ +'<div class="st"><div class="n">2</div><div><b>On your phone.</b> Press and hold the search bar until the magnifying glass flashes once. The circle in the camera icon turns solid. Prediction Mode is on. Hold again to turn it off.</div></div>'
+ +'<div class="st"><div class="n">3</div><div><b>Type what they say.</b> Turn off <b>Show what I type</b> in Prediction Settings if you want the box to show your sentence as you type. Tap the magnifying glass to peek at what you really typed.</div></div>'
+ +'<div class="st"><div class="n">4</div><div><b>Press Enter twice.</b> The first Enter fills the box with your sentence. The second Enter sends. Their phone opens a real Google image search for their words, and your grid fills with your favorite book. The first and third pictures are yours.</div></div>'
+ +'<h3>Version 2: Keypad on their phone</h3><p class="sub">They search on their own phone, and you receive whatever they search for.</p>'
+ +'<div class="st"><div class="n">1</div><div><b>Switch pages.</b> They open Google on their phone. Secretly change it to Googler, for example with your NFC chip.</div></div>'
+ +'<div class="st"><div class="n">2</div><div><b>Enter your key.</b> Tap the 9 dots next to Sign in, on the main page or the IMAGES tab. A number pad opens under the search bar. Enter your key and tap the check mark. The pad closes and the circle in the camera icon turns solid. Their phone is now set to send whatever they search for.</div></div>'
+ +'<div class="st"><div class="n">3</div><div><b>On your phone.</b> Open Googler and search for <b>prediction</b> and your key, for example <b>prediction 4821</b>. Your waiting page will now receive what they search for. Do this before they search, or within a few seconds after.</div></div>'
+ +'<div class="st"><div class="n">4</div><div><b>They search.</b> They search for anything. On the ALL tab, both phones open a real Google search. On the IMAGES tab, both phones open a real Google Images search. Neither phone can go back to Googler.</div></div>'
+ +'<div class="tip">To turn the keypad off on their phone, tap the 9 dots and tap the check mark without entering anything. To free a phone from the waiting page, press and hold its top-left corner for 1.5 seconds.</div>';
+ ir.appendChild(x)}
  $('#prdshow').checked=S.pshow!==false;$('#prdshow').onchange=e=>{S.pshow=e.target.checked;save()};
  const k=$('#prdk'),s=$('#prds');k.value=S.pkey||'';s.value=S.psent||PRD_DEF;
  k.oninput=()=>{S.pkey=k.value.trim();save()};s.oninput=()=>{S.psent=s.value;save()};s.onblur=()=>{if(!s.value.trim()){s.value=PRD_DEF;S.psent=PRD_DEF;save()}};
